@@ -1,3 +1,4 @@
+"use client";
 import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 
@@ -134,8 +135,7 @@ const PremiumCard = ({
         onHoverEnd={handleLeave}
         whileHover={{ y: -18, scale: 1.05, rotateY: 5 }}
         transition={{ type: "spring", stiffness: 210, damping: 22 }}
-        className="relative group card-shell flex h-full flex-col gap-5 overflow-hidden rounded-[28px] border border-white/40 
-          bg-white p-8 shadow-lg shadow-red-200/30 backdrop-blur bg-[linear-gradient(45deg,_rgba(255,_192,_203,_0.38),_transparent)]"
+        className="relative group card-shell flex h-full flex-col gap-5 overflow-hidden rounded-[28px] border border-white/40 bg-white p-8 shadow-lg backdrop-blur"
       >
         {/* Icon container */}
         <motion.div
