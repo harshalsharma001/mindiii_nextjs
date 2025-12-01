@@ -1,0 +1,426 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { IoArrowDownCircleOutline } from "react-icons/io5";
+import { Send } from "lucide-react";
+
+const heroBg =
+  "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=2000&auto=format&fit=crop&ixlib=rb-4.0.3&s=000000"; // placeholder
+
+const features = [
+  {
+    title: "Extensive Trainings",
+    text: "Grow your skills with expert-led learning programs, workshops, and mentorship support.",
+  },
+  {
+    title: "A Healthy Work Culture",
+    text: "Work in a respectful, collaborative environment that values balance and well-being.",
+  },
+  {
+    title: "A Dynamic Work Environment",
+    text: "Engage in exciting, challenging projects that inspire creativity and innovation.",
+  },
+  {
+    title: "Overall Development",
+    text: "Build confidence and leadership through opportunities that support personal growth.",
+  },
+];
+
+const openings = [
+  {
+    title: "Frontend Engineer",
+    summary: "Build stunning interfaces using modern web tech.",
+    responsibilities: [
+      "Develop responsive UI using React/Next/Vite",
+      "Collaborate with designers and product teams",
+      "Optimize applications for speed and scalability",
+    ],
+    requirements: [
+      "3+ years in frontend development",
+      "Strong JS/TS skills",
+      "Familiarity with React ecosystem",
+    ],
+    experience: "3+ years",
+  },
+  {
+    title: "Backend Engineer",
+    summary: "Design and maintain scalable backend services.",
+    responsibilities: [
+      "Design APIs and services",
+      "Database modeling and performance",
+      "Deploy and monitor systems",
+    ],
+    requirements: [
+      "3+ years backend experience",
+      "Knowledge of Node.js/Python/Go",
+      "Familiarity with cloud infra",
+    ],
+    experience: "3+ years",
+  },
+  {
+    title: "UI/UX Designer",
+    summary: "Craft delightful product experiences.",
+    responsibilities: [
+      "Design flows and interfaces",
+      "Prototype and iterate",
+      "User research and testing",
+    ],
+    requirements: [
+      "Strong portfolio",
+      "Experience with Figma or similar",
+      "Understanding of frontend constraints",
+    ],
+    experience: "2+ years",
+  },
+];
+
+const gallery = [
+  "https://images.unsplash.com/photo-1542744095-291d1f67b221?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000000",
+  "https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000000",
+  "https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000000",
+  "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000000",
+  "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000000",
+  "https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000000",
+];
+
+const FormInner = () => {
+  const [form, setForm] = useState({
+    fullName: "",
+    email: "",
+    qualification: "",
+    experience: "",
+    department: "",
+  });
+  const [fileName, setFileName] = useState("");
+
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
+
+  const handleFile = (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (f) setFileName(f.name);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // here you'd wire up submission to your API — for now show a success state
+    console.log("Application submitted", form, fileName);
+    setForm({
+      fullName: "",
+      email: "",
+      qualification: "",
+      experience: "",
+      department: "",
+    });
+    setFileName("");
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6 my-12 mt-10">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-sm font-medium mb-2">Full Name</label>
+          <input
+            name="fullName"
+            value={form.fullName}
+            onChange={handleChange}
+            required
+            className="w-full bg-transparent border-0 border-b border-foreground/30 px-0 py-3 text-base placeholder-foreground/40 focus:outline-none"
+            placeholder="Your full name"
+          />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-2">Email</label>
+          <input
+            name="email"
+            type="email"
+            value={form.email}
+            onChange={handleChange}
+            required
+            className="w-full bg-transparent border-0 border-b border-foreground/30 px-0 py-3 text-base placeholder-foreground/40 focus:outline-none"
+            placeholder="you@company.com"
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-sm font-medium mb-2">
+            Qualification
+          </label>
+          <input
+            name="qualification"
+            value={form.qualification}
+            onChange={handleChange}
+            required
+            className="w-full bg-transparent border-0 border-b border-foreground/30 px-0 py-3 text-base placeholder-foreground/40 focus:outline-none"
+            placeholder="e.g. B.Tech / MCA"
+          />
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-2">
+            Experience (years)
+          </label>
+          <input
+            name="experience"
+            type="number"
+            min="0"
+            value={form.experience}
+            onChange={handleChange}
+            required
+            className="w-full bg-transparent border-0 border-b border-foreground/30 px-0 py-3 text-base placeholder-foreground/40 focus:outline-none"
+            placeholder="e.g. 3"
+          />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-sm font-medium mb-2">Department</label>
+          <select
+            name="department"
+            value={form.department}
+            onChange={handleChange}
+            id="selectDepartment"
+            required
+            className="w-full bg-transparent border-b-2 border-white/30 px-0 py-3 text-md text-black focus:outline-none"
+          >
+            <option value="Select department">Select department</option>
+            {openings.map((o) => (
+              <option key={o.title} value={o.title}>
+                {o.title}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium mb-2">
+            Upload resume
+          </label>
+          <input
+            type="file"
+            onChange={handleFile}
+            className="text-sm text-foreground/60"
+            accept=".pdf,.doc,.docx,.txt"
+          />
+          {fileName && (
+            <div className="text-xs text-foreground/60 mt-2">
+              Selected: {fileName}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div
+        className="flex items-center justify-between gap-4"
+        style={{ marginTop: "50px" }}
+      >
+        <motion.button
+          type="submit"
+          animate={{
+            scale: [1, 1.06, 1], // smooth inhale → exhale
+          }}
+          transition={{
+            duration: 2.2, // slower = smoother
+            repeat: Infinity,
+            ease: "easeInOut", // soft, natural curve
+          }}
+          className="flex items-center gap-2 bg-gradient-to-r from-primary to-accent text-white rounded-md px-4 py-3 text-sm font-semibold transition-transform hover:scale-105 w-50 justify-center"
+        >
+          <span> Submit Application</span>
+          <Send className="w-4 h-4" />
+        </motion.button>
+
+        <div className="text-sm text-foreground/70">
+          Or email us at{" "}
+          <a className="underline" href="mailto:contact@mindiii.com">
+            career@mindiii.com
+          </a>
+        </div>
+      </div>
+    </form>
+  );
+};
+
+const Career = () => {
+  // hero parallax
+  const heroRef = useRef(null);
+  const isInView = useInView(heroRef, { once: false });
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 500], [0, 80]);
+
+  return (
+    <div className="min-h-screen text-foreground">
+      {/* HERO: split layout - left text, right image occupying half screen */}
+      <section
+        ref={heroRef}
+        className="relative min-h-screen flex items-center"
+      >
+        <div className="absolute inset-0 flex">
+          {/* left dark area behind text (keeps background darker for readability) */}
+          <div className="hidden min-h-screen w-full" />
+          {/* right image half */}
+          <motion.div className="w-full relative h-full overflow-hidden">
+            <motion.img
+              style={{ y }}
+              src={heroBg}
+              alt="hero"
+              className="absolute inset-0 w-full h-full object-cover filter scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-accent/10 to-transparent mix-blend-overlay" />
+          </motion.div>
+        </div>
+
+        <div className="container mx-auto px-6 relative z-20">
+          <div className="flex flex-col lg:w-1/2 justify-center items-center text-center mx-auto">
+            {/* Text column */}
+            <div className="py-24 lg:py-32">
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8 }}
+                className="max-w-xl lg:ml-12 flex items-center"
+              >
+                <div className="bg-black/80 rounded-2xl p-8 md:p-12 opacity-80">
+                  <motion.h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">
+                    <div className="text-3xl md:text-4xl font-bold mb-4 text-center text-white">
+                      CAREER AT <span className="gradient-text">MINDIII</span>
+                    </div>
+                  </motion.h1>
+
+                  <motion.p className="text-white text-base md:text-lg leading-relaxed">
+                    We offer you a chance to nurture your envisioned dreams with
+                    our diversity-inclusive culture and growth engines.
+                  </motion.p>
+                </div>
+              </motion.div>
+            </div>
+
+            <motion.div
+              animate={{
+                y: [0, -2, 2, -2, 2, 0], // smaller movement
+              }}
+              transition={{
+                duration: 3, // slower motion
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              onClick={() => {
+                const nextSection = document.getElementById("next-section");
+                nextSection?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
+              <IoArrowDownCircleOutline className="w-6 h-6 text-white/80 cursor-pointer" />
+            </motion.div>
+
+            {/* Right column is intentionally empty for layout on lg (image sits behind) */}
+            <div className="hidden lg:block" />
+          </div>
+        </div>
+      </section>
+
+      {/* WHY WORK */}
+      <section
+        className="py-24 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.18)_0%,transparent_60%)]"
+        id="next-section"
+      >
+        <div className="container mx-auto px-6">
+          {/* Heading */}
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
+            Why work at <span className="gradient-text">MINDIII</span>?
+          </h2>
+
+          <p className="text-foreground/70 max-w-3xl mx-auto text-center mb-12">
+            MINDIII transforms businesses for the digital era by adding wings of
+            technology to your business. We elevate your user experience,
+            guiding your journey from brand awareness to customer loyalty.
+          </p>
+
+          {/* Four modern panels - alternating image/text for variety */}
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+            {features.map((feat, idx) => {
+              const imgSrc = gallery[idx] || gallery[0];
+              const isReversed = idx % 2 === 1;
+              return (
+                <motion.div
+                  key={feat.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: idx * 0.08 }}
+                  className={`group relative overflow-hidden rounded-2xl bg-gradient-to-br from-white/6 to-white/3 border border-white/10 p-6 flex flex-col md:flex-row items-center gap-6 shadow-lg hover:shadow-2xl transform transition-all duration-300  hover:border-primary/40 ${
+                    isReversed ? "md:flex-row-reverse" : ""
+                  }`}
+                >
+                  <div className="w-full md:w-1/2 flex-shrink-0">
+                    <div className="relative w-full h-48 md:h-40 lg:h-52 rounded-xl overflow-hidden bg-black/10">
+                      <img
+                        src={imgSrc}
+                        alt={feat.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                    </div>
+                  </div>
+
+                  <div className="w-full md:w-1/2">
+                    <h3 className="text-xl font-semibold mb-2 text-black group-hover:text-primary">
+                      {feat.title}
+                    </h3>
+                    <p className="text-foreground/70 mb-4">{feat.text}</p>
+                    <ul className="text-foreground/60 text-sm space-y-2">
+                      {(feat.responsibilities || feat.requirements || [])
+                        .slice(0, 3)
+                        .map((row, i) => (
+                          <li key={i} className="flex items-start gap-3">
+                            <span className="w-2 h-2 rounded-full bg-primary mt-2" />
+                            <span>{row}</span>
+                          </li>
+                        ))}
+                    </ul>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* OPENINGS / APPLY NOW */}
+      <section className="bg-[radial-gradient(circle_at_bottom,rgba(99,102,241,0.18)_0%,transparent_60%)]">
+        <div className="container mx-auto p-6">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-3xl md:text-4xl font-bold mb-6 text-center"
+          >
+            Join our team - <span className="gradient-text">Apply Now</span>
+          </motion.h2>
+
+          <p className="text-foreground/70 max-w-2xl mx-auto text-center mb-10">
+            Interested in joining MINDIII? Submit your details and resume here —
+            we'll get back to you shortly.
+          </p>
+
+          <div className="max-w-4xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="bg-white/5 backdrop-blur rounded-2xl p-6 md:p-8"
+            >
+              <FormInner />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Career;

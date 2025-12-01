@@ -1,0 +1,77 @@
+.card {
+  position: relative;
+  /* border-radius: 12px; */
+  /* IMPORTANT: remove overflow hidden so borders stay visible */
+  /* overflow: hidden; */
+}
+
+/* All 4 animated borders */
+.topBorder,
+.rightBorder,
+.bottomBorder,
+.leftBorder {
+  position: absolute;
+  background: #82162aeb;
+  opacity: 0;
+  transition: all 0.15s linear;
+}
+
+/* Top */
+.topBorder {
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+}
+
+/* Right */
+.rightBorder {
+  top: 0;
+  right: 0;
+  width: 2px;
+  height: 0%;
+}
+
+/* Bottom */
+.bottomBorder {
+  bottom: 0;
+  right: 0;
+  height: 2px;
+  width: 0%;
+}
+
+/* Left */
+.leftBorder {
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 0%;
+}
+
+/* ---------------- HOVER ANIMATION ---------------- */
+.card:hover .topBorder {
+  width: 80%;
+  opacity: 1;
+  transition-duration: 0.15s;
+}
+
+.card:hover .rightBorder {
+  height: 100%;
+  opacity: 1;
+  transition-duration: 0.15s;
+  transition-delay: 0.15s;
+}
+
+.card:hover .bottomBorder {
+  width: 80%;
+  opacity: 1;
+  transition-duration: 0.15s;
+  transition-delay: 0.3s;
+}
+
+.card:hover .leftBorder {
+  height: 100%;
+  opacity: 1;
+  transition-duration: 0.15s;
+  transition-delay: 0.45s;
+}

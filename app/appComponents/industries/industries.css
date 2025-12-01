@@ -1,0 +1,224 @@
+.industry-badge {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.industry-badge::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(248, 23, 60, 0.32), transparent 65%);
+  opacity: 0.8;
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.industry-badge::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  width: 45%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.7),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+  animation: industry-shimmer 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes industry-shimmer {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(160%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.industry-stats {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.industry-stats::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 5%,
+    rgba(248, 23, 60, 0.07) 30%,
+    rgba(248, 23, 60, 0.12) 50%,
+    rgba(248, 23, 60, 0.07) 70%,
+    transparent 95%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.industry-stats.wave-active::after {
+  animation: industry-wave 1.4s ease-out forwards;
+}
+
+@keyframes industry-wave {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  60% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateX(130%);
+    opacity: 0;
+  }
+}
+
+.capability-reveal {
+  opacity: 0;
+  transform: translateY(30px) scale(0.98);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+}
+
+.capability-reveal.revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.capability-reveal.from-left {
+  transform: translateX(-90px) rotate(-3deg);
+}
+
+.capability-reveal.from-right {
+  transform: translateX(90px) rotate(3deg);
+}
+
+.capability-reveal.from-top {
+  transform: translateY(-80px) scale(0.95);
+}
+
+.capability-reveal.from-left.revealed,
+.capability-reveal.from-right.revealed,
+.capability-reveal.from-top.revealed {
+  transform: translate3d(0, 0, 0) rotate(0) scale(1);
+}
+
+.capability-card {
+  position: relative;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease, box-shadow 0.45s ease;
+}
+
+.capability-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(248, 23, 60, 0.35);
+  box-shadow: 0 25px 60px -35px rgba(248, 23, 60, 0.45);
+}
+
+.spotlight-card {
+  opacity: 0;
+  transform: translateY(24px) scale(0.95);
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spotlight-card--inactive {
+  opacity: 0;
+  transform: translateY(0) scale(0.98);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spotlight-card--active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  z-index: 10;
+}
+
+/* Text scroll animation */
+.spotlight-text-content {
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.spotlight-text--inactive {
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.spotlight-text--active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Image blur animation */
+.spotlight-image-content {
+  transition: filter 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.spotlight-image-content img {
+  transition: filter 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.spotlight-image--inactive {
+  opacity: 0.4;
+}
+
+.spotlight-image--inactive img {
+  filter: blur(10px);
+}
+
+.spotlight-image--active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.spotlight-image--active img {
+  filter: blur(0px);
+}
+
+/* Smooth flip card transition */
+.flip-card {
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+    border-color 0.5s ease, box-shadow 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover {
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s,
+    border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* Smooth flip card transition */
+.flip-card {
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0s,
+    border-color 0.5s ease, box-shadow 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover {
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s,
+    border-color 0.5s ease, box-shadow 0.5s ease;
+}

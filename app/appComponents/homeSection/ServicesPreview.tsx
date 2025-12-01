@@ -1,0 +1,129 @@
+import { Card } from "@/components/ui/card";
+import MotionReveal from "../animated/MotionReveal";
+import { Code, Cloud, Brain, Lock, Zap, Globe } from "lucide-react";
+
+import Image from "next/image";
+
+const services = [
+  {
+    icon: Code,
+    title: "Custom Development",
+    description:
+      "Tailored software solutions engineered to align seamlessly with your unique business goals and long-term vision.",
+    image: null,
+  },
+  {
+    icon: Cloud,
+    title: "Cloud Solutions",
+    description:
+      "Robust, scalable cloud infrastructure and seamless migration services for modern enterprises.",
+    image: "/assets/cloud-infrastructure.jpg",
+  },
+  {
+    icon: Brain,
+    title: "AI & Machine Learning",
+    description:
+      "Intelligent systems that automate processes, reveal insights, and drive strategic decisions.",
+    image: "/assets/ai-ml.jpg",
+  },
+  {
+    icon: Lock,
+    title: "Cybersecurity",
+    description:
+      "End-to-end security solutions that safeguard your infrastructure, data, and applications.",
+    image: "/assets/security.jpg",
+  },
+  {
+    icon: Zap,
+    title: "DevOps Services",
+    description:
+      "Streamline your development pipeline with automated workflows.",
+    image: null,
+  },
+  {
+    icon: Globe,
+    title: "Web Applications",
+    description:
+      "Responsive, high-performance web applications that engage users.",
+    image: null,
+  },
+];
+
+const ServicesPreview = () => {
+  return (
+    <section className="py-16 md:py-24 lg:py-32 relative overflow-hidden min-h-[600px] md:min-h-[700px]">
+      <div className="container relative z-10 px-6 mx-auto">
+        <MotionReveal effect="fade-down" duration={1.2}>
+          <div className="text-center mb-20" data-aos="fade-down">
+            <div className="inline-block px-6 py-2 bg-primary/10 border border-primary/30 rounded-full mb-6">
+              <span className="text-primary font-semibold text-sm tracking-wide">
+                Our Areas of Excellence
+              </span>
+            </div>
+            <h2 className="text-6xl md:text-7xl font-black mb-6 bg-gradient-primary bg-clip-text">
+              Premium Services
+            </h2>
+            <p className="text-foreground/60 text-xl max-w-3xl mx-auto font-medium">
+              Enterprise-grade solutions powered by AI and cutting-edge
+              technology
+            </p>
+          </div>
+        </MotionReveal>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+          {services.map((service, index) => {
+            // Order: left, top, bottom, right respectively for the first four
+            const effects = [
+              "slide-left",
+              "fade-down",
+              "fade-up",
+              "slide-right",
+            ] as const;
+            const effect = effects[index % effects.length];
+            const hideOnLg = index >= 4 ? " lg:hidden" : "";
+            return (
+              <MotionReveal
+                key={index}
+                delay={index * 220}
+                effect={effect}
+                duration={1.2}
+              >
+                <Card
+                  className={
+                    "overflow-hidden hover:shadow-[0_0_60px_rgba(248,23,60,0.25)] hover:-translate-y-2 cursor-pointer bg-background/50 backdrop-blur-sm border-primary/20 group h-full transition-all duration-500" +
+                    hideOnLg
+                  }
+                >
+                  <div className="absolute inset-0 bg-gradient-primary opacity-0 group-hover:opacity-5 transition-opacity duration-500"></div>
+                  {service.image && (
+                    <div className="image-zoom-hover h-48 reveal-fill">
+                      <Image
+                        src={service.image}
+                        width={1000}
+                        height={1000}
+                        alt="Mindiii Logo"
+                      />
+                    </div>
+                  )}
+                  <div className="p-8 relative z-10">
+                    <div className="w-16 h-16 bg-gradient-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:shadow-glow transition-all duration-300 border border-primary/20">
+                      <service.icon className="w-8 h-8 text-primary" />
+                    </div>
+                    <h3 className="text-2xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="text-foreground/70 leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
+                </Card>
+              </MotionReveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ServicesPreview;
