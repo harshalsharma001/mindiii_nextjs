@@ -6,12 +6,6 @@ import {
   ArrowRight,
   Mail,
   ExternalLink,
-  Smartphone,
-  Globe,
-  ShoppingCart,
-  Laptop,
-  Users,
-  Heart,
   TrendingUp,
   Sparkles,
 } from "lucide-react";
@@ -31,8 +25,112 @@ const ElegantPortfolio = () => {
 
   const projects = useMemo(
     () => [
-      {
+       {
         id: 1,
+        title: "Trainza",
+        category: "Mobile App",
+        description:
+          "A web and mobile platform for a company that organizes physical activities like marathons, cycling, and running events. It supports event registrations, fitness club dashboards, activity tracking, and real-time insights for participants and organizers.",
+        image:
+          "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=600&fit=crop&q=80",
+        tags: ["React.js", "Node.js", "Flutter"],
+        gradient: "from-rose-400 to-pink-500",
+        url:"https://club.trainza.co.za/dashboard",
+        
+      },
+      {
+        id: 2,
+        title: "GLOCK",
+        category: "Web Development",
+        description:
+          "A bike rental website built for a company that offers motorbikes on rent. Users can browse available bikes, check pricing, submit rental information, and book rides easily, powered by a fast frontend and secure backend booking system.",
+        image:
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop&q=80",
+        tags: ["React.js", "Node.js"],
+        gradient: "from-coral-400 to-rose-500",
+        url:"https://glockrd.com/",
+        
+      },
+      {
+        id: 3,
+        title: "Ninety Six",
+        category: "Web Development",
+        description:
+          "An AI-powered legal helper platform that assists traffic officers in generating structured challan testimonies for court submission. It automates document creation using intelligent AI processing to save time and reduce manual errors.",
+        image:
+          "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=800&h=600&fit=crop&q=80",
+        tags: ["Next.js", "Python"],
+        gradient: "from-red-400 to-rose-500",
+         url:"https://ninetysix.app/",
+      
+        },
+      {
+        id: 4,
+        title: "Nobeep",
+        category: "E-commerce",
+        description:
+          "A community-driven support platform connecting members of a specific community to help each other in finance, business, and education. It encourages collaboration, mentorship, opportunity sharing, and community ecosystem growth through a digital dashboard.",
+        image:
+          "https://images.unsplash.com/photo-1557821552-17105176677c?w=800&h=600&fit=crop&q=80",
+        tags: ["Next.js", "Python"],
+        gradient: "from-pink-400 to-red-500",
+        url:"https://admin.nobeep.ca/en/dashboard",
+        
+      },
+      {
+        id: 5,
+        title: "In-Detail",
+        category: "Mobile App",
+        description:
+          "A work and task tracking system designed for teams and businesses to monitor daily progress, manage tasks, maintain structured logs, and analyze productivity. It helps organizations streamline workflow and improve efficiency with clear progress visibility.",
+        image:
+          "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=600&fit=crop&q=80",
+        tags: ["Next.js", "Python"],
+        gradient: "from-rose-400 to-pink-600",
+        url:"https://work.in-detail.com/",
+      
+      },
+      {
+        id: 6,
+        title: "Reservision",
+        category: "Web Development",
+        description:
+          "A complete travel and ride booking solution that enables pickup, drop, and ride customization based on user facility preferences. It helps optimize travel requirements by allowing users to select needed services and ride features for improved experience.",
+        image:
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop&q=80",
+        tags: ["Angular", "Android (Java)", "PHP"],
+        gradient: "from-red-400 to-pink-500",
+        url:"https://reservision.org",
+      
+      },
+      {
+        id: 7,
+        title: "Marcadoba",
+        category: "Web Development",
+        description:
+          "A shopping platform with both website and Android app support that allows users to browse products, shop online, and place orders seamlessly. It includes structured product and order management with backend services for a smooth mobile commerce experience.",
+        image:
+          "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop&q=80",
+        tags: ["Next.js", "Node.js", "Android (Java)"],
+        gradient: "from-rose-500 to-red-400",
+        url:"",
+      
+      },
+      {
+        id: 8,
+        title: "City to City",
+        category: "Web Development",
+        description:
+          "A scalable taxi and auto ride booking platform for web and mobile users. It supports quick ride bookings, trip detail management, and is powered by a real-time capable backend designed for fast and reliable transport service operations.",
+        image:
+          "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=600&fit=crop&q=80",
+        tags: ["React.js", "React Native", "Node.js"],
+        gradient: "from-pink-500 to-rose-600",
+        url:"https://city2city.co.uk",
+      
+      },
+      {
+        id: 9,
         title: "Dovies Fitness",
         category: "Mobile App",
         description:
@@ -41,10 +139,11 @@ const ElegantPortfolio = () => {
           "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=600&fit=crop&q=80",
         tags: ["React Native", "Node.js", "MongoDB"],
         gradient: "from-rose-400 to-pink-500",
-        icon: Smartphone,
+        url:"",
+      
       },
       {
-        id: 2,
+        id: 10,
         title: "ConnektUs Platform",
         category: "Web Development",
         description:
@@ -53,10 +152,11 @@ const ElegantPortfolio = () => {
           "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop&q=80",
         tags: ["React", "TypeScript", "PostgreSQL"],
         gradient: "from-coral-400 to-rose-500",
-        icon: Users,
+        url:"",
+      
       },
       {
-        id: 3,
+        id: 11,
         title: "Hobort Shipping",
         category: "Web Development",
         description:
@@ -65,10 +165,11 @@ const ElegantPortfolio = () => {
           "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=800&h=600&fit=crop&q=80",
         tags: ["Vue.js", "Laravel", "MySQL"],
         gradient: "from-red-400 to-rose-500",
-        icon: Globe,
+        url:"",
+      
       },
       {
-        id: 4,
+        id: 12,
         title: "E-Commerce Marketplace",
         category: "E-commerce",
         description:
@@ -77,10 +178,11 @@ const ElegantPortfolio = () => {
           "https://images.unsplash.com/photo-1557821552-17105176677c?w=800&h=600&fit=crop&q=80",
         tags: ["Next.js", "Stripe", "Redis"],
         gradient: "from-pink-400 to-red-500",
-        icon: ShoppingCart,
+        url:"",
+      
       },
       {
-        id: 5,
+        id: 13,
         title: "HealthCare Management",
         category: "Mobile App",
         description:
@@ -89,10 +191,11 @@ const ElegantPortfolio = () => {
           "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=600&fit=crop&q=80",
         tags: ["Flutter", "Firebase", "Python"],
         gradient: "from-rose-400 to-pink-600",
-        icon: Heart,
+        url:"",
+      
       },
       {
-        id: 6,
+        id: 14,
         title: "Enterprise CMS Solution",
         category: "Web Development",
         description:
@@ -101,10 +204,11 @@ const ElegantPortfolio = () => {
           "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop&q=80",
         tags: ["Strapi", "React", "PostgreSQL"],
         gradient: "from-red-400 to-pink-500",
-        icon: Laptop,
+        url:"",
+      
       },
       {
-        id: 7,
+        id: 15,
         title: "TWR Corporate Portal",
         category: "Web Development",
         description:
@@ -113,10 +217,11 @@ const ElegantPortfolio = () => {
           "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop&q=80",
         tags: ["React", "Node.js", "MongoDB"],
         gradient: "from-rose-500 to-red-400",
-        icon: Laptop,
+        url:"",
+      
       },
       {
-        id: 8,
+        id: 16,
         title: "Qvafy Social Platform",
         category: "Web Development",
         description:
@@ -125,10 +230,11 @@ const ElegantPortfolio = () => {
           "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=600&fit=crop&q=80",
         tags: ["Vue", "Laravel", "Redis"],
         gradient: "from-pink-500 to-rose-600",
-        icon: Users,
+        url:"",
+      
       },
       {
-        id: 9,
+        id: 17,
         title: "Bahamas Edu",
         category: "E-commerce",
         description:
@@ -137,10 +243,11 @@ const ElegantPortfolio = () => {
           "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop&q=80",
         tags: ["Next.js", "Stripe", "MongoDB"],
         gradient: "from-coral-400 to-pink-500",
-        icon: ShoppingCart,
+        url:"",
+      
       },
       {
-        id: 10,
+        id: 18,
         title: "ParkSwap",
         category: "Mobile App",
         description:
@@ -149,10 +256,11 @@ const ElegantPortfolio = () => {
           "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=600&fit=crop&q=80",
         tags: ["React Native", "Firebase"],
         gradient: "from-red-400 to-rose-600",
-        icon: Smartphone,
+        url:"",
+      
       },
       {
-        id: 11,
+        id: 19,
         title: "Furly Community",
         category: "Mobile App",
         description:
@@ -161,10 +269,11 @@ const ElegantPortfolio = () => {
           "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop&q=80",
         tags: ["Flutter", "Node.js"],
         gradient: "from-pink-400 to-rose-500",
-        icon: Users,
+        url:"",
+      
       },
       {
-        id: 12,
+        id: 20,
         title: "Greystate Municipal",
         category: "Web Development",
         description:
@@ -173,7 +282,8 @@ const ElegantPortfolio = () => {
           "https://images.unsplash.com/photo-1492724441997-5dc865305da7?w=800&h=600&fit=crop&q=80",
         tags: ["React", "PostgreSQL"],
         gradient: "from-rose-500 to-pink-600",
-        icon: Globe,
+       url:"",
+
       },
     ],
     []
@@ -472,11 +582,18 @@ const ElegantPortfolio = () => {
                       </div>
 
                       {/* View Button */}
-                      <div className="absolute top-5 right-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
-                        <button className="p-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-lg hover:scale-110 transition-transform">
-                          <ExternalLink className="w-5 h-5" />
-                        </button>
-                      </div>
+                       {project.url && (
+                  <div className="absolute top-5 right-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block p-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-lg hover:scale-110 transition-transform"
+                    >
+                      <ExternalLink className="w-5 h-5" />
+                    </a>
+                  </div>
+                )}
                     </div>
                   </div>
                 </motion.div>
