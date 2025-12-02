@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { ROUTES } from "@/utils/constants";
 import Link from "next/link";
+import Image from "next/image";
 
 const ElegantPortfolio = () => {
   const [visibleCount, setVisibleCount] = useState(9);
@@ -32,7 +33,7 @@ const ElegantPortfolio = () => {
         description:
           "A web and mobile platform for a company that organizes physical activities like marathons, cycling, and running events. It supports event registrations, fitness club dashboards, activity tracking, and real-time insights for participants and organizers.",
         image:
-          "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=600&fit=crop&q=80",
+          "/project/Trainza.png",
         tags: ["React.js", "Node.js", "Flutter"],
         gradient: "from-rose-400 to-pink-500",
         url:"https://club.trainza.co.za/dashboard",
@@ -45,7 +46,7 @@ const ElegantPortfolio = () => {
         description:
           "A bike rental website built for a company that offers motorbikes on rent. Users can browse available bikes, check pricing, submit rental information, and book rides easily, powered by a fast frontend and secure backend booking system.",
         image:
-          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop&q=80",
+          "/project/GLock.png",
         tags: ["React.js", "Node.js"],
         gradient: "from-coral-400 to-rose-500",
         url:"https://glockrd.com/",
@@ -58,7 +59,7 @@ const ElegantPortfolio = () => {
         description:
           "An AI-powered legal helper platform that assists traffic officers in generating structured challan testimonies for court submission. It automates document creation using intelligent AI processing to save time and reduce manual errors.",
         image:
-          "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=800&h=600&fit=crop&q=80",
+          "https://ninetysix.app/_next/static/media/logo1.276626aa.png",
         tags: ["Next.js", "Python"],
         gradient: "from-red-400 to-rose-500",
          url:"https://ninetysix.app/",
@@ -71,7 +72,7 @@ const ElegantPortfolio = () => {
         description:
           "A community-driven support platform connecting members of a specific community to help each other in finance, business, and education. It encourages collaboration, mentorship, opportunity sharing, and community ecosystem growth through a digital dashboard.",
         image:
-          "https://images.unsplash.com/photo-1557821552-17105176677c?w=800&h=600&fit=crop&q=80",
+          "/project/NoBeep.png",
         tags: ["Next.js", "Python"],
         gradient: "from-pink-400 to-red-500",
         url:"https://admin.nobeep.ca/en/dashboard",
@@ -84,7 +85,7 @@ const ElegantPortfolio = () => {
         description:
           "A work and task tracking system designed for teams and businesses to monitor daily progress, manage tasks, maintain structured logs, and analyze productivity. It helps organizations streamline workflow and improve efficiency with clear progress visibility.",
         image:
-          "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=600&fit=crop&q=80",
+          "/project/InDetail.png",
         tags: ["Next.js", "Python"],
         gradient: "from-rose-400 to-pink-600",
         url:"https://work.in-detail.com/",
@@ -97,7 +98,7 @@ const ElegantPortfolio = () => {
         description:
           "A complete travel and ride booking solution that enables pickup, drop, and ride customization based on user facility preferences. It helps optimize travel requirements by allowing users to select needed services and ride features for improved experience.",
         image:
-          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop&q=80",
+          "/project/reservision.png",
         tags: ["Angular", "Android (Java)", "PHP"],
         gradient: "from-red-400 to-pink-500",
         url:"https://reservision.org",
@@ -123,7 +124,7 @@ const ElegantPortfolio = () => {
         description:
           "A scalable taxi and auto ride booking platform for web and mobile users. It supports quick ride bookings, trip detail management, and is powered by a real-time capable backend designed for fast and reliable transport service operations.",
         image:
-          "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=600&fit=crop&q=80",
+          "/project/City2City.png",
         tags: ["React.js", "React Native", "Node.js"],
         gradient: "from-pink-500 to-rose-600",
         url:"https://city2city.co.uk",
@@ -136,7 +137,7 @@ const ElegantPortfolio = () => {
         description:
           "Complete fitness companion with workout tracking, personalized nutrition plans, and 4K exercise video library.",
         image:
-          "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=600&fit=crop&q=80",
+          "/project/dovies.webp",
         tags: ["React Native", "Node.js", "MongoDB"],
         gradient: "from-rose-400 to-pink-500",
         url:"",
@@ -147,9 +148,9 @@ const ElegantPortfolio = () => {
         title: "ConnektUs Platform",
         category: "Web Development",
         description:
-          "Lifestyle platform empowering personal growth with integrated mental health resources and professional development tools.",
+          "ConnektUs is an employment social media platform for the not-so-corporate. Our central goal is to move individuals to find joy in the working environment. Our foundation is intended to assist you with all your employment needs.",
         image:
-          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop&q=80",
+          "/project/connektus.png",
         tags: ["React", "TypeScript", "PostgreSQL"],
         gradient: "from-coral-400 to-rose-500",
         url:"",
@@ -160,9 +161,9 @@ const ElegantPortfolio = () => {
         title: "Hobort Shipping",
         category: "Web Development",
         description:
-          "Revolutionary shipping experience platform with real-time tracking and global logistics management.",
+          "Hobort Shipping - Feel A new amazing shipping experience With US Hobort Shipping services was Founded in 2018 and is headquartered in Accra, Ghana With access to an integrated global network of road, rail, and sea transport resources.",
         image:
-          "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=800&h=600&fit=crop&q=80",
+          "/project/hobortshipping.png",
         tags: ["Vue.js", "Laravel", "MySQL"],
         gradient: "from-red-400 to-rose-500",
         url:"",
@@ -170,12 +171,12 @@ const ElegantPortfolio = () => {
       },
       {
         id: 12,
-        title: "E-Commerce Marketplace",
+        title: "EncantoVIP",
         category: "E-commerce",
         description:
-          "High-performance online marketplace with secure payment processing and intelligent inventory management.",
+          "The Best Colombian Clothes in Spain! Butt Lift Jeans, Colombian Shapewear, Dresses, Jewelry, Lingerie and all kinds of Accessories. The best of Colombia at the best price, Leaders in Current Fashion.",
         image:
-          "https://images.unsplash.com/photo-1557821552-17105176677c?w=800&h=600&fit=crop&q=80",
+          "/project/encantovip.png",
         tags: ["Next.js", "Stripe", "Redis"],
         gradient: "from-pink-400 to-red-500",
         url:"",
@@ -183,12 +184,12 @@ const ElegantPortfolio = () => {
       },
       {
         id: 13,
-        title: "HealthCare Management",
+        title: "Koobi",
         category: "Mobile App",
         description:
-          "Comprehensive patient management system with appointment scheduling and telemedicine capabilities.",
+          "Koobi is a beautifully designed platform that enables you to Search, Discover, Compare and Book the best Hair & Beauty service providers near you. All done simply, effortlessly and efficiently at your fingertips.",
         image:
-          "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=600&fit=crop&q=80",
+          "/project/koobi.png",
         tags: ["Flutter", "Firebase", "Python"],
         gradient: "from-rose-400 to-pink-600",
         url:"",
@@ -196,12 +197,12 @@ const ElegantPortfolio = () => {
       },
       {
         id: 14,
-        title: "Enterprise CMS Solution",
+        title: "Qvazon",
         category: "Web Development",
         description:
-          "Scalable headless CMS solution with multi-language support and advanced content workflows.",
+          "You can Shop Online for Men & Women Clothing, Shoes, Kid's fashion, Home Decor & Kitchen Appliances & Much More! Best Sellers a wide range of fashion & lifestyle products from top brands at the best prices.",
         image:
-          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop&q=80",
+          "/project/qvazon.png",
         tags: ["Strapi", "React", "PostgreSQL"],
         gradient: "from-red-400 to-pink-500",
         url:"",
@@ -209,12 +210,12 @@ const ElegantPortfolio = () => {
       },
       {
         id: 15,
-        title: "TWR Corporate Portal",
+        title: "TWR",
         category: "Web Development",
         description:
-          "Enterprise corporate portal with admin dashboard and employee management system.",
+          "The TWR app is your home for development. Relax, learn, understand and LEVEL UP",
         image:
-          "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop&q=80",
+          "/project/Twr.png",
         tags: ["React", "Node.js", "MongoDB"],
         gradient: "from-rose-500 to-red-400",
         url:"",
@@ -222,12 +223,12 @@ const ElegantPortfolio = () => {
       },
       {
         id: 16,
-        title: "Qvafy Social Platform",
+        title: "Qvafy",
         category: "Web Development",
         description:
           "Social engagement platform with community features and real-time interactions.",
         image:
-          "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=600&fit=crop&q=80",
+          "/project/Qvafy.png",
         tags: ["Vue", "Laravel", "Redis"],
         gradient: "from-pink-500 to-rose-600",
         url:"",
@@ -240,7 +241,7 @@ const ElegantPortfolio = () => {
         description:
           "Education marketplace experience with course management and student tracking.",
         image:
-          "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop&q=80",
+          "/project/bahamas.png",
         tags: ["Next.js", "Stripe", "MongoDB"],
         gradient: "from-coral-400 to-pink-500",
         url:"",
@@ -253,7 +254,7 @@ const ElegantPortfolio = () => {
         description:
           "On-demand exchange and marketplace platform for parking spaces.",
         image:
-          "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=600&fit=crop&q=80",
+          "/project/ParkSwap.png",
         tags: ["React Native", "Firebase"],
         gradient: "from-red-400 to-rose-600",
         url:"",
@@ -261,12 +262,12 @@ const ElegantPortfolio = () => {
       },
       {
         id: 19,
-        title: "Furly Community",
+        title: "Furly",
         category: "Mobile App",
         description:
           "Community focused mobile app with social features and group activities.",
         image:
-          "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop&q=80",
+          "/project/furly.png",
         tags: ["Flutter", "Node.js"],
         gradient: "from-pink-400 to-rose-500",
         url:"",
@@ -274,12 +275,12 @@ const ElegantPortfolio = () => {
       },
       {
         id: 20,
-        title: "Greystate Municipal",
+        title: "Greystate",
         category: "Web Development",
         description:
           "Data-driven municipal platform for city management and citizen services.",
         image:
-          "https://images.unsplash.com/photo-1492724441997-5dc865305da7?w=800&h=600&fit=crop&q=80",
+          "/project/greystate.png",
         tags: ["React", "PostgreSQL"],
         gradient: "from-rose-500 to-pink-600",
        url:"",
@@ -552,11 +553,13 @@ const ElegantPortfolio = () => {
                     <div className="relative bg-white border border-rose-200 rounded-3xl overflow-hidden shadow-2xl hover:shadow-3xl hover:-translate-y-3 transition-all duration-500 h-full flex flex-col">
                       {/* Image */}
                       <div className="relative overflow-hidden h-64">
-                        <img
+                        <Image
                           src={project.image}
                           alt={project.title}
+                          width={1000}
+                          height={1000}
                           loading="lazy"
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                          className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                       </div>
