@@ -13,7 +13,7 @@ import MotionReveal from "../animated/MotionReveal";
 const tiles = [
   {
     src: "/assets/hero-tech.jpg",
-    title: "Web & App",
+    title: "Web & Mobile App",
     subtitle: "Modern, scalable digital experiences",
     description:
       "We build responsive websites and feature-rich mobile apps tailored for performance and user engagement.",

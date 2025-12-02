@@ -72,7 +72,7 @@ const HeroSection = () => {
               >
                 Transforming your vision into intelligent, high-performance
                 digital solutions-combining AI innovation with premium web and
-                mobile development.
+                mobile app development.
               </motion.p>
 
               <motion.div
