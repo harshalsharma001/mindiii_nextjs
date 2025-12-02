@@ -7,7 +7,7 @@ export const editorialHighlights = [
     category: "Cloud Computing",
     tone: "Tech Analysis",
     image:
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80",
+      "https://images.unsplash.com/photo-1667984390553-7f439e6ae401?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Q2xvdWQlMjBDb21wdXRpbmd8ZW58MHx8MHx8fDA%3D",
     content: `Cloud computing is no longer optional—it's the backbone of digital transformation. As companies move toward automation, hybrid work, and data-driven decision-making, the future of cloud computing is shaping how businesses scale and innovate.
 
 ## What Is Driving the Future of Cloud Computing?
@@ -86,10 +86,10 @@ Cloud computing is evolving into a smarter, faster, and more secure ecosystem. B
     title: "Why Every Business Needs Reliable ERP Implementation",
     excerpt:
       "In today's competitive environment, businesses need real-time visibility, automation, and data accuracy to grow. This is why ERP implementation has become a priority for organizations of all sizes.",
-    category: "Robotics",
-    tone: "Deep dive",
+    category: "Enterprise",
+    tone: "Informative",
     image:
-      "https://www.mindiii.com/wp-content/uploads/2024/04/About_6_image.png",
+      "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8ZXJwfGVufDB8fDB8fHww",
     content: `In today’s competitive environment, businesses need real-time visibility, automation, and data accuracy to grow. This is why ERP implementation has become a priority for organizations of all sizes.
 
 ## What Makes ERP Essential for Businesses?
@@ -143,9 +143,9 @@ MINDIII provides customized ERP development and integration solutions tailored t
     excerpt:
       "With over 6.5 billion smartphone users worldwide, mobile app development is one of the fastest-growing digital industries. Businesses today rely on mobile apps to boost customer engagement, automate processes, and increase revenue.",
     category: "Mobile Development",
-    tone: "Trend Report",
+    tone: "Trend",
     image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=80",
+      "https://images.unsplash.com/photo-1618761714954-0b8cd0026356?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bW9iaWxlJTIwYXBwJTIwZGV2ZWxvcG1lbnR8ZW58MHx8MHx8fDA%3D",
     content: `With over 6.5 billion smartphone users worldwide, mobile app development is one of the fastest-growing digital industries. Businesses today rely on mobile apps to boost customer engagement, automate processes, and increase revenue.
 
 ## 2025 Mobile App Development Trends
@@ -210,7 +210,7 @@ MINDIII builds high-performance, scalable, and user-centric mobile apps for busi
     category: "Cybersecurity",
     tone: "Insight",
     image:
-      "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1200&q=80",
+      "https://images.unsplash.com/photo-1660644807804-ffacfd7a4137?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGN5YmVyc2VjdXJpdHl8ZW58MHx8MHx8fDA%3D",
     content: `As businesses grow online, so do cybersecurity risks. Every organization must prioritize strong cybersecurity practices to safeguard data and maintain customer trust.
 
 ## Common Cyber Threats
@@ -270,7 +270,7 @@ MINDIII provides secure cloud solutions, cybersecurity consulting, data protecti
     category: "Process Design",
     tone: "Guide",
     image:
-      "https://www.mindiii.com/wp-content/themes/mindiiitheme/assets/about_image/why_choose_image3.png",
+      "https://images.unsplash.com/photo-1587440871875-191322ee64b0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHVpJTJGdXglMjBkZXNpZ258ZW58MHx8MHx8fDA%3D",
     content: `In the digital world, UI/UX design determines whether users stay on your app or uninstall it within seconds. Good design builds trust, boosts engagement, and improves conversions.
 
 ## Importance of UI/UX in Modern Applications
@@ -310,7 +310,8 @@ MINDIII creates engaging, intuitive, and visually appealing designs that drive u
       "Every business today needs digital transformation to stay competitive. It goes beyond technology - it includes culture, operations, customer experience, and long-term strategy.",
     category: "Future of Work",
     tone: "Perspective",
-    image: "/assets/cloud-infrastructure.jpg",
+    image:
+      "https://images.unsplash.com/photo-1644325349124-d1756b79dd42?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZGlnaXRhbCUyMFRyYW5zZm9ybWF0aW9ufGVufDB8fDB8fHww",
     content: `Every business today needs digital transformation to stay competitive. It goes beyond technology—it includes culture, operations, customer experience, and long-term strategy.
 
 ## Steps in a Successful Digital Transformation Roadmap

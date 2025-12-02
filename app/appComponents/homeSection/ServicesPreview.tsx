@@ -24,14 +24,16 @@ const services = [
     title: "AI & Machine Learning",
     description:
       "Intelligent systems that automate processes, reveal insights, and drive strategic decisions.",
-    image: "/assets/ai-ml.jpg",
+    image:
+      "https://images.unsplash.com/photo-1697577418970-95d99b5a55cf?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YWl8ZW58MHx8MHx8fDA%3D",
   },
   {
     icon: Lock,
     title: "Cybersecurity",
     description:
       "End-to-end security solutions that safeguard your infrastructure, data, and applications.",
-    image: "/assets/security.jpg",
+    image:
+      "https://images.unsplash.com/photo-1614064548237-096f735f344f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y3liZXIlMjBzZWN1cml0eXxlbnwwfHwwfHx8MA%3D%3D",
   },
   {
     icon: Zap,
@@ -103,6 +105,7 @@ const ServicesPreview = () => {
                         width={1000}
                         height={1000}
                         alt="Mindiii Logo"
+                        className="object-cover h-full"
                       />
                     </div>
                   )}

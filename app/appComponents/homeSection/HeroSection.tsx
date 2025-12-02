@@ -5,12 +5,45 @@ import { ROUTES } from "@/utils/constants";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const HeroSection = () => {
   const router = useRouter();
   const { scrollY } = useScroll();
   const yMain = useTransform(scrollY, [0, 600], [0, -30]);
   const yFloat = useTransform(scrollY, [0, 600], [0, 20]);
+  const words = ["Future", "Innovation", "World", "Vision", "Success"];
+  const [text, setText] = useState(words[0]);
+  const [wordIndex, setWordIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentWord = words[wordIndex];
+    const typingSpeed = isDeleting ? 60 : 120;
+
+    const timeout = setTimeout(() => {
+      if (!isDeleting) {
+        // TYPING
+        setText(currentWord.substring(0, text.length + 1));
+
+        // When typing completes → WAIT → start deleting
+        if (text === currentWord) {
+          setTimeout(() => setIsDeleting(true), 4000); // only delay
+        }
+      } else {
+        // DELETING
+        setText(currentWord.substring(0, text.length - 1));
+
+        // When deleting completes → switch instantly, NO delay
+        if (text === "") {
+          setIsDeleting(false);
+          setWordIndex((wordIndex + 1) % words.length);
+        }
+      }
+    }, typingSpeed);
+
+    return () => clearTimeout(timeout);
+  }, [text, isDeleting]);
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-14 bg-white">
@@ -36,7 +69,7 @@ const HeroSection = () => {
                   />
                 </div>
 
-                <div className="inline-block px-6 py-3 bg-gray-50 border border-gray-200 rounded-full mb-8 ">
+                <div className="inline-block px-6 py-3 bg-gray-50 border border-gray-200 rounded-full mb-8 hover:border-primary/40">
                   <span className="text-primary font-semibold text-sm tracking-wide flex items-center gap-2">
                     <Sparkles className="animate-spin-slow text-primarys" /> A
                     Trusted IT Partner
@@ -44,7 +77,8 @@ const HeroSection = () => {
                 </div>
                 <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.15] tracking-[-0.02em] mb-6">
                   <span className="block text-gray-900 font-bold">
-                    Shape the
+                    <span className="hover:gradient-text">Shape </span>
+                    <span className="hover:gradient-text">the</span>
                   </span>
                   <span
                     className="block mt-2 font-bold"
@@ -56,16 +90,18 @@ const HeroSection = () => {
                       backgroundClip: "text",
                     }}
                   >
-                    Future
+                    {/* Future */}
+                    {text || "\u00A0"}
                   </span>
                   <span className="block text-gray-800 font-bold mt-2">
-                    with Us
+                    <span className="hover:gradient-text">with </span>
+                    <span className="hover:gradient-text">Us</span>
                   </span>
                 </h1>
               </motion.div>
 
               <motion.p
-                className="text-lg md:text-xl lg:text-2xl text-gray-600 max-w-2xl font-normal leading-[1.7] mb-2"
+                className="text-lg md:text-xl lg:text-2xl text-gray-600 max-w-2xl font-normal leading-[1.7] mb-2 hover:text-gray-800 transition-colors duration-300"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
