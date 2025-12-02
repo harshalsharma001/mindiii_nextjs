@@ -6,24 +6,31 @@ import MotionReveal from "../animated/MotionReveal";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
 import { FiPhoneCall } from "react-icons/fi";
+import { useForm } from "react-hook-form";
+import ValidationSchema from "../../../utils/ValidationSchema";
 
 const ContactForm: React.FC = () => {
   const [formData, setFormData] = useState({
-    name: "",
+    fullname: "",
     email: "",
     phone: "",
     message: "",
   });
+
+  const { register, handleSubmit, formState, setValue, watch } = useForm({
+    mode: "onChange",
+  });
+
   const [focusedField, setFocusedField] = useState<string | null>(null);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleCallApi = (data) => {
     toast.success("Message sent — we'll reply shortly.");
-    setFormData({ name: "", email: "", phone: "", message: "" });
+
+    console.log("Submitted:", data);
   };
 
   const container = {
@@ -38,6 +45,14 @@ const ContactForm: React.FC = () => {
     { id: "email", label: "Email Address", type: "email", required: true },
     { id: "phone", label: "Phone Number", type: "tel", required: false },
   ];
+
+  const handleKeyPress = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    if (e.target.value == " ") setValue(e.target.name, e.target.value.trim());
+  };
+
+  console.log("focusedField", focusedField);
 
   return (
     <div className="relative overflow-hidden bg-[radial-gradient(circle_at_bottom,rgba(99,102,241,0.18)_0%,transparent_60%)]">
@@ -95,7 +110,7 @@ const ContactForm: React.FC = () => {
           {/* Form panel */}
           <MotionReveal delay={220} effect="slide-right">
             <motion.form
-              onSubmit={handleSubmit}
+              onSubmit={handleSubmit(handleCallApi)}
               className="space-y-6 p-8 relative"
               initial="hidden"
               whileInView="visible"
@@ -118,46 +133,135 @@ const ContactForm: React.FC = () => {
                 <FiPhoneCall className="w-64 h-64 text-primary/10" />
               </motion.div>
 
-              {inputs.map((inp) => {
-                const hasValue = Boolean((formData as any)[inp.id]);
-                const isFocused = focusedField === inp.id;
-                return (
-                  <motion.div key={inp.id} variants={item} className="relative">
-                    <label
-                      htmlFor={inp.id}
-                      className={`block text-sm font-medium mb-2 transition-colors ${
-                        isFocused || hasValue
-                          ? "text-primary"
-                          : "text-foreground/80"
-                      }`}
-                    >
-                      {inp.label}
-                    </label>
+              {/* Name */}
+              {/* Name */}
+              <motion.div variants={item} className="relative">
+                <label
+                  htmlFor="fullname"
+                  className={`block text-sm font-medium mb-2 transition-colors ${
+                    focusedField === "fullname" || formData.fullname
+                      ? "text-primary"
+                      : "text-foreground/80"
+                  }`}
+                >
+                  Your Name
+                </label>
 
-                    <input
-                      id={inp.id}
-                      name={inp.id}
-                      type={inp.type}
-                      value={(formData as any)[inp.id]}
-                      onChange={handleChange}
-                      onFocus={() => setFocusedField(inp.id)}
-                      onBlur={() => setFocusedField(null)}
-                      placeholder={inp.label}
-                      className="w-full bg-transparent border-0 border-b border-foreground/30 px-0 py-3 text-base placeholder-foreground/40 focus:outline-none"
-                    />
+                <input
+                  id="fullname"
+                  type="text"
+                  placeholder="Your Name"
+                  className="w-full bg-transparent border-0 border-b border-foreground/30 
+    px-0 py-3 text-base placeholder-foreground/40 focus:outline-none"
+                  onFocus={() => setFocusedField("fullname")}
+                  onBlur={() => setFocusedField(null)}
+                  {...register("fullname", {
+                    ...ValidationSchema.fullname,
+                    onChange: (e) => handleKeyPress(e), // optional
+                  })}
+                />
 
-                    <motion.span
-                      className="absolute left-0 bottom-0 h-[2px] bg-gradient-to-r from-primary to-accent"
-                      initial={{ scaleX: 0 }}
-                      animate={
-                        isFocused || hasValue ? { scaleX: 1 } : { scaleX: 0 }
-                      }
-                      transition={{ duration: 0.28 }}
-                      style={{ originX: 0 }}
-                    />
-                  </motion.div>
-                );
-              })}
+                {formState.errors.fullname && (
+                  <p className="text-red-500 text-sm mt-1">
+                    {formState.errors.fullname.message}
+                  </p>
+                )}
+
+                <motion.span
+                  className="absolute left-0 bottom-0 h-[2px] bg-gradient-to-r from-primary to-accent"
+                  initial={{ scaleX: 0 }}
+                  animate={
+                    focusedField === "fullname" || watch("fullname")
+                      ? { scaleX: 1 }
+                      : { scaleX: 0 }
+                  }
+                  transition={{ duration: 0.28 }}
+                  style={{ originX: 0 }}
+                />
+              </motion.div>
+
+              {/* Email */}
+              <motion.div variants={item} className="relative">
+                <label
+                  htmlFor="email"
+                  className={`block text-sm font-medium mb-2 transition-colors ${
+                    focusedField === "email" || formData.email
+                      ? "text-primary"
+                      : "text-foreground/80"
+                  }`}
+                >
+                  Email Address
+                </label>
+
+                <input
+                  id="email"
+                  type="email"
+                  placeholder="Email Address"
+                  className="w-full bg-transparent border-0 border-b border-foreground/30 px-0 py-3 text-base placeholder-foreground/40 focus:outline-none"
+                  onFocus={() => setFocusedField("email")}
+                  onBlur={() => setFocusedField(null)}
+                  {...register("email", {
+                    ...ValidationSchema.email,
+                    onChange: (e) => handleKeyPress(e), // optional
+                  })}
+                />
+
+                {formState.errors.email && (
+                  <p className="text-red-500 text-sm mt-1">
+                    {formState.errors.email.message}
+                  </p>
+                )}
+
+                <motion.span
+                  className="absolute left-0 bottom-0 h-[2px] bg-gradient-to-r from-primary to-accent"
+                  initial={{ scaleX: 0 }}
+                  animate={
+                    focusedField === "email" || formData.email
+                      ? { scaleX: 1 }
+                      : { scaleX: 0 }
+                  }
+                  transition={{ duration: 0.28 }}
+                  style={{ originX: 0 }}
+                />
+              </motion.div>
+
+              {/* Phone */}
+              <motion.div variants={item} className="relative">
+                <label
+                  htmlFor="phone"
+                  className={`block text-sm font-medium mb-2 transition-colors ${
+                    focusedField === "phone" || formData.phone
+                      ? "text-primary"
+                      : "text-foreground/80"
+                  }`}
+                >
+                  Phone Number
+                </label>
+
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  onFocus={() => setFocusedField("phone")}
+                  onBlur={() => setFocusedField(null)}
+                  placeholder="Phone Number"
+                  className="w-full bg-transparent border-0 border-b border-foreground/30 px-0 py-3 text-base placeholder-foreground/40 focus:outline-none"
+                />
+
+                <motion.span
+                  className="absolute left-0 bottom-0 h-[2px] bg-gradient-to-r from-primary to-accent"
+                  initial={{ scaleX: 0 }}
+                  animate={
+                    focusedField === "phone" || formData.phone
+                      ? { scaleX: 1 }
+                      : { scaleX: 0 }
+                  }
+                  transition={{ duration: 0.28 }}
+                  style={{ originX: 0 }}
+                />
+              </motion.div>
 
               {/* Message */}
               <motion.div variants={item} className="relative">
@@ -173,14 +277,20 @@ const ContactForm: React.FC = () => {
                 </label>
                 <textarea
                   id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  onFocus={() => setFocusedField("message")}
-                  onBlur={() => setFocusedField(null)}
                   placeholder="Tell us about your project..."
                   className="w-full bg-transparent border-0 border-b border-foreground/30 px-0 py-3 text-base placeholder-foreground/40 focus:outline-none min-h-[120px] resize-none"
+                  onFocus={() => setFocusedField("message")}
+                  onBlur={() => setFocusedField(null)}
+                  {...register("message", {
+                    ...ValidationSchema.message,
+                    onChange: (e) => handleKeyPress(e), // optional
+                  })}
                 />
+                {formState.errors.message && (
+                  <p className="text-red-500 text-sm mt-1">
+                    {formState.errors.message.message}
+                  </p>
+                )}
                 <motion.span
                   className="absolute left-0 bottom-0 h-[2px] bg-gradient-to-r from-primary to-accent"
                   initial={{ scaleX: 0 }}
