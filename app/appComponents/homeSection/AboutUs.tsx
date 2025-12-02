@@ -48,8 +48,8 @@ const AboutUs = () => {
       <div className="container mx-auto px-6 relative z-10">
         <MotionReveal effect="fade-down">
           <div className="text-center mb-16">
-            <h2 className="text-5xl md:text-6xl font-bold mb-6 gradient-text">
-              About MINDIII
+            <h2 className="text-5xl md:text-6xl font-bold mb-6">
+              About <span className="gradient-text">MINDIII</span>
             </h2>
             <p className="text-xl text-foreground/70 max-w-4xl mx-auto">
               We are a team of passionate innovators dedicated to transforming

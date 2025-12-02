@@ -65,13 +65,20 @@ const Blogs = () => {
                       <p className="mt-4 flex-1 text-sm text-foreground/70">
                         {story.excerpt}
                       </p>
-                      <Link
+                      <div
+                        // href={`${ROUTES.BLOG}/${story.slug}`}
+                        className="btn-animated mt-8 inline-flex items-center gap-2 self-start rounded-full border border-border/60 px-5 py-2 text-xs font-semibold uppercase tracking-widest text-foreground/80 transition group-hover:border-primary group-hover:text-primary"
+                      >
+                        Explore Insight
+                        <ArrowUpRight className="h-4 w-4 group-hover:translate-x-1 transition" />
+                      </div>
+                      {/* <Link
                         href={`${ROUTES.BLOG}/${story.slug}`}
                         className="btn-animated mt-8 inline-flex items-center gap-2 self-start rounded-full border border-border/60 px-5 py-2 text-xs font-semibold uppercase tracking-widest text-foreground/80 transition group-hover:border-primary group-hover:text-primary"
                       >
                         Explore Insight
                         <ArrowUpRight className="h-4 w-4 group-hover:translate-x-1 transition" />
-                      </Link>
+                      </Link> */}
                     </div>
                   </article>
                 </MotionReveal>

@@ -1,6 +1,6 @@
 import { Card } from "@/components/ui/card";
 import MotionReveal from "../animated/MotionReveal";
-import { Code, Cloud, Brain, Lock, Zap, Globe } from "lucide-react";
+import { Code, Cloud, Brain, Lock, Zap, Globe, Sparkles } from "lucide-react";
 
 import Image from "next/image";
 
@@ -56,12 +56,13 @@ const ServicesPreview = () => {
         <MotionReveal effect="fade-down" duration={1.2}>
           <div className="text-center mb-20" data-aos="fade-down">
             <div className="inline-block px-6 py-2 bg-primary/10 border border-primary/30 rounded-full mb-6">
-              <span className="text-primary font-semibold text-sm tracking-wide">
+              <span className="text-primary font-semibold text-sm tracking-wide flex items-center gap-2">
+                <Sparkles className="animate-spin-slow text-primary" />
                 Our Areas of Excellence
               </span>
             </div>
             <h2 className="text-6xl md:text-7xl font-black mb-6 bg-gradient-primary bg-clip-text">
-              Premium Services
+              Premium <span className="gradient-text">Services</span>
             </h2>
             <p className="text-foreground/60 text-xl max-w-3xl mx-auto font-medium">
               Enterprise-grade solutions powered by AI and cutting-edge
