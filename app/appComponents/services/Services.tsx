@@ -259,63 +259,6 @@ const PremiumButton = ({
 // Premium Card Component
 type RevealDirection = "up" | "down" | "left" | "right";
 
-// type PremiumCardProps = {
-//   title: string;
-//   description: string;
-//   icon: string;
-//   delay?: number;
-//   direction?: RevealDirection;
-// };
-
-// const PremiumCard = ({
-//   title,
-//   description,
-//   icon,
-//   delay = 0,
-//   direction = "up",
-// }: PremiumCardProps) => {
-//   const { cardRef, handleEnter, handleLeave } = useAdjacentGlow();
-//   return (
-//     <RevealOnView direction={direction} delay={delay}>
-//       <motion.div
-//         ref={cardRef}
-//         onHoverStart={handleEnter}
-//         onHoverEnd={handleLeave}
-//         whileHover={{ y: -18, scale: 1.05, rotateY: 5 }}
-//         transition={{ type: "spring", stiffness: 210, damping: 22 }}
-//         className="relative group card-shell flex h-full flex-col gap-5 overflow-hidden rounded-[28px] border border-white/40
-//           bg-white p-8 shadow-lg shadow-red-200/30 backdrop-blur"
-//       >
-//         {/* Icon container */}
-//         <motion.div
-//           whileHover={{ scale: 1.15, rotate: 6 }}
-//           className="relative mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border border-red-200 bg-gradient-to-br from-white via-red-50 to-red-100 shadow-inner shadow-red-200/40"
-//         >
-//           <div className="absolute inset-0 rounded-2xl blur-xl bg-gradient-to-br from-red-100/60 to-transparent opacity-70" />
-//           <Image src={icon} alt={title} className="relative w-12 h-12" />
-//         </motion.div>
-
-//         <h3 className="relative text-xl font-bold text-slate-900 mb-3 group-hover:text-red-600 transition-colors">
-//           {title}
-//         </h3>
-
-//         <p className="relative text-sm text-slate-600 leading-relaxed">
-//           {description}
-//         </p>
-
-//         {/* Bottom animation line */}
-//         <div
-//           className="absolute bottom-0 left-0 w-full h-1 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"
-//           style={{
-//             backgroundImage:
-//               "linear-gradient(135deg, rgb(249, 21, 63), rgb(255, 51, 88))",
-//           }}
-//         />
-//       </motion.div>
-//     </RevealOnView>
-//   );
-// };
-
 // Feature Card Component
 type FeatureCardProps = {
   tag: string;
