@@ -104,21 +104,9 @@ const ElegantPortfolio = () => {
         url:"https://reservision.org",
       
       },
+    
       {
         id: 7,
-        title: "Marcadoba",
-        category: "Web Development",
-        description:
-          "A shopping platform with both website and Android app support that allows users to browse products, shop online, and place orders seamlessly. It includes structured product and order management with backend services for a smooth mobile commerce experience.",
-        image:
-          "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop&q=80",
-        tags: ["Next.js", "Node.js", "Android (Java)"],
-        gradient: "from-rose-500 to-red-400",
-        url:"",
-      
-      },
-      {
-        id: 8,
         title: "City to City",
         category: "Web Development",
         description:
@@ -131,7 +119,7 @@ const ElegantPortfolio = () => {
       
       },
       {
-        id: 9,
+        id: 8,
         title: "Dovies Fitness",
         category: "Mobile App",
         description:
@@ -140,12 +128,12 @@ const ElegantPortfolio = () => {
           "/project/dovies.webp",
         tags: ["React Native", "Node.js", "MongoDB"],
         gradient: "from-rose-400 to-pink-500",
-        url:"",
+        url:"https://www.doviesfitness.com/",
       
       },
       {
-        id: 10,
-        title: "ConnektUs Platform",
+        id: 9,
+        title: "ConnektUs",
         category: "Web Development",
         description:
           "ConnektUs is an employment social media platform for the not-so-corporate. Our central goal is to move individuals to find joy in the working environment. Our foundation is intended to assist you with all your employment needs.",
@@ -153,11 +141,11 @@ const ElegantPortfolio = () => {
           "/project/connektus.png",
         tags: ["React", "TypeScript", "PostgreSQL"],
         gradient: "from-coral-400 to-rose-500",
-        url:"",
+        url:"https://www.connektus.com.au/",
       
       },
       {
-        id: 11,
+        id: 10,
         title: "Hobort Shipping",
         category: "Web Development",
         description:
@@ -166,11 +154,50 @@ const ElegantPortfolio = () => {
           "/project/hobortshipping.png",
         tags: ["Vue.js", "Laravel", "MySQL"],
         gradient: "from-red-400 to-rose-500",
-        url:"",
+        url:"https://hobortshipping.com/",
+      
+      },
+          {
+        id: 11,
+        title: "ParkSwap",
+        category: "Mobile App",
+        description:
+          "On-demand exchange and marketplace platform for parking spaces.",
+        image:
+          "/project/ParkSwap.png",
+        tags: ["React Native", "Firebase"],
+        gradient: "from-red-400 to-rose-600",
+        url:"https://parkswap.com/",
       
       },
       {
         id: 12,
+        title: "Furly",
+        category: "Mobile App",
+        description:
+          "Community focused mobile app with social features and group activities.",
+        image:
+          "/project/furly.png",
+        tags: ["Flutter", "Node.js"],
+        gradient: "from-pink-400 to-rose-500",
+        url:"https://getfurly.com/",
+      
+      },
+      {
+        id: 13,
+        title: "Greystate",
+        category: "Web Development",
+        description:
+          "Data-driven municipal platform for city management and citizen services.",
+        image:
+          "/project/greystate.png",
+        tags: ["React", "PostgreSQL"],
+        gradient: "from-rose-500 to-pink-600",
+       url:"https://www.greystateinc.com/",
+
+      },
+      {
+        id: 14,
         title: "EncantoVIP",
         category: "E-commerce",
         description:
@@ -183,7 +210,7 @@ const ElegantPortfolio = () => {
       
       },
       {
-        id: 13,
+        id: 15,
         title: "Koobi",
         category: "Mobile App",
         description:
@@ -196,7 +223,7 @@ const ElegantPortfolio = () => {
       
       },
       {
-        id: 14,
+        id: 16,
         title: "Qvazon",
         category: "Web Development",
         description:
@@ -209,7 +236,7 @@ const ElegantPortfolio = () => {
       
       },
       {
-        id: 15,
+        id: 17,
         title: "TWR",
         category: "Web Development",
         description:
@@ -222,7 +249,7 @@ const ElegantPortfolio = () => {
       
       },
       {
-        id: 16,
+        id: 18,
         title: "Qvafy",
         category: "Web Development",
         description:
@@ -235,7 +262,7 @@ const ElegantPortfolio = () => {
       
       },
       {
-        id: 17,
+        id: 19,
         title: "Bahamas Edu",
         category: "E-commerce",
         description:
@@ -247,44 +274,18 @@ const ElegantPortfolio = () => {
         url:"",
       
       },
-      {
-        id: 18,
-        title: "ParkSwap",
-        category: "Mobile App",
-        description:
-          "On-demand exchange and marketplace platform for parking spaces.",
-        image:
-          "/project/ParkSwap.png",
-        tags: ["React Native", "Firebase"],
-        gradient: "from-red-400 to-rose-600",
-        url:"",
-      
-      },
-      {
-        id: 19,
-        title: "Furly",
-        category: "Mobile App",
-        description:
-          "Community focused mobile app with social features and group activities.",
-        image:
-          "/project/furly.png",
-        tags: ["Flutter", "Node.js"],
-        gradient: "from-pink-400 to-rose-500",
-        url:"",
-      
-      },
-      {
+    {
         id: 20,
-        title: "Greystate",
+        title: "Marcadoba",
         category: "Web Development",
         description:
-          "Data-driven municipal platform for city management and citizen services.",
+          "A shopping platform with both website and Android app support that allows users to browse products, shop online, and place orders seamlessly. It includes structured product and order management with backend services for a smooth mobile commerce experience.",
         image:
-          "/project/greystate.png",
-        tags: ["React", "PostgreSQL"],
-        gradient: "from-rose-500 to-pink-600",
-       url:"",
-
+          "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop&q=80",
+        tags: ["Next.js", "Node.js", "Android (Java)"],
+        gradient: "from-rose-500 to-red-400",
+        url:"",
+      
       },
     ],
     []
