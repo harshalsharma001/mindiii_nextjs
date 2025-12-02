@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { IoArrowDownCircleOutline } from "react-icons/io5";
 import { Send } from "lucide-react";
+import Head from "next/head";
+import { Metadata } from "next";
 
 const heroBg =
   "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=2000&auto=format&fit=crop&ixlib=rb-4.0.3&s=000000"; // placeholder
@@ -244,6 +246,12 @@ const FormInner = () => {
   );
 };
 
+export const metadata = {
+  title: "MINDIII - A Trusted IT Partner",
+  description:
+    "Transform your business with cutting-edge technology. MINDIII delivers innovative IT solutions from cloud infrastructure to AI-powered applications.",
+};
+
 const Career = () => {
   // hero parallax
   const heroRef = useRef(null);
@@ -253,6 +261,11 @@ const Career = () => {
 
   return (
     <div className="min-h-screen text-foreground">
+      <Head>
+        <title>Contact Us | My Website</title>
+        <meta name="description" content="Contact our support team." />
+      </Head>
+
       {/* HERO: split layout - left text, right image occupying half screen */}
       <section
         ref={heroRef}

@@ -13,7 +13,7 @@ import MotionReveal from "../animated/MotionReveal";
 const tiles = [
   {
     src: "/assets/hero-tech.jpg",
-    title: "Web & App",
+    title: "Web & Mobile App",
     subtitle: "Modern, scalable digital experiences",
     description:
       "We build responsive websites and feature-rich mobile apps tailored for performance and user engagement.",
@@ -80,8 +80,8 @@ const ShowcaseMosaic = () => {
       <div className="container mx-auto px-6 relative">
         <MotionReveal effect="fade-down">
           <div className="text-center mb-16">
-            <h2 className="text-5xl md:text-6xl font-bold mb-4 gradient-text">
-              Explore Our Work
+            <h2 className="text-5xl md:text-6xl font-bold mb-4 ">
+              Explore Our <span className="gradient-text">Work</span>
             </h2>
             <p className="text-foreground/70 text-lg max-w-2xl mx-auto">
               Dive into six dynamic domains where creativity meets technology to

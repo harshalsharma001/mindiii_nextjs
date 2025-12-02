@@ -1,14 +1,38 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Footer from "../footer/Footer";
 import SideNav from "../sideBar/SideNav";
 import ScrollToTopButton from "./ScrollToTopButton";
 import LogoIntro from "../homeSection/LogoIntro";
 import ScrollProgress from "./ScrollProgress";
+import AOS from "aos";
+import { usePathname } from "next/navigation";
 
 export default function CommonLayout({ children }) {
   const [showIntro, setShowIntro] = useState(true);
+  const location = usePathname();
+
+  // Initialize AOS only once
+  useEffect(() => {
+    AOS.init({
+      duration: 1100,
+      easing: "ease-out-cubic",
+      once: false,
+      mirror: true,
+      offset: 60,
+    });
+
+    const onLoad = () => AOS.refreshHard();
+    window.addEventListener("load", onLoad);
+
+    return () => window.removeEventListener("load", onLoad);
+  }, []);
+
+  // Re-trigger AOS animation on route change
+  useEffect(() => {
+    AOS.refreshHard();
+  }, [location]);
 
   return (
     <div>
