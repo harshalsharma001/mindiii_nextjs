@@ -9,7 +9,7 @@ export const sanitizeHtmlTags = () => ({
 export type ContactFormValues = {
   fullname: string;
   email: string;
-  phone?: string;
+  phone: string;
   message: string;
 };
 
@@ -36,6 +36,20 @@ export const ValidationSchema = {
     //   value: 150,
     //   message: "Email cannot exceed 150 characters",
     // },
+  },
+
+  phone: {
+    required: "Please enter phone number",
+    validate: (value: string) => {
+      const normalized = value?.replace(/[^\d]/g, "");
+      if (!normalized) {
+        return "Please enter phone number";
+      }
+      if (normalized.length < 10 || normalized.length > 14) {
+        return "Enter a valid phone number";
+      }
+      return true;
+    },
   },
 
   message: {

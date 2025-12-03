@@ -3,10 +3,12 @@
 import React, { useState } from "react";
 import { Mail, Phone, Send } from "lucide-react";
 import MotionReveal from "../animated/MotionReveal";
-import { toast } from "sonner";
+import { Toaster, toast } from "sonner";
 import { motion } from "framer-motion";
 import { FiPhoneCall } from "react-icons/fi";
-import { useForm, SubmitHandler } from "react-hook-form";
+import { useForm, SubmitHandler, Controller } from "react-hook-form";
+import PhoneInput from "react-phone-input-2";
+import "react-phone-input-2/lib/style.css";
 import ValidationSchema, {
   ContactFormValues,
 } from "../../../utils/ValidationSchema";
@@ -19,6 +21,8 @@ const ContactForm: React.FC = () => {
     formState: { errors },
     setValue,
     watch,
+    control,
+    reset,
   } = useForm<ContactFormValues>({
     mode: "onChange",
     defaultValues: {
@@ -30,6 +34,9 @@ const ContactForm: React.FC = () => {
   });
 
   const [focusedField, setFocusedField] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const [dialCode, setDialCode] = useState<string>("");
 
   // ✅ form values from RHF (no extra state)
   const fullnameValue = watch("fullname");
@@ -46,11 +53,53 @@ const ContactForm: React.FC = () => {
   };
 
   // ✅ typed submit handler – fixes red underline on `data`
-  const handleCallApi: SubmitHandler<ContactFormValues> = (data) => {
-    toast.success("Message sent — we'll reply shortly.");
-    console.log("Submitted:", data);
+  const handleCallApi: SubmitHandler<ContactFormValues> = async (data) => {
+    try {
+      setIsSubmitting(true);
 
-    // if you want to reset, use reset() from useForm instead of local state
+      const numberWithoutDialCode = data.phone.slice(dialCode.length);
+
+      const payload = new FormData();
+      payload.append("name", data.fullname.trim());
+      payload.append("email", data.email.trim());
+      payload.append("phone", `+${dialCode} ${numberWithoutDialCode}`);
+      payload.append("message", data.message.trim());
+
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        body: payload,
+      });
+
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        throw new Error(result?.message || "Unable to send message right now.");
+      }
+
+      const now = new Date();
+      const formatted = new Intl.DateTimeFormat("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "2-digit",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      }).format(now);
+
+      toast(result?.message, {
+        description: formatted,
+      });
+      reset();
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again later.";
+      toast(message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const container = {
@@ -62,6 +111,7 @@ const ContactForm: React.FC = () => {
 
   return (
     <div className="relative overflow-hidden bg-[radial-gradient(circle_at_bottom,rgba(99,102,241,0.18)_0%,transparent_60%)]">
+      <Toaster />
       <section className="container mx-auto px-6 py-16 relative z-10 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.18)_0%,transparent_60%)]">
         <div className="grid lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
           {/* Left content */}
@@ -232,7 +282,7 @@ const ContactForm: React.FC = () => {
                 />
               </motion.div>
 
-              {/* Phone (optional, no validation) */}
+              {/* Phone (optional, using phone input library) */}
               <motion.div variants={item} className="relative">
                 <label
                   htmlFor="phone"
@@ -245,17 +295,42 @@ const ContactForm: React.FC = () => {
                   Phone Number
                 </label>
 
-                <input
-                  id="phone"
-                  type="tel"
-                  placeholder="Phone Number"
-                  className="w-full bg-transparent border-0 border-b border-foreground/30 px-0 py-3 text-base placeholder-foreground/40 focus:outline-none"
-                  onFocus={() => setFocusedField("phone")}
-                  {...register("phone", {
-                    onBlur: () => setFocusedField(null),
-                    onChange: (e) => handleKeyPress(e),
-                  })}
+                <Controller
+                  name="phone"
+                  control={control}
+                  rules={ValidationSchema.phone}
+                  render={({ field }) => (
+                    <PhoneInput
+                      {...field}
+                      country="in"
+                      preferredCountries={["in", "us", "gb", "au"]}
+                      enableSearch
+                      value={field.value || ""}
+                      onChange={(value: string, country: any) => {
+                        field.onChange(value);
+                        setDialCode(country.dialCode);
+                      }}
+                      onFocus={() => setFocusedField("phone")}
+                      onBlur={() => {
+                        field.onBlur();
+                        setFocusedField(null);
+                      }}
+                      inputProps={{
+                        name: field.name,
+                        id: "phone",
+                      }}
+                      inputClass="react-tel-input__input w-full bg-transparent !border-0 !border-b !border-foreground/30 px-0 py-3 text-base placeholder-foreground/40 focus:outline-none"
+                      containerClass="w-full"
+                      buttonClass="!bg-transparent !border-0 !border-b !border-foreground/30"
+                    />
+                  )}
                 />
+
+                {errors.phone && (
+                  <p className="text-red-500 text-sm mt-1">
+                    {errors.phone.message}
+                  </p>
+                )}
 
                 <motion.span
                   className="absolute left-0 bottom-0 h-[2px] bg-gradient-to-r from-primary to-accent"
@@ -326,9 +401,11 @@ const ContactForm: React.FC = () => {
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
-                  className="flex items-center gap-2 bg-gradient-to-r from-primary to-accent text-white rounded-md px-4 py-3 text-sm font-semibold transition-transform hover:scale-105 w-40 justify-center"
+                  className="flex items-center gap-2 bg-gradient-to-r from-primary to-accent text-white rounded-md px-4 py-3 text-sm font-semibold transition-transform hover:scale-105 w-40 justify-center disabled:opacity-50 disabled:cursor-not-allowed"
+                  disabled={isSubmitting}
+                  aria-busy={isSubmitting}
                 >
-                  <span>Send</span>
+                  <span>{isSubmitting ? "Sending..." : "Send"}</span>
                   <Send className="w-4 h-4" />
                 </motion.button>
 
