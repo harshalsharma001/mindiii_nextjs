@@ -7,7 +7,7 @@ import { IoArrowDownCircleOutline } from "react-icons/io5";
 import { ROUTES } from "@/utils/constants";
 import { useRouter } from "next/navigation";
 
-const AnimatedCounter = ({ target, label }) => {
+const AnimatedCounter = ({ target, label, suffix }) => {
   const [count, setCount] = React.useState(0);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
@@ -40,7 +40,7 @@ const AnimatedCounter = ({ target, label }) => {
     >
       <div className="text-3xl md:text-4xl font-bold text-primary mb-2">
         {count}
-        {label.includes("Year") ? "+" : label.includes("Rate") ? "%" : "+"}
+        {suffix}
       </div>
       <div className="text-foreground/70 text-sm md:text-base">{label}</div>
     </motion.div>
@@ -115,16 +115,18 @@ const AboutUsPage = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8 }}
-                className="max-w-2xl lg:ml-12"
+                className="w-full max-w-2xl lg:ml-12"
               >
-                <div className="bg-black/80 rounded-2xl p-8 md:p-12 opacity-80">
+                <div className="bg-black/80 rounded-2xl p-8 opacity-80">
                   <h1 className="text-3xl md:text-4xl font-bold mb-4 text-center text-white">
                     ABOUT <span className="gradient-text">MINDIII</span>
                   </h1>
                   <p className="text-white text-base md:text-lg leading-relaxed">
-                    MINDIII is the best custom software design & development
-                    company. It is at the forefront as the most innovative web
-                    development company as per client needs.
+                    MINDIII is an AI-powered custom software design and
+                    development company, delivering innovative, scalable, and
+                    future-ready digital solutions. We lead as a top web and app
+                    development partner, trusted for building intelligent,
+                    high-performance products tailored to every client’s needs.
                   </p>
                 </div>
               </motion.div>
@@ -155,10 +157,22 @@ const AboutUsPage = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 bg-white/5  backdrop-blurs rounded-2xl p-8 border border-white/10"
             >
-              <AnimatedCounter target={60} label="Team Members" />
-              <AnimatedCounter target={8} label="Year in the Market" />
-              <AnimatedCounter target={95} label="Satisfaction Rate" />
-              <AnimatedCounter target={100} label="Expertise in Work" />
+              <AnimatedCounter target={60} label="Team Members" suffix="+" />
+              <AnimatedCounter
+                target={10}
+                label="Year in the Market"
+                suffix="+"
+              />
+              <AnimatedCounter
+                target={95}
+                label="Satisfaction Rate"
+                suffix="%"
+              />
+              <AnimatedCounter
+                target={100}
+                label="Expertise in Work"
+                suffix="%"
+              />
             </motion.div>
           </div>
         </div>
@@ -241,9 +255,10 @@ const AboutUsPage = () => {
             </h2>
           </MotionReveal>
           <p className="text-foreground/70 max-w-3xl mx-auto text-center mb-16">
-            MINDIII’s leading Information Technology Services Company that
-            leverages leading technology practices. Our motto is to provide
-            excellent IT services with a very affordable price.
+            MINDIII is a leading AI-powered IT services company delivering
+            advanced, scalable, and cost-effective digital solutions. We
+            leverage modern technology practices to provide high-quality,
+            affordable, and future-ready IT services for every business.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -286,10 +301,11 @@ const AboutUsPage = () => {
           </MotionReveal>
 
           <p className="text-foreground/70 max-w-3xl mx-auto text-center mb-16">
-            We Incorporated in 2015, MINDIII Systems Pvt Ltd is a software
-            product and services company with international offices across
-            Canada, United Kingdom (UK), Australia and Europe With development
-            center in central India at Indore, the cleanest city in India.
+            Established in 2015, MINDIII Systems Pvt. Ltd. is a global
+            AI-powered software product and IT services company with
+            international offices in Canada, the UK, Australia, and Europe. Our
+            development center in Indore, India’s cleanest city, delivers
+            world-class, innovative, and future-ready digital solutions.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">

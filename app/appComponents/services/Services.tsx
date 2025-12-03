@@ -304,19 +304,19 @@ const FeatureCard = ({
           </div>
 
           <div className="mt-10 flex justify-center">
-            <div className="relative">
+            <div className="relative rounded-3xl">
               <div className="absolute inset-0 rounded-3xl bg-gradient-to-t from-red-100/40 via-transparent to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
               <div className="absolute -inset-3 rounded-[32px] border border-dashed border-red-200/70 opacity-0 transition duration-500 group-hover:opacity-100" />
               <img
                 src={image}
                 alt={title}
-                className="relative mx-auto h-52 w-full max-w-[240px] rounded-3xl object-contain drop-shadow-xl transition duration-700 group-hover:scale-110"
+                className="relative mx-auto h-52 w-full rounded-3xl object-cover drop-shadow-xl transition duration-700 group-hover:scale-105"
               />
             </div>
           </div>
         </div>
 
-        <div className="absolute inset-x-8 bottom-6 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-red-500 via-pink-500 to-orange-400 transition duration-500 group-hover:scale-x-100" />
+        <div className="absolute inset-x-8 bottom-6 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-red-500 via-pink-500 to-orange-400 transition duration-500 group-hover:scale-x-100 mt-4" />
       </motion.div>
     </RevealOnView>
   );
@@ -438,41 +438,47 @@ export default function Services() {
       title: "UI / UX Design",
       description:
         "Crafting user experiences that blend creativity with usability.",
-      image: "/icons/ui.png",
+      image:
+        "https://images.unsplash.com/photo-1587440871875-191322ee64b0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHVpJTJGdXglMjBkZXNpZ258ZW58MHx8MHx8fDA%3D",
     },
     {
       tag: "Cloud",
       title: "DevOps & Cloud",
       description:
         "Streamlined automation, deployment, and scaling for modern systems.",
-      image: "/icons/cloud.png",
+      image:
+        "https://images.unsplash.com/photo-1667372335937-d03be6fb0a9c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZGV2b3BzfGVufDB8fDB8fHww",
     },
     {
       tag: "QA",
       title: "Quality Assurance",
       description:
         "Ensuring your products meet the highest standards through testing.",
-      image: "/icons/quality.png",
+      image:
+        "https://media.istockphoto.com/id/2150522257/photo/businessman-holding-and-showing-the-best-quality-assurance-with-five-stars-iso-certification.jpg?s=612x612&w=0&k=20&c=3jwWjI0C1Qn6zIVwb4xNLuqxOk5LI84IkOpcUP18KIQ=",
     },
     {
       tag: "E-commerce",
       title: "E-commerce Development",
       description:
         "Build high-performing online stores with secure integrations.",
-      image: "/icons/ecommerce.png",
+      image:
+        "https://images.unsplash.com/photo-1664455340023-214c33a9d0bd?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8RS1jb21tZXJjZSUyMERldmVsb3BtZW50fGVufDB8fDB8fHww",
     },
     {
       tag: "Cloud",
       title: "Cloud Computing",
       description: "Seamless cloud migration, management, and optimization.",
-      image: "/icons/cloud.png",
+      image:
+        "https://images.unsplash.com/photo-1667984390527-850f63192709?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Q2xvdWQlMjBDb21wdXRpbmd8ZW58MHx8MHx8fDA%3D",
     },
     {
       tag: "SEO",
       title: "SEO & Digital Marketing",
       description:
         "Strategies that boost online visibility and brand recognition.",
-      image: "/icons/seo.png",
+      image:
+        "https://images.unsplash.com/photo-1674027326254-88c960d8e561?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHNlb3xlbnwwfHwwfHx8MA%3D%3D",
     },
   ];
 

@@ -11,7 +11,7 @@ const valuesData = [
     icon: Target,
     title: "Our Mission",
     description:
-      "Empowering businesses with innovative, future-ready technology solutions that accelerate digital growth.",
+      "Empowering businesses with AI-driven, future-ready technology solutions that accelerate digital growth and innovation.",
   },
   {
     id: "innovation",
@@ -52,9 +52,10 @@ const AboutUs = () => {
               About <span className="gradient-text">MINDIII</span>
             </h2>
             <p className="text-xl text-foreground/70 max-w-4xl mx-auto">
-              We are a team of passionate innovators dedicated to transforming
-              businesses through cutting-edge technology solutions that deliver
-              real impact and long-term value.
+              At MINDIII, we blend human creativity with AI intelligence to
+              redefine what’s possible. We build smarter digital ecosystems that
+              help businesses move faster, innovate deeper, and operate with
+              precision.
             </p>
           </div>
         </MotionReveal>
@@ -75,7 +76,7 @@ const AboutUs = () => {
           <MotionReveal effect="slide-right" delay={400}>
             <div className="space-y-8 group">
               <h3 className="text-4xl font-bold group-hover:text-primary">
-                Transforming Ideas Into Reality
+                Transforming Ideas into Intelligent Realities
               </h3>
               <p className="text-lg text-foreground/70 leading-relaxed group-hover:text-foreground/90">
                 Founded with a vision to bridge the gap between technology and
@@ -83,10 +84,10 @@ const AboutUs = () => {
                 organizations pursuing meaningful digital transformation.
               </p>
               <p className="text-lg text-foreground/70 leading-relaxed group-hover:text-foreground/90">
-                Our team blends deep expertise in software development, cloud
-                engineering, AI/ML, and cybersecurity to deliver end-to-end
-                solutions that accelerate growth, enhance efficiency, and
-                inspire innovation.
+                With advanced capabilities across AI, cloud, automation, product
+                engineering, and cybersecurity, Our Team design adaptive
+                solutions that evolve with your business - delivering measurable
+                impact and long-term value.
               </p>
 
               <div className="grid grid-cols-3 gap-6 pt-2">
