@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Phone, Send } from "lucide-react";
+import { CheckCircle2, Mail, Phone, Send } from "lucide-react";
 import MotionReveal from "../animated/MotionReveal";
 import { Toaster, toast } from "sonner";
 import { motion } from "framer-motion";
@@ -53,6 +53,45 @@ const ContactForm: React.FC = () => {
   };
 
   // ✅ typed submit handler – fixes red underline on `data`
+  const showSuccessToast = (message?: string, timestamp?: string) => {
+    toast.custom(
+      (t) => (
+        <div className="relative w-[430px] rounded-3xl border border-emerald-200 bg-white text-foreground shadow-2xl px-8 py-7">
+          <div className="flex items-start gap-4">
+            <div className="h-14 w-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600 shadow-md">
+              <CheckCircle2 className="h-8 w-8" />
+            </div>
+            <div className="flex-1 space-y-2">
+              <p className="text-2xl font-semibold leading-tight text-emerald-900">
+                {message || "Message received"}
+              </p>
+              <p className="text-xs uppercase tracking-[0.24em] text-emerald-600">
+                Thank you!
+              </p>
+
+              <p className="text-sm text-emerald-900/80 leading-relaxed">
+                Our HR and project management team will review your note and
+                reach out soon. Thanks for choosing Mindiii.
+              </p>
+              {timestamp && (
+                <p className="text-xs text-emerald-900/60">{timestamp}</p>
+              )}
+            </div>
+            <button
+              type="button"
+              aria-label="Dismiss"
+              className="text-emerald-700/50 hover:text-emerald-700 transition text-xl leading-none"
+              onClick={() => toast.dismiss(t)}
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      ),
+      { duration: 360000 }
+    );
+  };
+
   const handleCallApi: SubmitHandler<ContactFormValues> = async (data) => {
     try {
       setIsSubmitting(true);
@@ -87,9 +126,7 @@ const ContactForm: React.FC = () => {
         hour12: true,
       }).format(now);
 
-      toast(result?.message, {
-        description: formatted,
-      });
+      showSuccessToast(result?.message, formatted);
       reset();
     } catch (error) {
       const message =
@@ -111,7 +148,7 @@ const ContactForm: React.FC = () => {
 
   return (
     <div className="relative overflow-hidden bg-[radial-gradient(circle_at_bottom,rgba(99,102,241,0.18)_0%,transparent_60%)]">
-      <Toaster />
+      <Toaster position="top-center" closeButton richColors theme="light" />
       <section className="container mx-auto px-6 py-16 relative z-10 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.18)_0%,transparent_60%)]">
         <div className="grid lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
           {/* Left content */}
