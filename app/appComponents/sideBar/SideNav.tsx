@@ -13,6 +13,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { ROUTES } from "@/utils/constants";
+import Image from "next/image";
 
 const links = [
   { to: ROUTES.HOME, label: "Home", icon: Home },
@@ -84,7 +85,7 @@ const SideNav = () => {
       </AnimatePresence>
 
       {/* Left-side trigger */}
-      <div className="fixed top-1/2 -translate-y-1/2 left-4 z-50">
+      <div className="fixed top-[40%] -translate-y-1/2 left-4 z-50">
         {!open && (
           <button
             ref={triggerRef}
@@ -123,9 +124,16 @@ const SideNav = () => {
             <div className="h-full w-[280px] rounded-2xl border border-border bg-background/90 dark:bg-background/80 backdrop-blur-xl shadow-2xl p-4 flex flex-col text-foreground">
               <div className="px-2 py-1">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent grid place-items-center text-white font-bold">
+                  {/* <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent grid place-items-center text-white font-bold">
                     M
-                  </div>
+                  </div> */}
+                  <Image
+                    src="/icons/Mindiii_icon.png"
+                    width={100}
+                    height={100}
+                    alt="MINDIII Logo"
+                    className="w-10 h-10 rounded-full"
+                  />
                   <div className="text-lg font-semibold">MINDIII</div>
                 </div>
               </div>
