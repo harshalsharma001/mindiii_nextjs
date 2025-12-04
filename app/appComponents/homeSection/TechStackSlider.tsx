@@ -42,7 +42,7 @@ const TechStackSlider = () => {
   const duplicatedTech = [...technologies, ...technologies, ...technologies];
 
   return (
-    <div className="fixed right-8 top-0 bottom-0 hidden lg:flex items-center z-40 pointer-events-none">
+    <div className="fixed right-[-10px] sm:right-8 top-0 bottom-0 lg:flex items-center z-40 pointer-events-none">
       <div className="relative h-[100vh] w-20 overflow-hidden">
         {/* Gradient overlays */}
         <div className="absolute top-0 left-0 right-0 h-8 bg-gradient-to-b from-background to-transparent z-10" />

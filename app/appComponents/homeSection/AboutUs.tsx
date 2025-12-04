@@ -90,7 +90,7 @@ const AboutUs = () => {
                 impact and long-term value.
               </p>
 
-              <div className="grid grid-cols-3 gap-6 pt-2">
+              <div className="grid sm:grid-cols-3 gap-6 pt-2">
                 <StatCard label="Projects Delivered" target={200} suffix="+" />
                 <StatCard label="Expert Team" target={60} suffix="+" />
                 <StatCard label="Client Satisfaction" target={92} suffix="%" />

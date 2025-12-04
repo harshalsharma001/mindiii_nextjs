@@ -35,20 +35,20 @@ const services = [
     image:
       "https://images.unsplash.com/photo-1614064548237-096f735f344f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y3liZXIlMjBzZWN1cml0eXxlbnwwfHwwfHx8MA%3D%3D",
   },
-  {
-    icon: Zap,
-    title: "DevOps Services",
-    description:
-      "Streamline your development pipeline with automated workflows.",
-    image: null,
-  },
-  {
-    icon: Globe,
-    title: "Web Applications",
-    description:
-      "Responsive, high-performance web applications that engage users.",
-    image: null,
-  },
+  // {
+  //   icon: Zap,
+  //   title: "DevOps Services",
+  //   description:
+  //     "Streamline your development pipeline with automated workflows.",
+  //   image: null,
+  // },
+  // {
+  //   icon: Globe,
+  //   title: "Web Applications",
+  //   description:
+  //     "Responsive, high-performance web applications that engage users.",
+  //   image: null,
+  // },
 ];
 
 const ServicesPreview = () => {
@@ -92,9 +92,12 @@ const ServicesPreview = () => {
                 duration={1.2}
               >
                 <Card
+                  // className={
+                  //   "overflow-hidden hover:shadow-[0_0_60px_rgba(248,23,60,0.25)] hover:-translate-y-2 cursor-pointer bg-background/50 backdrop-blur-sm border-primary/20 group h-full transition-all duration-500" +
+                  //   hideOnLg
+                  // }
                   className={
-                    "overflow-hidden hover:shadow-[0_0_60px_rgba(248,23,60,0.25)] hover:-translate-y-2 cursor-pointer bg-background/50 backdrop-blur-sm border-primary/20 group h-full transition-all duration-500" +
-                    hideOnLg
+                    "overflow-hidden hover:shadow-[0_0_60px_rgba(248,23,60,0.25)] hover:-translate-y-2 cursor-pointer bg-background/50 backdrop-blur-sm border-primary/20 group h-full transition-all duration-500"
                   }
                 >
                   <div className="absolute inset-0 bg-gradient-primary opacity-0 group-hover:opacity-5 transition-opacity duration-500"></div>

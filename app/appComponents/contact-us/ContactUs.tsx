@@ -149,7 +149,7 @@ const ContactForm: React.FC = () => {
   return (
     <div className="relative overflow-hidden bg-[radial-gradient(circle_at_bottom,rgba(99,102,241,0.18)_0%,transparent_60%)]">
       <Toaster position="top-center" closeButton richColors theme="light" />
-      <section className="container mx-auto px-6 py-16 relative z-10 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.18)_0%,transparent_60%)]">
+      <section className="container mx-auto px-2 sm:px-6 py-16 relative z-10 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.18)_0%,transparent_60%)]">
         <div className="grid lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
           {/* Left content */}
           <MotionReveal delay={120} effect="slide-left">
@@ -205,7 +205,7 @@ const ContactForm: React.FC = () => {
           <MotionReveal delay={220} effect="slide-right">
             <motion.form
               onSubmit={handleSubmit(handleCallApi)}
-              className="space-y-6 p-8 relative"
+              className="space-y-6 p-4 sm:p-8 relative"
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
@@ -426,7 +426,7 @@ const ContactForm: React.FC = () => {
               {/* Submit */}
               <motion.div
                 variants={item}
-                className="flex items-center justify-between gap-4"
+                className="flex flex-wrap items-center justify-between gap-4"
               >
                 <motion.button
                   type="submit"

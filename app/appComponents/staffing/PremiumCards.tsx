@@ -136,7 +136,7 @@ const PremiumCard = ({
         onHoverEnd={handleLeave}
         whileHover={{ y: -18, rotateY: 5 }}
         transition={{ type: "spring", stiffness: 210, damping: 22 }}
-        className="relative group card-shell flex h-full flex-col gap-5 overflow-hidden rounded-[28px] border border-white/40 bg-white p-8 shadow-lg"
+        className="relative group card-shell flex h-full flex-col gap-5 overflow-hidden rounded-[28px] border border-white/40 bg-white p-8 shadow-lg "
       >
         {/* Icon container */}
         <motion.div
@@ -638,7 +638,7 @@ export default function PremiumCards() {
           opacity: 0;
           pointer-events: none;
           z-index: 0;
-          filter: blur(0.4px);
+         
         }
 
         .card-shell > * {
