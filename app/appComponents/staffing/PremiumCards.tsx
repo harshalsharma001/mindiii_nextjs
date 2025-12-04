@@ -144,13 +144,16 @@ const PremiumCard = ({
           className="relative mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border border-red-200 bg-gradient-to-br from-white via-red-50 to-red-100 shadow-inner shadow-red-200/40"
         >
           <div className="absolute inset-0 rounded-2xl blur-xl bg-gradient-to-br from-red-100/60 to-transparent opacity-70" />
-          <Image
-            src={icon}
-            alt={title}
-            height={1000}
-            width={1000}
-            className="relative p-2 object-contain"
-          />
+
+          <div className="relative overflow-hidden h-full">
+            <Image
+              src={icon}
+              alt={title}
+              height={1000}
+              width={1000}
+              className="relative w-full h-full p-2 object-contain"
+            />
+          </div>
         </motion.div>
 
         <h3 className="relative text-xl font-bold text-slate-900 mb-3 group-hover:text-red-600 transition-colors">
@@ -216,19 +219,19 @@ export default function PremiumCards() {
       header: "Frontend/Backend Developers",
       services: [
         {
-          title: "React.js Development",
+          title: "React JS Developers",
           description:
             "We deliver scalable, component-driven front-end applications using React.js. Our expertise covers building interactive UIs, admin/member dashboards, SaaS platforms, SPAs, state management (Redux/Zustand), REST & GraphQL API integrations, UI migration, performance optimization, and reusable design systems. Every application is crafted with responsiveness, fast rendering, clean folder structure, and maintainable code to provide a frictionless user experience across devices and browsers.",
           icon: "/staffing/React_icon.png",
         },
         {
-          title: "Next.js Solutions",
+          title: "Next JS Developers",
           description:
             "We develop SEO-optimized, production-grade Next.js applications supporting SSR, SSG, and ISR. Solutions include full-stack web apps, dynamic routing & slug implementation, API route development, authentication (OAuth/JWT/NextAuth), e-commerce stores, corporate websites, and third-party service integrations. Our builds ensure fast load times, improved indexing, efficient caching, and seamless server-client data flow for superior performance and organic reach.",
           icon: "/staffing/nextjsicon_145038.webp",
         },
         {
-          title: "WordPress & CMS",
+          title: "WordPress & CMS Developers",
           description:
             "We provide tailored CMS solutions using WordPress, including custom theme development, plugin engineering, page builder customization (Elementor/WPBakery), WooCommerce store setup, secure admin configuration, content-driven websites, and migration of legacy sites. Our focus is on security hardening, speed optimization, dynamic content modeling, and easy-to-use back-office experience for non-technical teams.",
           icon: "/staffing/wordpress_icon.png",
@@ -237,13 +240,13 @@ export default function PremiumCards() {
         // backend
 
         {
-          title: "Node.js APIs",
+          title: "Node JS Developers",
           description:
             "We engineer fast, scalable, and secure back-end systems using Node.js. Includes REST & GraphQL API development, Express/Nest.js architecture, role-based access control, cron-based automation, real-time communication (Socket.IO/WebRTC), database modeling (MySQL/PostgreSQL/MongoDB), third-party integration (Stripe, Firebase, AWS), and deployment pipelines. All services are optimized for concurrency, security, maintainability, and horizontal scaling.",
           icon: "/staffing/nodejs_icon.png",
         },
         {
-          title: "PHP Backend",
+          title: "PHP Developers",
           description:
             "We develop robust and secure PHP server-side solutions in Laravel, Symfony, or Core PHP with MVC architecture. Covers building microservices, CMS APIs, hospital & vendor system back-ends, business logic automation, database schema design, and optimized LAMP stack performance. Emphasis on security, session handling, clean routing, reusable services, and API stability.",
           icon: "/staffing/PHP_icon.png",
@@ -256,26 +259,26 @@ export default function PremiumCards() {
         // },
 
         {
-          title: "Java Development",
+          title: "Java Developers",
           description:
             "We build enterprise-grade back-end systems using Java and Spring Boot. Our services include microservices architecture, distributed systems, authentication modules, ORM modeling, high-performance APIs, background schedulers, and deployments on AWS, GCP, or Azure. Ideal for banking, healthcare, logistics, and large-scale enterprise platforms.",
           icon: "/staffing/java.webp",
         },
         {
-          title: "Python Development",
+          title: "Python Developers",
           description:
             "We deliver robust Python solutions using Django and FastAPI. Our expertise includes scalable API development, data processing pipelines, authentication systems, analytics services, and cloud-based deployments. Suitable for startups, AI-driven products, SaaS platforms, automation tools, and data-intensive applications.",
           icon: "/staffing/Python_icon.webp",
         },
         // New technologies added
         {
-          title: "Ruby on Rails (RoR)",
+          title: "Ruby on Rails (RoR) Developers",
           description:
             "We develop full-stack web applications using Ruby on Rails, including RESTful APIs, database management, custom gems, and automated testing. Ideal for startups and enterprise-scale projects needing fast development and clean code architecture. Emphasis on security, scalability, and rapid prototyping.",
           icon: "/staffing/ROR.png",
         },
         {
-          title: ".NET Development",
+          title: ".NET Developers",
           description:
             "We provide enterprise-grade solutions with .NET, leveraging C#, ASP.NET Core, and MVC architecture. Our services include building scalable APIs, microservices, cloud-native applications, and CMS solutions. We focus on high-performance applications, secure transactions, and cross-platform compatibility, making use of .NET's extensive ecosystem.",
           icon: "/staffing/dotnet.png",
@@ -286,19 +289,19 @@ export default function PremiumCards() {
       header: "Mobile App Developers",
       services: [
         {
-          title: "Android Apps",
+          title: "Android App Developers",
           description:
             "We build native Android applications with expert support for Java/Kotlin development, offline-first architecture, push notification services (FCM), secure local storage, background service handling, device API integration, and Play Store deployment. Ideal for business apps, internal staff apps, hospital/vendor platforms, and consumer-facing mobile products where stability and platform compliance matter the most.",
           icon: "/staffing/android_icon.png",
         },
         {
-          title: "iOS Apps",
+          title: "iOS App Developers",
           description:
             "We develop high-quality iOS applications using Swift and Objective-C, ensuring Apple’s Human Interface Guidelines, secure keychain storage, iCloud and device service integrations, TestFlight beta delivery, and App Store submission management. Our apps are built for long-term performance, accessibility, and seamless interaction in the Apple ecosystem.",
           icon: "/staffing/ios_icon.png",
         },
         {
-          title: "Cross Platform",
+          title: "Cross Platform Development",
           description:
             "We create cross-platform mobile solutions with Flutter and React Native, offering a unified codebase for iOS and Android. Services include real-time features, secure API integration, modular UI components, animations, payment-based features, and deployment on both app stores. Best suited for startups and enterprises looking for fast delivery without compromising UI fluidity or functionality.",
           icon: "/staffing/cross_platform.png",

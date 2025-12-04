@@ -16,9 +16,12 @@ import PremiumCards from "./PremiumCards";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import ScrollReveal from "../industries/ScrollReveal";
+import { ROUTES } from "@/utils/constants";
+import { useRouter } from "next/navigation";
 
 export default function Staffing() {
   const [scrollY, setScrollY] = useState(0);
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -57,13 +60,18 @@ export default function Staffing() {
               </p>
               <div className="flex gap-4 justify-center flex-wrap">
                 <Link
-                  href="/staffing"
+                  href="/staffing#next-tech-stack"
                   className="bg-gradient-to-r from-primary to-accent text-white font-semibold px-8 py-4 rounded-lg hover:shadow-lg transition-all duration-300 hover:scale-105 flex items-center gap-2"
                 >
                   Explore Our Team
                   <ArrowRight size={20} />
                 </Link>
-                <button className="border-2 border-primary text-primary font-semibold px-8 py-4 rounded-lg hover:bg-primary/5 transition-all duration-300">
+                <button className="border-2 border-primary text-primary font-semibold px-8 py-4 rounded-lg hover:bg-primary/5 transition-all duration-300"
+                  onClick={() => {
+                    const nextSection = document.getElementById("next-choose-us");
+                    nextSection?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                >
                   Learn More
                 </button>
               </div>
@@ -78,9 +86,9 @@ export default function Staffing() {
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
-                { target: 500, suffix: "+", label: "Expert Developers" },
-                { target: 15, suffix: "+", label: "Tech Stacks Covered" },
-                { target: 98, suffix: "%", label: "Client Satisfaction" },
+                { target: 60, suffix: "+", label: "Expert Developers" },
+                { target: 32, suffix: "+", label: "Tech Stacks Covered" },
+                { target: 92, suffix: "%", label: "Client Satisfaction" },
               ].map((stat, i) => (
                 <div
                   key={i}
@@ -105,7 +113,7 @@ export default function Staffing() {
 
       {/* Features Section */}
       <ScrollReveal delay={200}>
-        <section className="py-20 px-6">
+        <section className="py-20 px-6" id="next-choose-us">
           <div className="max-w-7xl mx-auto">
             <h2 className="text-4xl font-bold text-center mb-16 text-foreground">
               Why Choose Us?
@@ -215,12 +223,14 @@ export default function Staffing() {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="text-center mb-10"
+        id="next-tech-stack"
       >
         <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900">
           Our Technology Stack
         </h2>
         <p className="text-lg text-gray-700 max-w-2xl mx-auto">
-          Explore our diverse expertise across {5} core specializations with{" "}
+          Explore our diverse expertise across multiple core specializations
+          with{" "}
           <span className="font-bold text-red-500">
             {/* <AnimatedCounter
                     end={totalExperts}
@@ -229,7 +239,7 @@ export default function Staffing() {
                     color="text-red-500"
                     className="inline"
                   /> */}
-            {120}
+            {"60+"}
           </span>{" "}
           dedicated professionals who have successfully delivered{" "}
           <span className="font-bold text-red-500">
@@ -240,9 +250,9 @@ export default function Staffing() {
                     color="text-red-500"
                     className="inline"
                   /> */}
-            {64}
+            {"200+"}
           </span>{" "}
-          projects
+          projects.
         </p>
       </motion.div>
 
@@ -250,7 +260,7 @@ export default function Staffing() {
 
       {/* CTA Section */}
       <ScrollReveal delay={200}>
-        <section className="py-20 px-6">
+        <section className="px-6 mb-12">
           <div className="max-w-4xl mx-auto bg-gradient-to-r from-primary to-accent rounded-2xl p-12 text-center text-white relative overflow-hidden">
             <div className="absolute inset-0 opacity-10">
               <div className="absolute top-0 left-0 w-40 h-40 bg-white rounded-full blur-3xl" />
@@ -259,10 +269,9 @@ export default function Staffing() {
             <div className="relative z-10">
               <h2 className="text-4xl font-bold mb-4">Ready to Build?</h2>
               <p className="text-lg mb-8 opacity-90">
-                Join hundreds of companies that trust us with their staffing
-                needs
+                Join the hundreds of companies who trust us to deliver exceptional staffing solutions.
               </p>
-              <button className="bg-white text-primary font-bold px-8 py-4 rounded-lg hover:shadow-lg transition-all duration-300 hover:scale-105">
+              <button className="bg-white text-primary font-bold px-8 py-4 rounded-lg hover:shadow-lg transition-all duration-300 hover:scale-105" onClick={() => router.push(ROUTES.CONTACT_US)}>
                 Get Started Today
               </button>
             </div>
