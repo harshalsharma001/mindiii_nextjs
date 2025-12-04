@@ -26,7 +26,7 @@ const ElegantPortfolio = () => {
 
   const projects = useMemo(
     () => [
-       {
+      {
         id: 1,
         title: "Trainza",
         category: "Mobile App",
@@ -36,8 +36,8 @@ const ElegantPortfolio = () => {
           "/project/Trainza.png",
         tags: ["React.js", "Node.js", "Flutter"],
         gradient: "from-rose-400 to-pink-500",
-        url:"https://club.trainza.co.za/dashboard",
-        
+        url: "https://club.trainza.co.za/dashboard",
+
       },
       {
         id: 2,
@@ -46,11 +46,11 @@ const ElegantPortfolio = () => {
         description:
           "A bike rental website built for a company that offers motorbikes on rent. Users can browse available bikes, check pricing, submit rental information, and book rides easily, powered by a fast frontend and secure backend booking system.",
         image:
-          "/project/GLock.png",
+          "/project/Glock.png",
         tags: ["React.js", "Node.js"],
         gradient: "from-coral-400 to-rose-500",
-        url:"https://glockrd.com/",
-        
+        url: "https://glockrd.com/",
+
       },
       {
         id: 3,
@@ -59,12 +59,12 @@ const ElegantPortfolio = () => {
         description:
           "An AI-powered legal helper platform that assists traffic officers in generating structured challan testimonies for court submission. It automates document creation using intelligent AI processing to save time and reduce manual errors.",
         image:
-          "https://ninetysix.app/_next/static/media/logo1.276626aa.png",
+          "/project/NinetySix.png",
         tags: ["Next.js", "Python"],
         gradient: "from-red-400 to-rose-500",
-         url:"https://ninetysix.app/",
-      
-        },
+        url: "https://ninetysix.app/",
+
+      },
       {
         id: 4,
         title: "Nobeep",
@@ -72,11 +72,11 @@ const ElegantPortfolio = () => {
         description:
           "A community-driven support platform connecting members of a specific community to help each other in finance, business, and education. It encourages collaboration, mentorship, opportunity sharing, and community ecosystem growth through a digital dashboard.",
         image:
-          "/project/NoBeep.png",
+          "/project/Nobeep.png",
         tags: ["Next.js", "Python"],
         gradient: "from-pink-400 to-red-500",
-        url:"https://admin.nobeep.ca/en/dashboard",
-        
+        url: "https://dev.nobeep.ca/en",
+
       },
       {
         id: 5,
@@ -85,11 +85,11 @@ const ElegantPortfolio = () => {
         description:
           "A work and task tracking system designed for teams and businesses to monitor daily progress, manage tasks, maintain structured logs, and analyze productivity. It helps organizations streamline workflow and improve efficiency with clear progress visibility.",
         image:
-          "/project/InDetail.png",
+          "/project/Indetail.png",
         tags: ["Next.js", "Python"],
         gradient: "from-rose-400 to-pink-600",
-        url:"https://work.in-detail.com/",
-      
+        url: "https://work.in-detail.com/",
+
       },
       {
         id: 6,
@@ -98,13 +98,13 @@ const ElegantPortfolio = () => {
         description:
           "A complete travel and ride booking solution that enables pickup, drop, and ride customization based on user facility preferences. It helps optimize travel requirements by allowing users to select needed services and ride features for improved experience.",
         image:
-          "/project/reservision.png",
+          "/project/Reservision.png",
         tags: ["Angular", "Android (Java)", "PHP"],
         gradient: "from-red-400 to-pink-500",
-        url:"https://reservision.org",
-      
+        url: "https://reservision.org",
+
       },
-    
+
       {
         id: 7,
         title: "City to City",
@@ -115,8 +115,8 @@ const ElegantPortfolio = () => {
           "/project/City2City.png",
         tags: ["React.js", "React Native", "Node.js"],
         gradient: "from-pink-500 to-rose-600",
-        url:"https://city2city.co.uk",
-      
+        url: "https://city2city.co.uk",
+
       },
       {
         id: 8,
@@ -125,11 +125,11 @@ const ElegantPortfolio = () => {
         description:
           "Complete fitness companion with workout tracking, personalized nutrition plans, and 4K exercise video library.",
         image:
-          "/project/dovies.webp",
+          "/project/dovies.png",
         tags: ["React Native", "Node.js", "MongoDB"],
         gradient: "from-rose-400 to-pink-500",
-        url:"https://www.doviesfitness.com/",
-      
+        url: "https://www.doviesfitness.com/",
+
       },
       {
         id: 9,
@@ -138,11 +138,11 @@ const ElegantPortfolio = () => {
         description:
           "ConnektUs is an employment social media platform for the not-so-corporate. Our central goal is to move individuals to find joy in the working environment. Our foundation is intended to assist you with all your employment needs.",
         image:
-          "/project/connektus.png",
+          "/project/ConnektUs.png",
         tags: ["React", "TypeScript", "PostgreSQL"],
         gradient: "from-coral-400 to-rose-500",
-        url:"https://www.connektus.com.au/",
-      
+        url: "https://www.connektus.com.au/",
+
       },
       {
         id: 10,
@@ -151,24 +151,24 @@ const ElegantPortfolio = () => {
         description:
           "Hobort Shipping - Feel A new amazing shipping experience With US Hobort Shipping services was Founded in 2018 and is headquartered in Accra, Ghana With access to an integrated global network of road, rail, and sea transport resources.",
         image:
-          "/project/hobortshipping.png",
+          "/project/HobortShipping.png",
         tags: ["Vue.js", "Laravel", "MySQL"],
         gradient: "from-red-400 to-rose-500",
-        url:"https://hobortshipping.com/",
-      
+        url: "https://hobortshipping.com/",
+
       },
-          {
+      {
         id: 11,
         title: "ParkSwap",
         category: "Mobile App",
         description:
-          "On-demand exchange and marketplace platform for parking spaces.",
+          "Transforming Parking experience through Digitalization ParkSwap, the best platform to find. ParkSwap allows drivers to send and recieve gifts for providing information on their on-street parking spots.",
         image:
-          "/project/ParkSwap.png",
+          "/project/parkswap.png",
         tags: ["React Native", "Firebase"],
         gradient: "from-red-400 to-rose-600",
-        url:"https://parkswap.com/",
-      
+        url: "https://parkswap.com/",
+
       },
       {
         id: 12,
@@ -177,115 +177,154 @@ const ElegantPortfolio = () => {
         description:
           "Community focused mobile app with social features and group activities.",
         image:
-          "/project/furly.png",
+          "/project/Furly.png",
         tags: ["Flutter", "Node.js"],
         gradient: "from-pink-400 to-rose-500",
-        url:"https://getfurly.com/",
-      
+        url: "https://getfurly.com/",
+
       },
       {
         id: 13,
         title: "Greystate",
         category: "Web Development",
         description:
-          "Data-driven municipal platform for city management and citizen services.",
+          "Greystate Inc. is a specialty IPM provider located in the heart of Northern California, focusing its attention specifically toward the food industry.",
         image:
-          "/project/greystate.png",
+          "/project/GreyState.png",
         tags: ["React", "PostgreSQL"],
         gradient: "from-rose-500 to-pink-600",
-       url:"https://www.greystateinc.com/",
+        url: "https://www.greystateinc.com/",
 
       },
-      {
+       {
         id: 14,
-        title: "EncantoVIP",
-        category: "E-commerce",
+        title: "Africa Print",
+        category: "Web Development",
         description:
-          "The Best Colombian Clothes in Spain! Butt Lift Jeans, Colombian Shapewear, Dresses, Jewelry, Lingerie and all kinds of Accessories. The best of Colombia at the best price, Leaders in Current Fashion.",
+          "Arica Print provides the latest news, insights and trends for the commercial print, digital label and short run digital packaging industries in Southern Africa.",
         image:
-          "/project/encantovip.png",
-        tags: ["Next.js", "Stripe", "Redis"],
-        gradient: "from-pink-400 to-red-500",
-        url:"",
-      
+          "/project/AfricaPrint.png",
+        tags: ["React", "PostgreSQL"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://hub.africaprint.com/",
+
       },
-      {
+       {
         id: 15,
-        title: "Koobi",
-        category: "Mobile App",
+        title: "RCCG Canada",
+        category: "Web Development",
         description:
-          "Koobi is a beautifully designed platform that enables you to Search, Discover, Compare and Book the best Hair & Beauty service providers near you. All done simply, effortlessly and efficiently at your fingertips.",
+          "Data-driven municipal platform for city management and citizen services.",
         image:
-          "/project/koobi.png",
-        tags: ["Flutter", "Firebase", "Python"],
-        gradient: "from-rose-400 to-pink-600",
-        url:"",
-      
+          "/project/RccgCanada.png",
+        tags: ["React", "PostgreSQL"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://cpad.rccgcanada.net/",
+
       },
-      {
+       {
         id: 16,
-        title: "Qvazon",
+        title: "Kayod",
         category: "Web Development",
         description:
-          "You can Shop Online for Men & Women Clothing, Shoes, Kid's fashion, Home Decor & Kitchen Appliances & Much More! Best Sellers a wide range of fashion & lifestyle products from top brands at the best prices.",
+          "Kayod merges eco-friendly logistics and dynamic communication, making deliveries smarter, more affordable, and turning city streets into digital stages for brands.",
         image:
-          "/project/qvazon.png",
-        tags: ["Strapi", "React", "PostgreSQL"],
-        gradient: "from-red-400 to-pink-500",
-        url:"",
-      
+          "/project/Kayod.png",
+        tags: ["React", "PostgreSQL"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://kayodtechnologies.com/",
+
       },
-      {
+       {
         id: 17,
-        title: "TWR",
+        title: "3Fitstyle",
         category: "Web Development",
         description:
-          "The TWR app is your home for development. Relax, learn, understand and LEVEL UP",
+          "The 3fitstyle app, your trusty fitness companion, whether you prefer sweating it out at home or hitting the gym. This app is incredibly easy to use and comes with friendly personal trainers who are here to ensure you reach your fitness goals..",
         image:
-          "/project/Twr.png",
-        tags: ["React", "Node.js", "MongoDB"],
-        gradient: "from-rose-500 to-red-400",
-        url:"",
-      
+          "/project/3Fitstyle.png",
+        tags: ["React", "PostgreSQL"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://www.3fitstyle.com/",
+
       },
-      {
+       {
         id: 18,
-        title: "Qvafy",
+        title: "Frontier",
         category: "Web Development",
         description:
-          "Social engagement platform with community features and real-time interactions.",
+          "Data-driven municipal platform for city management and citizen services.",
         image:
-          "/project/Qvafy.png",
-        tags: ["Vue", "Laravel", "Redis"],
-        gradient: "from-pink-500 to-rose-600",
-        url:"",
-      
+          "/project/Frontier.png",
+        tags: ["React", "PostgreSQL"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://frontierrealtysolutions.com",
+
       },
-      {
+       {
         id: 19,
-        title: "Bahamas Edu",
-        category: "E-commerce",
-        description:
-          "Education marketplace experience with course management and student tracking.",
-        image:
-          "/project/bahamas.png",
-        tags: ["Next.js", "Stripe", "MongoDB"],
-        gradient: "from-coral-400 to-pink-500",
-        url:"",
-      
-      },
-    {
-        id: 20,
-        title: "Marcadoba",
+        title: "MercadobaUSA",
         category: "Web Development",
         description:
-          "A shopping platform with both website and Android app support that allows users to browse products, shop online, and place orders seamlessly. It includes structured product and order management with backend services for a smooth mobile commerce experience.",
+          "Data-driven municipal platform for city management and citizen services.",
         image:
-          "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop&q=80",
+          "/project/Mercadoba.png",
         tags: ["Next.js", "Node.js", "Android (Java)"],
-        gradient: "from-rose-500 to-red-400",
-        url:"",
-      
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://www.mercadobausa.com/us",
+
+      },
+       {
+        id: 20,
+        title: "JaneROTHE",
+        category: "Web Development",
+        description:
+          "At Jane Rothe Real Estate Marketing, we empower real estate agents with tools and strategies to build lasting client relationships. We help agents foster trust and loyalty in their communities, focusing on long-term connections that drive referrals and repeat business rather than one-time transactions.",
+        image:
+          "/project/JaneRothe.png",
+        tags: ["React", "PostgreSQL"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://www.janerothe.io/",
+
+      },
+       {
+        id: 21,
+        title: "SceneKey",
+        category: "Web Development",
+        description:
+          "SK Intelligence is here to provide fun and entertaining adventures to life. Whether its Lounging with friends, Traveling with new buddies or listening to your favorite Ear bug, SK is here for you.",
+        image:
+          "/project/SceneKey.png",
+        tags: ["React", "PostgreSQL"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://scenekey.com/",
+
+      },
+       {
+        id: 22,
+        title: "Phista",
+        category: "Web Development",
+        description:
+          "Make confident parking decisions with our app, offering real-time solutions for all your parking needs.",
+        image:
+          "/project/Phista.png",
+        tags: ["React", "PostgreSQL"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://phista.ca/",
+
+      },
+        {
+        id: 23,
+        title: "Agrinvest",
+        category: "Web Development",
+        description:
+          "AGRINVEST APP - the handy app that helps you track your animals and crops and keep an easy overlook of the movements, costs and treatments related. Enjoy being in control of the events related to your Agribusiness through this app. ",
+        image:
+          "/project/Agrinvest.png",
+        tags: ["React", "PostgreSQL"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://agrinvest.online/",
+
       },
     ],
     []
@@ -399,9 +438,8 @@ const ElegantPortfolio = () => {
                     {text.split("").map((char, index) => (
                       <span
                         key={`${text}-${index}`}
-                        className={`hero-typewriter${
-                          char === " " ? " hero-typewriter-space" : ""
-                        }`}
+                        className={`hero-typewriter${char === " " ? " hero-typewriter-space" : ""
+                          }`}
                         style={{
                           animationDelay: `${delayOffset + index * 0.035}s`,
                           ...charStyle,
@@ -586,18 +624,18 @@ const ElegantPortfolio = () => {
                       </div>
 
                       {/* View Button */}
-                       {project.url && (
-                  <div className="absolute top-5 right-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block p-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-lg hover:scale-110 transition-transform"
-                    >
-                      <ExternalLink className="w-5 h-5" />
-                    </a>
-                  </div>
-                )}
+                      {project.url && (
+                        <div className="absolute top-5 right-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
+                          <a
+                            href={project.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block p-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-lg hover:scale-110 transition-transform"
+                          >
+                            <ExternalLink className="w-5 h-5" />
+                          </a>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </motion.div>
