@@ -172,7 +172,8 @@ const HeroSection = () => {
 
               {/* Secondary floating image */}
               <motion.div
-                className="absolute -bottom-12 -left-12 w-64 h-64 group"
+                // Mobile: centered & smaller; Desktop (md+): original position/size
+                className="absolute -bottom-10 left-[-16px]   -translate-x-1/2 w-40 h-40 sm:w-44 sm:h-44 md:w-64 md:h-64 md:-bottom-12  md:translate-x-0 group"
                 style={{ y: yFloat }}
                 initial={{ opacity: 0, x: -50 }}
                 animate={{ opacity: 1, x: 0 }}
