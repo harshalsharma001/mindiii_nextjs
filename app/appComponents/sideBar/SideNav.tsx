@@ -85,22 +85,24 @@ const SideNav = () => {
 
       {/* Left-side trigger */}
       <div className="fixed top-1/2 -translate-y-1/2 left-4 z-50">
-        <button
-          ref={triggerRef}
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((v) => !v)}
-          className="w-12 h-12 rounded-xl bg-white dark:bg-black/20 backdrop-blur-md border border-border shadow-lg grid place-items-center hover:scale-[1.03] transition hover:text-primary text-black"
-        >
-          <motion.div
-            key={open ? "close" : "open"}
-            initial={{ rotate: -90, scale: 0.8, opacity: 0 }}
-            animate={{ rotate: 0, scale: 1, opacity: 1 }}
-            exit={{ rotate: 90, scale: 0.8, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 260, damping: 20 }}
+        {!open && (
+          <button
+            ref={triggerRef}
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+            className="w-12 h-12 rounded-xl bg-white dark:bg-black/20 backdrop-blur-md border border-border shadow-lg grid place-items-center hover:scale-[1.03] transition hover:text-primary text-black"
           >
-            <BriefcaseBusiness size={20} />
-          </motion.div>
-        </button>
+            <motion.div
+              key={open ? "close" : "open"}
+              initial={{ rotate: -90, scale: 0.8, opacity: 0 }}
+              animate={{ rotate: 0, scale: 1, opacity: 1 }}
+              exit={{ rotate: 90, scale: 0.8, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 260, damping: 20 }}
+            >
+              <BriefcaseBusiness size={20} />
+            </motion.div>
+          </button>
+        )}
       </div>
 
       {/* Slide-in panel */}
