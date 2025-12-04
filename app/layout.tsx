@@ -11,8 +11,9 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
 export const metadata = {
-  // metadataBase: new URL("https://www.mindiii.com"),
+  metadataBase: new URL("https://web.react.mindiii.com"),
 
   title: {
     default:
@@ -30,10 +31,10 @@ export const metadata = {
       "Home – Web & Mobile App Development Company in India | IT Solution | Digital Transformation | MINDIII",
     description:
       "MINDIII is a leading Web and Mobile App Development Company in India, providing cutting-edge IT solutions and digital transformation services.",
-    url: "https://www.mindiii.com/",
+    url: "https://web.react.mindiii.com",
     images: [
       {
-        url: "https://www.mindiii.com/wp-content/themes/mindiiitheme/assets/image/mindiii_banner_img.png",
+        url: "/assets/MINDIII_LOGO_BLACK.png",
         width: 1200,
         height: 630,
         alt: "MINDIII - Web & Mobile App Development Company",
@@ -47,9 +48,7 @@ export const metadata = {
       "Home – Web & Mobile App Development Company in India | IT Solution | Digital Transformation | MINDIII",
     description:
       "MINDIII is a leading Web & Mobile App Development Company in India, providing cutting-edge IT solutions and digital transformation services.",
-    images: [
-      "https://www.mindiii.com/wp-content/themes/mindiiitheme/assets/image/mindiii_banner_img.png",
-    ],
+    images: ["/assets/MINDIII_LOGO_BLACK.png"],
   },
 };
 

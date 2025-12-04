@@ -116,7 +116,7 @@ const BlogDetail = ({ story }: { story: any }) => {
               </span>
             </div>
 
-            <div className="mt-12 space-y-6 text-foreground/90 leading-relaxed">
+            <div className="mt-6 space-y-6 text-foreground/90 leading-relaxed">
               {contentSections.map((section, idx) => {
                 if (section.type === "paragraph") {
                   return (

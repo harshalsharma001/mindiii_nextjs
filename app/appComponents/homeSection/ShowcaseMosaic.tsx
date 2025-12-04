@@ -178,12 +178,11 @@ const TimelineItem = ({
             <span className="w-2 h-2 rounded-full bg-primary" />
             Area {index + 1}
           </motion.span>
-          <h3 className="text-3xl md:text-4xl font-bold text-foreground">
+          <h3 className="text-2xl md:text-3xl font-bold text-foreground">
             {tile.title}
           </h3>
           <p className="text-foreground/80 text-base md:text-lg leading-relaxed">
-            {tile.subtitle} — exploring tailored solutions that merge strategy,
-            engineering, and experience-driven design.
+            {tile.description}
           </p>
         </motion.div>
       </div>
@@ -256,7 +255,7 @@ const Card = ({
         alt={tile.title}
         width={1000}
         height={1000}
-        className="w-full h-64 object-cover opacity-90 group-hover:opacity-95 transition-opacity"
+        className="w-full h-64 object-cover"
       />
 
       <div className="relative z-10 p-6">

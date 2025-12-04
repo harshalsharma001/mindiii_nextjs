@@ -2,9 +2,7 @@
 
 import ChromaGrid from "./ChromaGrid";
 import "./ChromaGrid.css";
-
-// import mindiii_fade_name from "../../assets/mindiii_crop.png";
-import mindiii_fade_name from "../../assets/mindiii_style_img.png";
+import Image from "next/image";
 
 const items = [
   {
@@ -57,9 +55,12 @@ const ChromoEffect = () => {
         </div>
       </div>
 
-      <img
+      <Image
         src="https://www.mindiii.com/wp-content/themes/mindiiitheme/assets/image/mindiii_logo_new_color.webp"
         className="absolute z-[4] bottom-[35px] "
+        alt="MINDIII Logo"
+        width={300}
+        height={200}
       />
 
       <ChromaGrid

@@ -50,8 +50,10 @@ export default function Staffing() {
                 </span>
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-                Access top-tier developers across all modern tech stacks. From
-                React and Node.js to Flutter.
+                At MINDIII, we offer flexible engagement models to help you hire
+                dedicated developers / tech experts from worldwide who
+                seamlessly integrate with your teams - no matter where you're
+                located.
               </p>
               <div className="flex gap-4 justify-center flex-wrap">
                 <Link
