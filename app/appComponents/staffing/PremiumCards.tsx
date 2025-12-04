@@ -20,6 +20,7 @@ import {
   FileCode,
   KeyRound,
 } from "lucide-react";
+import Image from "next/image";
 
 const getEntranceVariants = (direction = "up") => {
   switch (direction) {
@@ -133,9 +134,9 @@ const PremiumCard = ({
         ref={cardRef}
         onHoverStart={handleEnter}
         onHoverEnd={handleLeave}
-        whileHover={{ y: -18, scale: 1.05, rotateY: 5 }}
+        whileHover={{ y: -18, rotateY: 5 }}
         transition={{ type: "spring", stiffness: 210, damping: 22 }}
-        className="relative group card-shell flex h-full flex-col gap-5 overflow-hidden rounded-[28px] border border-white/40 bg-white p-8 shadow-lg backdrop-blur"
+        className="relative group card-shell flex h-full flex-col gap-5 overflow-hidden rounded-[28px] border border-white/40 bg-white p-8 shadow-lg"
       >
         {/* Icon container */}
         <motion.div
@@ -143,7 +144,13 @@ const PremiumCard = ({
           className="relative mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl border border-red-200 bg-gradient-to-br from-white via-red-50 to-red-100 shadow-inner shadow-red-200/40"
         >
           <div className="absolute inset-0 rounded-2xl blur-xl bg-gradient-to-br from-red-100/60 to-transparent opacity-70" />
-          <img src={icon} alt={title} className="relative w-12 h-12" />
+          <Image
+            src={icon}
+            alt={title}
+            height={1000}
+            width={1000}
+            className="relative p-2 object-contain"
+          />
         </motion.div>
 
         <h3 className="relative text-xl font-bold text-slate-900 mb-3 group-hover:text-red-600 transition-colors">
@@ -206,7 +213,7 @@ export default function PremiumCards() {
 
   const serviceCategories = [
     {
-      header: "Web Development",
+      header: "Frontend/Backend Developers",
       services: [
         {
           title: "React.js Development",
@@ -226,34 +233,9 @@ export default function PremiumCards() {
             "We provide tailored CMS solutions using WordPress, including custom theme development, plugin engineering, page builder customization (Elementor/WPBakery), WooCommerce store setup, secure admin configuration, content-driven websites, and migration of legacy sites. Our focus is on security hardening, speed optimization, dynamic content modeling, and easy-to-use back-office experience for non-technical teams.",
           icon: "/staffing/wordpress_icon.png",
         },
-      ],
-    },
-    {
-      header: "Mobile Development",
-      services: [
-        {
-          title: "Android Apps",
-          description:
-            "We build native Android applications with expert support for Java/Kotlin development, offline-first architecture, push notification services (FCM), secure local storage, background service handling, device API integration, and Play Store deployment. Ideal for business apps, internal staff apps, hospital/vendor platforms, and consumer-facing mobile products where stability and platform compliance matter the most.",
-          icon: "staffing/android_icon.png",
-        },
-        {
-          title: "iOS Apps",
-          description:
-            "We develop high-quality iOS applications using Swift and Objective-C, ensuring Apple’s Human Interface Guidelines, secure keychain storage, iCloud and device service integrations, TestFlight beta delivery, and App Store submission management. Our apps are built for long-term performance, accessibility, and seamless interaction in the Apple ecosystem.",
-          icon: "/staffing/ios_icon.png",
-        },
-        {
-          title: "Cross Platform",
-          description:
-            "We create cross-platform mobile solutions with Flutter and React Native, offering a unified codebase for iOS and Android. Services include real-time features, secure API integration, modular UI components, animations, payment-based features, and deployment on both app stores. Best suited for startups and enterprises looking for fast delivery without compromising UI fluidity or functionality.",
-          icon: "/staffing/cross_platform.png",
-        },
-      ],
-    },
-    {
-      header: "Backend Development",
-      services: [
+
+        // backend
+
         {
           title: "Node.js APIs",
           description:
@@ -266,10 +248,23 @@ export default function PremiumCards() {
             "We develop robust and secure PHP server-side solutions in Laravel, Symfony, or Core PHP with MVC architecture. Covers building microservices, CMS APIs, hospital & vendor system back-ends, business logic automation, database schema design, and optimized LAMP stack performance. Emphasis on security, session handling, clean routing, reusable services, and API stability.",
           icon: "/staffing/PHP_icon.png",
         },
+        // {
+        //   title: "Java & Python",
+        //   description:
+        //     "We deliver enterprise-ready back-end solutions in Java (Spring Boot) and Python (Django/FastAPI). Services include distributed system designs, secure authentication, data-intensive API development, ORM modeling, background jobs, analytics-based services, and deployment on cloud. Ideal for hospitals, finance, logistics, and high-regulation platforms requiring performance and reliability.",
+        //   icon: "/staffing/Python_icon.webp",
+        // },
+
         {
-          title: "Java & Python",
+          title: "Java Development",
           description:
-            "We deliver enterprise-ready back-end solutions in Java (Spring Boot) and Python (Django/FastAPI). Services include distributed system designs, secure authentication, data-intensive API development, ORM modeling, background jobs, analytics-based services, and deployment on cloud. Ideal for hospitals, finance, logistics, and high-regulation platforms requiring performance and reliability.",
+            "We build enterprise-grade back-end systems using Java and Spring Boot. Our services include microservices architecture, distributed systems, authentication modules, ORM modeling, high-performance APIs, background schedulers, and deployments on AWS, GCP, or Azure. Ideal for banking, healthcare, logistics, and large-scale enterprise platforms.",
+          icon: "/staffing/java.webp",
+        },
+        {
+          title: "Python Development",
+          description:
+            "We deliver robust Python solutions using Django and FastAPI. Our expertise includes scalable API development, data processing pipelines, authentication systems, analytics services, and cloud-based deployments. Suitable for startups, AI-driven products, SaaS platforms, automation tools, and data-intensive applications.",
           icon: "/staffing/Python_icon.webp",
         },
         // New technologies added
@@ -288,7 +283,89 @@ export default function PremiumCards() {
       ],
     },
     {
-      header: "DevOps & Cloud",
+      header: "Mobile App Developers",
+      services: [
+        {
+          title: "Android Apps",
+          description:
+            "We build native Android applications with expert support for Java/Kotlin development, offline-first architecture, push notification services (FCM), secure local storage, background service handling, device API integration, and Play Store deployment. Ideal for business apps, internal staff apps, hospital/vendor platforms, and consumer-facing mobile products where stability and platform compliance matter the most.",
+          icon: "/staffing/android_icon.png",
+        },
+        {
+          title: "iOS Apps",
+          description:
+            "We develop high-quality iOS applications using Swift and Objective-C, ensuring Apple’s Human Interface Guidelines, secure keychain storage, iCloud and device service integrations, TestFlight beta delivery, and App Store submission management. Our apps are built for long-term performance, accessibility, and seamless interaction in the Apple ecosystem.",
+          icon: "/staffing/ios_icon.png",
+        },
+        {
+          title: "Cross Platform",
+          description:
+            "We create cross-platform mobile solutions with Flutter and React Native, offering a unified codebase for iOS and Android. Services include real-time features, secure API integration, modular UI components, animations, payment-based features, and deployment on both app stores. Best suited for startups and enterprises looking for fast delivery without compromising UI fluidity or functionality.",
+          icon: "/staffing/cross_platform.png",
+        },
+      ],
+    },
+    // {
+    //   header: "Backend Development",
+    //   services: [
+    //     {
+    //       title: "Node.js APIs",
+    //       description:
+    //         "We engineer fast, scalable, and secure back-end systems using Node.js. Includes REST & GraphQL API development, Express/Nest.js architecture, role-based access control, cron-based automation, real-time communication (Socket.IO/WebRTC), database modeling (MySQL/PostgreSQL/MongoDB), third-party integration (Stripe, Firebase, AWS), and deployment pipelines. All services are optimized for concurrency, security, maintainability, and horizontal scaling.",
+    //       icon: "/staffing/nodejs_icon.png",
+    //     },
+    //     {
+    //       title: "PHP Backend",
+    //       description:
+    //         "We develop robust and secure PHP server-side solutions in Laravel, Symfony, or Core PHP with MVC architecture. Covers building microservices, CMS APIs, hospital & vendor system back-ends, business logic automation, database schema design, and optimized LAMP stack performance. Emphasis on security, session handling, clean routing, reusable services, and API stability.",
+    //       icon: "/staffing/PHP_icon.png",
+    //     },
+    //     {
+    //       title: "Java & Python",
+    //       description:
+    //         "We deliver enterprise-ready back-end solutions in Java (Spring Boot) and Python (Django/FastAPI). Services include distributed system designs, secure authentication, data-intensive API development, ORM modeling, background jobs, analytics-based services, and deployment on cloud. Ideal for hospitals, finance, logistics, and high-regulation platforms requiring performance and reliability.",
+    //       icon: "/staffing/Python_icon.webp",
+    //     },
+    //     // New technologies added
+    //     {
+    //       title: "Ruby on Rails (RoR)",
+    //       description:
+    //         "We develop full-stack web applications using Ruby on Rails, including RESTful APIs, database management, custom gems, and automated testing. Ideal for startups and enterprise-scale projects needing fast development and clean code architecture. Emphasis on security, scalability, and rapid prototyping.",
+    //       icon: "/staffing/ROR.png",
+    //     },
+    //     {
+    //       title: ".NET Development",
+    //       description:
+    //         "We provide enterprise-grade solutions with .NET, leveraging C#, ASP.NET Core, and MVC architecture. Our services include building scalable APIs, microservices, cloud-native applications, and CMS solutions. We focus on high-performance applications, secure transactions, and cross-platform compatibility, making use of .NET's extensive ecosystem.",
+    //       icon: "/staffing/dotnet.png",
+    //     },
+    //   ],
+    // },
+    {
+      header: "AI/ML Specialists",
+      services: [
+        {
+          title: "Machine Learning Model Development",
+          description:
+            "We build ML models for prediction, classification, recommendation, and automation using Python, TensorFlow, PyTorch, and Scikit-learn. Ideal for businesses looking to leverage data for insights and intelligent decision-making.",
+          icon: "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=400&auto=format&fit=crop",
+        },
+        {
+          title: "AI Automation & Chatbots",
+          description:
+            "We develop AI-driven automation systems, NLP chatbots, and virtual assistants using OpenAI, LangChain, RAG systems, and LLM fine-tuning. Perfect for customer support, workflow automation, and productivity tools.",
+          icon: "https://images.unsplash.com/photo-1591696205602-2f950c417cb9?q=80&w=400&auto=format&fit=crop",
+        },
+        {
+          title: "Data Engineering & Analytics",
+          description:
+            "We design ETL pipelines, data warehouses, dashboards, and real-time analytics using Python, Airflow, BigQuery, and Power BI to help organizations turn raw data into actionable intelligence.",
+          icon: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?q=80&w=400&auto=format&fit=crop",
+        },
+      ],
+    },
+    {
+      header: "Cloud Engineers & Solution Architects",
       services: [
         {
           title: "AWS Solutions",
@@ -303,6 +380,17 @@ export default function PremiumCards() {
           icon: "/staffing/azure.png",
         },
         {
+          title: "GCP (Google Cloud Platform) Cloud Services",
+          description:
+            "We architect, deploy, and manage scalable solutions on Google Cloud Platform. Services include Compute Engine, Cloud Run, Cloud Functions, Firestore, BigQuery, load balancing, VPC architecture, IAM security, and cost optimization. Ideal for businesses requiring high-performance cloud infrastructure and seamless scalability.",
+          icon: "/staffing/cloudGoogle.png",
+        },
+      ],
+    },
+    {
+      header: "DevOps Engineers",
+      services: [
+        {
           title: "Docker & Kubernetes",
           description:
             "We implement containerized applications using Docker and manage deployments with Kubernetes. Services include setting up and maintaining containerized environments, orchestrating multi-container applications, and optimizing microservices architectures for scalability and fault tolerance.",
@@ -314,10 +402,85 @@ export default function PremiumCards() {
             "We set up and manage Continuous Integration and Continuous Deployment (CI/CD) pipelines to automate testing, integration, and deployment. Using tools like Jenkins, GitLab CI, and CircleCI, we help streamline your development cycle and ensure faster, more reliable releases.",
           icon: "/staffing/ci_cd.png",
         },
+        {
+          title: "Monitoring & Logging",
+          description:
+            "We implement monitoring, alerting, and logging systems using Prometheus, Grafana, ELK Stack, CloudWatch, and Datadog to ensure system reliability and performance visibility.",
+          icon: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+        },
       ],
     },
     {
-      header: "UI/UX & Design Tools",
+      header: "Database Architects",
+      services: [
+        {
+          title: "Database Design & Modeling",
+          description:
+            "We architect scalable, secure, and high-performance database structures using ER modeling, normalization, indexing strategies, and best database design practices. Ideal for complex enterprise systems requiring robust data organization.",
+          icon: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=400&auto=format&fit=crop",
+        },
+        {
+          title: "Performance Optimization & Query Tuning",
+          description:
+            "We improve database speed and efficiency through indexing, query optimization, caching strategies, partitioning, and performance audits. Skilled in MySQL, PostgreSQL, MongoDB, Oracle, and SQL Server.",
+          icon: "https://images.unsplash.com/photo-1535378917042-10a22c95931a?q=80&w=400&auto=format&fit=crop",
+        },
+        {
+          title: "Database Migration & Cloud Data Solutions",
+          description:
+            "We migrate on-premise databases to cloud platforms (AWS RDS, Aurora, Azure SQL, GCP Cloud SQL), modernize legacy databases, and build scalable cloud-native data ecosystems with backups, replication, and failover strategies.",
+          icon: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=400&auto=format&fit=crop",
+        },
+      ],
+    },
+    {
+      header: "Product Owners",
+      services: [
+        {
+          title: "Product Strategy & Roadmapping",
+          description:
+            "We help define product goals, create roadmaps, prioritize features, and ensure alignment between business objectives and development efforts.",
+          icon: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=400&auto=format&fit=crop",
+        },
+        {
+          title: "Requirement Gathering & User Stories",
+          description:
+            "We convert business needs into clear requirements, user stories, acceptance criteria, and sprint-ready tasks to streamline development workflows.",
+          icon: "https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=400&auto=format&fit=crop",
+        },
+        {
+          title: "Sprint Planning & Backlog Management",
+          description:
+            "We manage product backlogs, conduct sprint planning, review cycles, and ensure that the team consistently delivers high-value features.",
+          icon: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=400&auto=format&fit=crop",
+        },
+      ],
+    },
+    {
+      header: "Quality Analysts",
+      services: [
+        {
+          title: "Manual Testing",
+          description:
+            "We perform functional, regression, usability, and compatibility testing to ensure your application works flawlessly across all devices and platforms.",
+          icon: "https://plus.unsplash.com/premium_photo-1682146868098-5d567a064a5a?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bWFudWFsJTIwdGVzdGluZ3xlbnwwfHwwfHx8MA%3D%3D",
+        },
+        {
+          title: "Automation Testing",
+          description:
+            "We create automated test suites using Selenium, Cypress, Jest, and Playwright to reduce manual effort and ensure consistent, fast, and accurate testing cycles.",
+          icon: "https://images.unsplash.com/photo-1558021211-6d1403321394?auto=format&fit=crop&w=800&q=80",
+        },
+        {
+          title: "Performance & Security Testing",
+          description:
+            "We conduct load testing, stress testing, vulnerability scanning, and security audits using JMeter, OWASP tools, and custom methodologies to guarantee stability and safety.",
+          icon: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
+        },
+      ],
+    },
+    {
+      header: "UI/UX Designers",
       services: [
         {
           title: "Figma Design",
