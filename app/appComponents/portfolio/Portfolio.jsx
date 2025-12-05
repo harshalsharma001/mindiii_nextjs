@@ -403,74 +403,74 @@ const ElegantPortfolio = () => {
 
         <div className="relative z-10 text-center max-w-6xl mx-auto">
           {/* Badge - removed backdrop-blur */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.4 }}
-            className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/80 border border-rose-300/40 rounded-full shadow-lg mb-10"
-          >
-            <Sparkles className="w-4 h-4 text-rose-600" />
-            <span className="text-sm font-semibold bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">
-              Premium Digital Solutions
+ <motion.div
+  initial={{ opacity: 0, scale: 0.9 }}
+  animate={{ opacity: 1, scale: 1 }}
+  transition={{ delay: 0.2, duration: 0.4 }}
+  className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/80 border border-rose-300/40 rounded-full shadow-lg mb-6 sm:mb-10 mt-6 sm:mt-8"
+>
+  <Sparkles className="w-4 h-4 text-rose-600" />
+  <span className="text-sm font-semibold bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">
+    Premium Digital Solutions
+  </span>
+</motion.div>
+
+{/* Title with Writing Animation */}
+<motion.div
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ duration: 0.3 }}
+>
+  <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6 leading-tight text-center">
+    {(() => {
+      const heroTopText = "MINDIII ";
+      const heroBottomText = "Portfolio";
+
+      const renderHeroLine = (
+        text,
+        extraClasses = "",
+        delayOffset = 0,
+        charStyle = {}
+      ) => (
+        <span
+          className={`inline-block hero-typewriter-line ${extraClasses}`}
+        >
+          {text.split("").map((char, index) => (
+            <span
+              key={`${text}-${index}`}
+              className={`hero-typewriter${char === " " ? " hero-typewriter-space" : ""
+                }`}
+              style={{
+                animationDelay: `${delayOffset + index * 0.035}s`,
+                ...charStyle,
+              }}
+            >
+              {char === " " ? "\u00A0" : char}
             </span>
-          </motion.div>
+          ))}
+        </span>
+      );
 
-          {/* Title with Writing Animation */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.3 }}
-          >
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6 leading-tight mt-12 text-center">
-              {(() => {
-                const heroTopText = "MINDIII ";
-                const heroBottomText = "Portfolio";
+      return (
+        <div className="flex flex-col sm:flex-row sm:justify-center sm:gap-x-2 md:gap-x-2">
+          {renderHeroLine(heroTopText, "text-slate-900")}
 
-                const renderHeroLine = (
-                  text,
-                  extraClasses = "",
-                  delayOffset = 0,
-                  charStyle = {}
-                ) => (
-                  <span
-                    className={`inline-block hero-typewriter-line ${extraClasses}`}
-                  >
-                    {text.split("").map((char, index) => (
-                      <span
-                        key={`${text}-${index}`}
-                        className={`hero-typewriter${char === " " ? " hero-typewriter-space" : ""
-                          }`}
-                        style={{
-                          animationDelay: `${delayOffset + index * 0.035}s`,
-                          ...charStyle,
-                        }}
-                      >
-                        {char === " " ? "\u00A0" : char}
-                      </span>
-                    ))}
-                  </span>
-                );
-
-                return (
-                  <div className="flex flex-col sm:flex-row sm:justify-center sm:gap-x-2 md:gap-x-2">
-                    {renderHeroLine(heroTopText, "text-slate-900")}
-
-                    {renderHeroLine(
-                      heroBottomText,
-                      "bg-gradient-to-r from-rose-600 via-pink-500 to-red-500 bg-clip-text text-transparent drop-shadow-xl",
-                      heroTopText.length * 0.035,
-                      {
-                        backgroundImage:
-                          "linear-gradient(to right, #e11d48, #ec4899, #ef4444)",
-                        WebkitBackgroundClip: "text",
-                        color: "transparent",
-                      }
-                    )}
-                  </div>
-                );
-              })()}
-            </h1>
-          </motion.div>
+          {renderHeroLine(
+            heroBottomText,
+            "bg-gradient-to-r from-rose-600 via-pink-500 to-red-500 bg-clip-text text-transparent drop-shadow-xl",
+            heroTopText.length * 0.035,
+            {
+              backgroundImage:
+                "linear-gradient(to right, #e11d48, #ec4899, #ef4444)",
+              WebkitBackgroundClip: "text",
+              color: "transparent",
+            }
+          )}
+        </div>
+      );
+    })()}
+  </h1>
+</motion.div>
 
           {/* Description */}
           <motion.p
