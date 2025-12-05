@@ -61,5 +61,55 @@ export const ValidationSchema = {
   },
 };
 
+// Career form validation (aligned with backend careerSchema)
+export const careerValidation = {
+  name: {
+    required: "Name is required",
+    minLength: {
+      value: 3,
+      message: "Name must be at least 3 characters",
+    },
+    maxLength: {
+      value: 30,
+      message: "Name must be under 30 characters",
+    },
+  },
+  email: {
+    required: "Email is required",
+    pattern: {
+      value: /^\S+@\S+\.\S+$/,
+      message: "Please enter a valid email address",
+    },
+  },
+  qualification: {
+    required: "Qualification is required",
+    minLength: {
+      value: 2,
+      message: "Qualification must be at least 2 characters",
+    },
+  },
+  experience: {
+    required: "Experience is required",
+    minLength: {
+      value: 1,
+      message: "Experience is required",
+    },
+  },
+  description: {
+    required: "Description is required",
+    minLength: {
+      value: 20,
+      message: "Description must be at least 20 characters",
+    },
+    maxLength: {
+      value: 1000,
+      message: "Description cannot exceed 1000 characters",
+    },
+  },
+  resume: {
+    required: "Resume is required",
+  },
+};
+
 // 👉 default export (what you're importing)
 export default ValidationSchema;
