@@ -403,74 +403,74 @@ const ElegantPortfolio = () => {
 
         <div className="relative z-10 text-center max-w-6xl mx-auto">
           {/* Badge - removed backdrop-blur */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2, duration: 0.4 }}
-            className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/80 border border-rose-300/40 rounded-full shadow-lg mb-10"
-          >
-            <Sparkles className="w-4 h-4 text-rose-600" />
-            <span className="text-sm font-semibold bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">
-              Premium Digital Solutions
+ <motion.div
+  initial={{ opacity: 0, scale: 0.9 }}
+  animate={{ opacity: 1, scale: 1 }}
+  transition={{ delay: 0.2, duration: 0.4 }}
+  className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/80 border border-rose-300/40 rounded-full shadow-lg mb-6 sm:mb-10 mt-6 sm:mt-8"
+>
+  <Sparkles className="w-4 h-4 text-rose-600" />
+  <span className="text-sm font-semibold bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">
+    Premium Digital Solutions
+  </span>
+</motion.div>
+
+{/* Title with Writing Animation */}
+<motion.div
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ duration: 0.3 }}
+>
+  <h1 className="text-5xl  md:text-6xl lg:text-7xl font-black mb-6 leading-tight text-center">
+    {(() => {
+      const heroTopText = "MINDIII ";
+      const heroBottomText = "Portfolio";
+
+      const renderHeroLine = (
+        text,
+        extraClasses = "",
+        delayOffset = 0,
+        charStyle = {}
+      ) => (
+        <span
+          className={`inline-block hero-typewriter-line ${extraClasses}`}
+        >
+          {text.split("").map((char, index) => (
+            <span
+              key={`${text}-${index}`}
+              className={`hero-typewriter${char === " " ? " hero-typewriter-space" : ""
+                }`}
+              style={{
+                animationDelay: `${delayOffset + index * 0.035}s`,
+                ...charStyle,
+              }}
+            >
+              {char === " " ? "\u00A0" : char}
             </span>
-          </motion.div>
+          ))}
+        </span>
+      );
 
-          {/* Title with Writing Animation */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.3 }}
-          >
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6 leading-tight mt-12 text-center">
-              {(() => {
-                const heroTopText = "MINDIII ";
-                const heroBottomText = "Portfolio";
+      return (
+        <div className="flex flex-col sm:flex-row sm:justify-center sm:gap-x-2 md:gap-x-2">
+          {renderHeroLine(heroTopText, "text-slate-900")}
 
-                const renderHeroLine = (
-                  text,
-                  extraClasses = "",
-                  delayOffset = 0,
-                  charStyle = {}
-                ) => (
-                  <span
-                    className={`inline-block hero-typewriter-line ${extraClasses}`}
-                  >
-                    {text.split("").map((char, index) => (
-                      <span
-                        key={`${text}-${index}`}
-                        className={`hero-typewriter${char === " " ? " hero-typewriter-space" : ""
-                          }`}
-                        style={{
-                          animationDelay: `${delayOffset + index * 0.035}s`,
-                          ...charStyle,
-                        }}
-                      >
-                        {char === " " ? "\u00A0" : char}
-                      </span>
-                    ))}
-                  </span>
-                );
-
-                return (
-                  <div className="flex flex-col sm:flex-row sm:justify-center sm:gap-x-2 md:gap-x-2">
-                    {renderHeroLine(heroTopText, "text-slate-900")}
-
-                    {renderHeroLine(
-                      heroBottomText,
-                      "bg-gradient-to-r from-rose-600 via-pink-500 to-red-500 bg-clip-text text-transparent drop-shadow-xl",
-                      heroTopText.length * 0.035,
-                      {
-                        backgroundImage:
-                          "linear-gradient(to right, #e11d48, #ec4899, #ef4444)",
-                        WebkitBackgroundClip: "text",
-                        color: "transparent",
-                      }
-                    )}
-                  </div>
-                );
-              })()}
-            </h1>
-          </motion.div>
+          {renderHeroLine(
+            heroBottomText,
+            "bg-gradient-to-r from-rose-600 via-pink-500 to-red-500 bg-clip-text text-transparent drop-shadow-xl",
+            heroTopText.length * 0.035,
+            {
+              backgroundImage:
+                "linear-gradient(to right, #e11d48, #ec4899, #ef4444)",
+              WebkitBackgroundClip: "text",
+              color: "transparent",
+            }
+          )}
+        </div>
+      );
+    })()}
+  </h1>
+</motion.div>
 
           {/* Description */}
           <motion.p
@@ -479,11 +479,7 @@ const ElegantPortfolio = () => {
             transition={{ duration: 0.6, delay: 0.5 }}
             className="text-xl md:text-2xl text-slate-600 mb-14 max-w-4xl mx-auto leading-relaxed font-light"
           >
-            MINDIII Systems Pvt Ltd is highly specialized for all kinds of
-            responsive website development with all latest techs. As well as we
-            keep the huge specialization in mobile apps based on Native and
-            hybrid mobile applications Like React Native, Flutter etc for the
-            iOS and Android operating systems.
+           MINDIII Systems Pvt. Ltd. builds high-performance, responsive digital products using the latest technology stacks. We specialize in scalable web development and next-gen mobile apps across native and hybrid frameworks like React Native and Flutter for both iOS and Android.
           </motion.p>
 
           {/* Tech Chips - simplified animation */}
@@ -510,7 +506,7 @@ const ElegantPortfolio = () => {
 
           {/* Buttons */}
           <motion.div
-            className="flex flex-wrap justify-center gap-5"
+            className="flex flex-wrap justify-center gap-5 mb-3"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9, duration: 0.5 }}
@@ -524,7 +520,7 @@ const ElegantPortfolio = () => {
 
             <a
               href="#contact"
-              className="px-10 py-4 rounded-full bg-white/90 border-2 border-rose-300/50 text-slate-800 font-semibold text-lg shadow-lg flex items-center gap-2 hover:scale-105 transition-transform duration-200"
+              className="px-10 py-4  rounded-full bg-white/90 border-2 border-rose-300/50 text-slate-800 font-semibold text-lg shadow-lg flex items-center gap-2 hover:scale-105 transition-transform duration-200"
             >
               <Mail className="w-5 h-5 text-rose-500" /> Get in Touch
             </a>
@@ -563,8 +559,7 @@ const ElegantPortfolio = () => {
               </span>
             </h2>
             <p className="text-lg text-slate-600 max-w-2xl mx-auto font-light">
-              Discover our portfolio of innovative solutions crafted with
-              passion and precision
+              Explore our showcase of intelligent, future-ready solutions engineered with precision, creativity, and modern innovation.
             </p>
           </motion.div>
 
@@ -713,8 +708,7 @@ const ElegantPortfolio = () => {
 
                 {/* Subtext - White with opacity */}
                 <p className="text-lg text-white/95 mb-10 leading-relaxed max-w-xl mx-auto font-light drop-shadow">
-                  Let's collaborate and build something powerful with creativity
-                  and modern tech.
+                  Let’s collaborate and build something impactful with AI-driven development, smart engineering, and modern technology expertise.
                 </p>
 
                 {/* Buttons */}
