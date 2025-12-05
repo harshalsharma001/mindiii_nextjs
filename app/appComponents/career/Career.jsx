@@ -5,7 +5,9 @@ import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { IoArrowDownCircleOutline } from "react-icons/io5";
 import { Send } from "lucide-react";
 import Head from "next/head";
-import { Metadata } from "next";
+import { useForm } from "react-hook-form";
+import { Toaster, toast } from "sonner";
+import { careerValidation } from "@/utils/ValidationSchema";
 
 const heroBg =
   "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=2000&auto=format&fit=crop&ixlib=rb-4.0.3&s=000000"; // placeholder
@@ -29,54 +31,6 @@ const features = [
   },
 ];
 
-const openings = [
-  {
-    title: "Frontend Engineer",
-    summary: "Build stunning interfaces using modern web tech.",
-    responsibilities: [
-      "Develop responsive UI using React/Next/Vite",
-      "Collaborate with designers and product teams",
-      "Optimize applications for speed and scalability",
-    ],
-    requirements: [
-      "3+ years in frontend development",
-      "Strong JS/TS skills",
-      "Familiarity with React ecosystem",
-    ],
-    experience: "3+ years",
-  },
-  {
-    title: "Backend Engineer",
-    summary: "Design and maintain scalable backend services.",
-    responsibilities: [
-      "Design APIs and services",
-      "Database modeling and performance",
-      "Deploy and monitor systems",
-    ],
-    requirements: [
-      "3+ years backend experience",
-      "Knowledge of Node.js/Python/Go",
-      "Familiarity with cloud infra",
-    ],
-    experience: "3+ years",
-  },
-  {
-    title: "UI/UX Designer",
-    summary: "Craft delightful product experiences.",
-    responsibilities: [
-      "Design flows and interfaces",
-      "Prototype and iterate",
-      "User research and testing",
-    ],
-    requirements: [
-      "Strong portfolio",
-      "Experience with Figma or similar",
-      "Understanding of frontend constraints",
-    ],
-    experience: "2+ years",
-  },
-];
-
 const gallery = [
   "https://images.unsplash.com/photo-1542744095-291d1f67b221?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000000",
   "https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000000",
@@ -87,62 +41,154 @@ const gallery = [
 ];
 
 const FormInner = () => {
-  const [form, setForm] = useState({
-    fullName: "",
-    email: "",
-    qualification: "",
-    experience: "",
-    department: "",
-  });
-  const [fileName, setFileName] = useState("");
+  const [resumeFile, setResumeFile] = useState(null);
 
-  const handleChange = (e) =>
-    setForm({ ...form, [e.target.name]: e.target.value });
-
-  const handleFile = (e) => {
-    const f = e.target.files && e.target.files[0];
-    if (f) setFileName(f.name);
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // here you'd wire up submission to your API — for now show a success state
-    console.log("Application submitted", form, fileName);
-    setForm({
-      fullName: "",
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    reset,
+    setValue,
+    watch,
+  } = useForm({
+    mode: "onChange",
+    defaultValues: {
+      name: "",
       email: "",
       qualification: "",
       experience: "",
-      department: "",
-    });
-    setFileName("");
+      description: "",
+      resume: null,
+    },
+  });
+
+  const handleTrimLeading = (e) => {
+    if (e.target.value === " ") {
+      setValue(e.target.name, e.target.value.trim(), { shouldValidate: true });
+    }
+  };
+
+  const showSuccessToast = (message, timestamp) => {
+    toast.custom(
+      (t) => (
+        <div className="relative w-[430px] rounded-3xl border border-emerald-200 bg-white text-foreground shadow-2xl px-8 py-7">
+          <div className="flex items-start gap-4">
+            <div className="h-14 w-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600 shadow-md">
+              <Send className="h-7 w-7" />
+            </div>
+            <div className="flex-1 space-y-2">
+              <p className="text-2xl font-semibold leading-tight text-emerald-900">
+                {message || "Application received"}
+              </p>
+              <p className="text-xs uppercase tracking-[0.24em] text-emerald-600">
+                Thank you!
+              </p>
+
+              <p className="text-sm text-emerald-900/80 leading-relaxed">
+                Our HR team will review your application and reach out soon.
+              </p>
+              {timestamp && (
+                <p className="text-xs text-emerald-900/60">{timestamp}</p>
+              )}
+            </div>
+            <button
+              type="button"
+              aria-label="Dismiss"
+              className="text-emerald-700/50 hover:text-emerald-700 transition text-xl leading-none"
+              onClick={() => toast.dismiss(t)}
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      ),
+      { duration: 360000 }
+    );
+  };
+
+  const onSubmit = async (data) => {
+    try {
+      if (!resumeFile) {
+        toast.error("Resume is required");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("name", data.name.trim());
+      formData.append("email", data.email.trim());
+      formData.append("qualification", data.qualification.trim());
+      formData.append("experience", data.experience.trim());
+      formData.append("description", data.description.trim());
+      formData.append("resume", resumeFile);
+
+      const response = await fetch("/api/career", {
+        method: "POST",
+        body: formData,
+      });
+
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        throw new Error(result?.message || "Unable to submit right now.");
+      }
+
+      const now = new Date();
+      const formatted = new Intl.DateTimeFormat("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "2-digit",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      }).format(now);
+
+      showSuccessToast(
+        result?.message || "Application submitted successfully",
+        formatted
+      );
+      reset();
+      setResumeFile(null);
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+    }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 my-12 mt-10">
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 my-12 mt-10">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label className="block text-sm font-medium mb-2">Full Name</label>
           <input
-            name="fullName"
-            value={form.fullName}
-            onChange={handleChange}
-            required
+            {...register("name", {
+              ...careerValidation.name,
+              onChange: handleTrimLeading,
+            })}
             className="w-full bg-transparent border-0 border-b border-foreground/30 px-0 py-3 text-base placeholder-foreground/40 focus:outline-none"
             placeholder="Your full name"
           />
+          {errors.name && (
+            <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
+          )}
         </div>
         <div>
           <label className="block text-sm font-medium mb-2">Email</label>
           <input
-            name="email"
             type="email"
-            value={form.email}
-            onChange={handleChange}
-            required
+            {...register("email", {
+              ...careerValidation.email,
+              onChange: handleTrimLeading,
+            })}
             className="w-full bg-transparent border-0 border-b border-foreground/30 px-0 py-3 text-base placeholder-foreground/40 focus:outline-none"
             placeholder="you@company.com"
           />
+          {errors.email && (
+            <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+          )}
         </div>
       </div>
 
@@ -152,65 +198,97 @@ const FormInner = () => {
             Qualification
           </label>
           <input
-            name="qualification"
-            value={form.qualification}
-            onChange={handleChange}
-            required
+            {...register("qualification", {
+              ...careerValidation.qualification,
+              onChange: handleTrimLeading,
+            })}
             className="w-full bg-transparent border-0 border-b border-foreground/30 px-0 py-3 text-base placeholder-foreground/40 focus:outline-none"
             placeholder="e.g. B.Tech / MCA"
           />
+          {errors.qualification && (
+            <p className="text-red-500 text-sm mt-1">
+              {errors.qualification.message}
+            </p>
+          )}
         </div>
         <div>
           <label className="block text-sm font-medium mb-2">
             Experience (years)
           </label>
           <input
-            name="experience"
             type="number"
             min="0"
-            value={form.experience}
-            onChange={handleChange}
-            required
+            {...register("experience", {
+              ...careerValidation.experience,
+              onChange: handleTrimLeading,
+            })}
             className="w-full bg-transparent border-0 border-b border-foreground/30 px-0 py-3 text-base placeholder-foreground/40 focus:outline-none"
             placeholder="e.g. 3"
           />
+          {errors.experience && (
+            <p className="text-red-500 text-sm mt-1">
+              {errors.experience.message}
+            </p>
+          )}
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-sm font-medium mb-2">Department</label>
-          <select
-            name="department"
-            value={form.department}
-            onChange={handleChange}
-            id="selectDepartment"
-            required
-            className="w-full bg-transparent border-b-2 border-white/30 px-0 py-3 text-md text-black focus:outline-none"
-          >
-            <option value="Select department">Select department</option>
-            {openings.map((o) => (
-              <option key={o.title} value={o.title}>
-                {o.title}
-              </option>
-            ))}
-          </select>
-        </div>
+      <div>
+        <label className="block text-sm font-medium mb-2">Description</label>
+        <textarea
+          {...register("description", {
+            ...careerValidation.description,
+            onChange: handleTrimLeading,
+          })}
+          className="w-full bg-transparent border-0 border-b border-foreground/30 px-0 py-3 text-base placeholder-foreground/40 focus:outline-none min-h-[120px] resize-none"
+          placeholder="Briefly describe your experience and goals"
+        />
+        {errors.description && (
+          <p className="text-red-500 text-sm mt-1">
+            {errors.description.message}
+          </p>
+        )}
+      </div>
 
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label className="block text-sm font-medium mb-2">
             Upload resume
           </label>
           <input
-            type="file"
-            onChange={handleFile}
-            className="text-sm text-foreground/60"
-            accept=".pdf,.doc,.docx,.txt"
+            type="hidden"
+            {...register("resume", careerValidation.resume)}
+            value={resumeFile ? resumeFile.name : ""}
           />
-          {fileName && (
+          <input
+            type="file"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              const allowedTypes = [
+                "application/pdf",
+                "application/msword",
+                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              ];
+              if (f && !allowedTypes.includes(f.type)) {
+                toast.error("Only PDF or DOC files are allowed");
+                e.target.value = "";
+                setResumeFile(null);
+                setValue("resume", null, { shouldValidate: true });
+                return;
+              }
+              setResumeFile(f || null);
+              setValue("resume", f ? f.name : null, { shouldValidate: true });
+            }}
+            className="text-sm text-foreground/60"
+            accept=".pdf,.doc,.docx"
+          />
+          {resumeFile && (
             <div className="text-xs text-foreground/60 mt-2">
-              Selected: {fileName}
+              Selected: {resumeFile.name}
             </div>
+          )}
+          {errors.resume && (
+            <p className="text-red-500 text-sm mt-1">{errors.resume.message}</p>
           )}
         </div>
       </div>
@@ -229,16 +307,17 @@ const FormInner = () => {
             repeat: Infinity,
             ease: "easeInOut", // soft, natural curve
           }}
-          className="flex items-center gap-2 bg-gradient-to-r from-primary to-accent text-white rounded-md px-4 py-3 text-sm font-semibold transition-transform hover:scale-105 w-50 justify-center"
+          className="flex items-center gap-2 bg-gradient-to-r from-primary to-accent text-white rounded-md px-4 py-3 text-sm font-semibold transition-transform hover:scale-105 w-50 justify-center disabled:opacity-50 disabled:cursor-not-allowed"
+          disabled={isSubmitting}
         >
-          <span> Submit Application</span>
+          <span>{isSubmitting ? "Submitting..." : "Submit Application"}</span>
           <Send className="w-4 h-4" />
         </motion.button>
 
         <div className="text-sm text-foreground/70">
           Or email us at{" "}
           <a className="underline" href="mailto:contact@mindiii.com">
-            career@mindiii.com
+            careers@mindiii.com
           </a>
         </div>
       </div>
@@ -261,6 +340,7 @@ const Career = () => {
 
   return (
     <div className="min-h-screen text-foreground">
+      <Toaster position="top-center" closeButton richColors theme="light" />
       <Head>
         <title>Contact Us | My Website</title>
         <meta name="description" content="Contact our support team." />
