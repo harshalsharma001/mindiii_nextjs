@@ -414,21 +414,21 @@ export default function Services() {
       tag: "Mobile App",
       title: "Mobile App Development",
       description:
-        "Delivering sleek, performant, and feature-rich mobile solutions for iOS and Android.",
+        "Delivering smart, high-performance mobile apps powered with modern features for iOS and Android.",
       image: "/icons/Mobile-app.png",
     },
     {
       tag: "Web",
       title: "Web Development",
       description:
-        "Building fast, secure, and SEO-friendly web platforms tailored to your brand.",
+        "Building secure, fast, SEO-optimized websites designed to elevate digital engagement and brand impact.",
       image: "/icons/Web-devlop.png",
     },
     {
       tag: "CMS",
       title: "WordPress & Headless CMS",
       description:
-        "Flexible, content-driven solutions with modern CMS integrations.",
+        "Flexible, content-focused platforms with headless and cloud-ready CMS architecture.",
       image: "/icons/wordpress.png",
     },
 
@@ -437,7 +437,7 @@ export default function Services() {
       tag: "UI/UX",
       title: "UI / UX Design",
       description:
-        "Crafting user experiences that blend creativity with usability.",
+        "Designing intuitive, user-first experiences where creativity meets data intelligence.",
       image:
         "https://images.unsplash.com/photo-1587440871875-191322ee64b0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHVpJTJGdXglMjBkZXNpZ258ZW58MHx8MHx8fDA%3D",
     },
@@ -445,7 +445,7 @@ export default function Services() {
       tag: "Cloud",
       title: "DevOps & Cloud",
       description:
-        "Streamlined automation, deployment, and scaling for modern systems.",
+        "Automated CI/CD pipelines, cloud orchestration, and scalable infrastructure for modern systems.",
       image:
         "https://images.unsplash.com/photo-1667372335937-d03be6fb0a9c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZGV2b3BzfGVufDB8fDB8fHww",
     },
@@ -453,7 +453,7 @@ export default function Services() {
       tag: "QA",
       title: "Quality Assurance",
       description:
-        "Ensuring your products meet the highest standards through testing.",
+        "AI-assisted testing to ensure reliability, performance, and flawless product delivery.",
       image:
         "https://media.istockphoto.com/id/2150522257/photo/businessman-holding-and-showing-the-best-quality-assurance-with-five-stars-iso-certification.jpg?s=612x612&w=0&k=20&c=3jwWjI0C1Qn6zIVwb4xNLuqxOk5LI84IkOpcUP18KIQ=",
     },
@@ -468,7 +468,8 @@ export default function Services() {
     {
       tag: "Cloud",
       title: "Cloud Computing",
-      description: "Seamless cloud migration, management, and optimization.",
+      description:
+        "Seamless cloud migration, optimization, and intelligent resource management for peak efficiency.",
       image:
         "https://images.unsplash.com/photo-1667984390527-850f63192709?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Q2xvdWQlMjBDb21wdXRpbmd8ZW58MHx8MHx8fDA%3D",
     },
@@ -476,7 +477,7 @@ export default function Services() {
       tag: "SEO",
       title: "SEO & Digital Marketing",
       description:
-        "Strategies that boost online visibility and brand recognition.",
+        "Data-driven strategies that amplify visibility, engagement, and brand growth across digital channels.",
       image:
         "https://images.unsplash.com/photo-1674027326254-88c960d8e561?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHNlb3xlbnwwfHwwfHx8MA%3D%3D",
     },
@@ -566,8 +567,8 @@ export default function Services() {
           {/* Subtitle */}
           <AnimatedSlideUp delay={0.2}>
             <p className="mt-8 text-lg sm:text-xl lg:text-2xl max-w-3xl mx-auto text-slate-600 font-light leading-relaxed">
-              We design and develop cutting-edge mobile, web, and cloud
-              applications tailored to your business goals.
+              We build next-gen mobile, web, and cloud solutions intelligently
+              designed to accelerate your business goals.
             </p>
           </AnimatedSlideUp>
 
@@ -620,8 +621,8 @@ export default function Services() {
                 </span>
               </h3>
               <p className="text-center text-slate-600 text-lg max-w-2xl mx-auto mb-16">
-                From concept to deployment — we deliver end-to-end IT solutions
-                that scale and perform.
+                From idea to launch — we deliver AI-driven, end-to-end digital
+                solutions that scale with your business.
               </p>
             </AnimatedSection>
 

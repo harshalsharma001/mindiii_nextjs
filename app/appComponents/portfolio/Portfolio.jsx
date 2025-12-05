@@ -421,7 +421,7 @@ const ElegantPortfolio = () => {
   animate={{ opacity: 1 }}
   transition={{ duration: 0.3 }}
 >
-  <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6 leading-tight text-center">
+  <h1 className="text-5xl  md:text-6xl lg:text-7xl font-black mb-6 leading-tight text-center">
     {(() => {
       const heroTopText = "MINDIII ";
       const heroBottomText = "Portfolio";
@@ -479,11 +479,7 @@ const ElegantPortfolio = () => {
             transition={{ duration: 0.6, delay: 0.5 }}
             className="text-xl md:text-2xl text-slate-600 mb-14 max-w-4xl mx-auto leading-relaxed font-light"
           >
-            MINDIII Systems Pvt Ltd is highly specialized for all kinds of
-            responsive website development with all latest techs. As well as we
-            keep the huge specialization in mobile apps based on Native and
-            hybrid mobile applications Like React Native, Flutter etc for the
-            iOS and Android operating systems.
+           MINDIII Systems Pvt. Ltd. builds high-performance, responsive digital products using the latest technology stacks. We specialize in scalable web development and next-gen mobile apps across native and hybrid frameworks like React Native and Flutter for both iOS and Android.
           </motion.p>
 
           {/* Tech Chips - simplified animation */}
@@ -510,7 +506,7 @@ const ElegantPortfolio = () => {
 
           {/* Buttons */}
           <motion.div
-            className="flex flex-wrap justify-center gap-5"
+            className="flex flex-wrap justify-center gap-5 mb-3"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9, duration: 0.5 }}
@@ -524,7 +520,7 @@ const ElegantPortfolio = () => {
 
             <a
               href="#contact"
-              className="px-10 py-4 rounded-full bg-white/90 border-2 border-rose-300/50 text-slate-800 font-semibold text-lg shadow-lg flex items-center gap-2 hover:scale-105 transition-transform duration-200"
+              className="px-10 py-4  rounded-full bg-white/90 border-2 border-rose-300/50 text-slate-800 font-semibold text-lg shadow-lg flex items-center gap-2 hover:scale-105 transition-transform duration-200"
             >
               <Mail className="w-5 h-5 text-rose-500" /> Get in Touch
             </a>
@@ -563,8 +559,7 @@ const ElegantPortfolio = () => {
               </span>
             </h2>
             <p className="text-lg text-slate-600 max-w-2xl mx-auto font-light">
-              Discover our portfolio of innovative solutions crafted with
-              passion and precision
+              Explore our showcase of intelligent, future-ready solutions engineered with precision, creativity, and modern innovation.
             </p>
           </motion.div>
 
@@ -713,8 +708,7 @@ const ElegantPortfolio = () => {
 
                 {/* Subtext - White with opacity */}
                 <p className="text-lg text-white/95 mb-10 leading-relaxed max-w-xl mx-auto font-light drop-shadow">
-                  Let's collaborate and build something powerful with creativity
-                  and modern tech.
+                  Let’s collaborate and build something impactful with AI-driven development, smart engineering, and modern technology expertise.
                 </p>
 
                 {/* Buttons */}
