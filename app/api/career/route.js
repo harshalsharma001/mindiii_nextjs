@@ -51,7 +51,7 @@ export async function POST(req) {
     // Send Email
     await transporter.sendMail({
       from: `"MindIII Careers" <${process.env.EMAIL_FROM}>`,
-      to: process.env.EMAIL_TO,
+      to: process.env.RECEIVER_EMAIL_FOR_CAREER,
       subject: "New Career Application",
       html: `
         <h2>Career Submission Details</h2>
