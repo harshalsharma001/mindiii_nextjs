@@ -71,7 +71,7 @@ const FormInner = () => {
   const showSuccessToast = (message, timestamp) => {
     toast.custom(
       (t) => (
-        <div className="relative w-[430px] rounded-3xl border border-emerald-200 bg-white text-foreground shadow-2xl px-8 py-7">
+        <div className="relative w-[300px] sm:w-[430px] rounded-3xl border border-emerald-200 bg-white text-foreground shadow-2xl px-8 py-7">
           <div className="flex items-start gap-4">
             <div className="h-14 w-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-600 shadow-md">
               <Send className="h-7 w-7" />
@@ -294,7 +294,7 @@ const FormInner = () => {
       </div>
 
       <div
-        className="flex items-center justify-between gap-4"
+        className="flex flex-wrap items-center justify-between gap-4"
         style={{ marginTop: "50px" }}
       >
         <motion.button
