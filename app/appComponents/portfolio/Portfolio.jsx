@@ -99,7 +99,7 @@ const ElegantPortfolio = () => {
           "A complete travel and ride booking solution that enables pickup, drop, and ride customization based on user facility preferences. It helps optimize travel requirements by allowing users to select needed services and ride features for improved experience.",
         image:
           "/project/Reservision.png",
-        tags: ["Angular", "Android (Java)", "PHP"],
+        tags: ["Angular", "Java", "PHP"],
         gradient: "from-red-400 to-pink-500",
         url: "https://reservision.org",
 
@@ -113,7 +113,7 @@ const ElegantPortfolio = () => {
           "A scalable taxi and auto ride booking platform for web and mobile users. It supports quick ride bookings, trip detail management, and is powered by a real-time capable backend designed for fast and reliable transport service operations.",
         image:
           "/project/City2City.png",
-        tags: ["React.js", "React Native", "Node.js"],
+        tags: ["React.js", "React-Native", "Node.js"],
         gradient: "from-pink-500 to-rose-600",
         url: "https://city2city.co.uk",
 
@@ -126,7 +126,7 @@ const ElegantPortfolio = () => {
           "Complete fitness companion with workout tracking, personalized nutrition plans, and 4K exercise video library.",
         image:
           "/project/dovies.png",
-        tags: ["React Native", "Node.js", "MongoDB"],
+        tags: ["php-codeigniter", "React.js", "Kotlin", "Swift"],
         gradient: "from-rose-400 to-pink-500",
         url: "https://www.doviesfitness.com/",
 
@@ -139,7 +139,7 @@ const ElegantPortfolio = () => {
           "ConnektUs is an employment social media platform for the not-so-corporate. Our central goal is to move individuals to find joy in the working environment. Our foundation is intended to assist you with all your employment needs.",
         image:
           "/project/ConnektUs.png",
-        tags: ["React", "TypeScript", "PostgreSQL"],
+        tags: ["php-codeigniter", "Swift", "Java"],
         gradient: "from-coral-400 to-rose-500",
         url: "https://www.connektus.com.au/",
 
@@ -152,7 +152,7 @@ const ElegantPortfolio = () => {
           "Hobort Shipping - Feel A new amazing shipping experience With US Hobort Shipping services was Founded in 2018 and is headquartered in Accra, Ghana With access to an integrated global network of road, rail, and sea transport resources.",
         image:
           "/project/HobortShipping.png",
-        tags: ["Vue.js", "Laravel", "MySQL"],
+        tags: ["php-codeigniter"],
         gradient: "from-red-400 to-rose-500",
         url: "https://hobortshipping.com/",
 
@@ -165,7 +165,7 @@ const ElegantPortfolio = () => {
           "Transforming Parking experience through Digitalization ParkSwap, the best platform to find. ParkSwap allows drivers to send and recieve gifts for providing information on their on-street parking spots.",
         image:
           "/project/parkswap.png",
-        tags: ["React Native", "Firebase"],
+        tags: ["php-codeigniter" ],
         gradient: "from-red-400 to-rose-600",
         url: "https://parkswap.com/",
 
@@ -178,7 +178,7 @@ const ElegantPortfolio = () => {
           "Community focused mobile app with social features and group activities.",
         image:
           "/project/Furly.png",
-        tags: ["Flutter", "Node.js"],
+        tags: ["React-Native", "Node.js"],
         gradient: "from-pink-400 to-rose-500",
         url: "https://getfurly.com/",
 
@@ -191,7 +191,7 @@ const ElegantPortfolio = () => {
           "Greystate Inc. is a specialty IPM provider located in the heart of Northern California, focusing its attention specifically toward the food industry.",
         image:
           "/project/GreyState.png",
-        tags: ["React", "PostgreSQL"],
+        tags: [ "Laravel", "Kotlin", "Swift"],
         gradient: "from-rose-500 to-pink-600",
         url: "https://www.greystateinc.com/",
 
@@ -204,7 +204,7 @@ const ElegantPortfolio = () => {
           "Arica Print provides the latest news, insights and trends for the commercial print, digital label and short run digital packaging industries in Southern Africa.",
         image:
           "/project/AfricaPrint.png",
-        tags: ["React", "PostgreSQL"],
+        tags: ["React.js", "PostgreSQL"],
         gradient: "from-rose-500 to-pink-600",
         url: "https://hub.africaprint.com/",
 
@@ -230,7 +230,7 @@ const ElegantPortfolio = () => {
           "Kayod merges eco-friendly logistics and dynamic communication, making deliveries smarter, more affordable, and turning city streets into digital stages for brands.",
         image:
           "/project/Kayod.png",
-        tags: ["React", "PostgreSQL"],
+        tags: ["Node.js", "React.js", "Flutter"],
         gradient: "from-rose-500 to-pink-600",
         url: "https://kayodtechnologies.com/",
 
@@ -243,24 +243,24 @@ const ElegantPortfolio = () => {
           "The 3fitstyle app, your trusty fitness companion, whether you prefer sweating it out at home or hitting the gym. This app is incredibly easy to use and comes with friendly personal trainers who are here to ensure you reach your fitness goals..",
         image:
           "/project/3Fitstyle.png",
-        tags: ["React", "PostgreSQL"],
+        tags: ["php-codeigniter", "React.js", "Kotlin", "Swift"],
         gradient: "from-rose-500 to-pink-600",
         url: "https://www.3fitstyle.com/",
 
       },
-       {
-        id: 18,
-        title: "Frontier",
-        category: "Web Development",
-        description:
-          "Data-driven municipal platform for city management and citizen services.",
-        image:
-          "/project/Frontier.png",
-        tags: ["React", "PostgreSQL"],
-        gradient: "from-rose-500 to-pink-600",
-        url: "https://frontierrealtysolutions.com",
+      //  {
+      //   id: 18,    
+      //   title: "Frontier",
+      //   category: "Web Development",
+      //   description:
+      //     "Data-driven municipal platform for city management and citizen services.",
+      //   image:
+      //     "/project/Frontier.png",
+      //   tags: ["Node.js", "Next.js", "Flutter"],
+      //   gradient: "from-rose-500 to-pink-600",
+      //   url: "https://frontierrealtysolutions.com",
 
-      },
+      // },
        {
         id: 19,
         title: "MercadobaUSA",
@@ -269,7 +269,7 @@ const ElegantPortfolio = () => {
           "Data-driven municipal platform for city management and citizen services.",
         image:
           "/project/Mercadoba.png",
-        tags: ["Next.js", "Node.js", "Android (Java)"],
+        tags: ["php-codeigniter", "Next.js", "Kotlin", "Swift"],
         gradient: "from-rose-500 to-pink-600",
         url: "https://www.mercadobausa.com/us",
 
@@ -282,7 +282,7 @@ const ElegantPortfolio = () => {
           "At Jane Rothe Real Estate Marketing, we empower real estate agents with tools and strategies to build lasting client relationships. We help agents foster trust and loyalty in their communities, focusing on long-term connections that drive referrals and repeat business rather than one-time transactions.",
         image:
           "/project/JaneRothe.png",
-        tags: ["React", "PostgreSQL"],
+        tags: ["React.js"],
         gradient: "from-rose-500 to-pink-600",
         url: "https://www.janerothe.io/",
 
@@ -295,7 +295,7 @@ const ElegantPortfolio = () => {
           "SK Intelligence is here to provide fun and entertaining adventures to life. Whether its Lounging with friends, Traveling with new buddies or listening to your favorite Ear bug, SK is here for you.",
         image:
           "/project/SceneKey.png",
-        tags: ["React", "PostgreSQL"],
+        tags: [ "Node.js", "React-Native"],
         gradient: "from-rose-500 to-pink-600",
         url: "https://scenekey.com/",
 
@@ -308,7 +308,7 @@ const ElegantPortfolio = () => {
           "Make confident parking decisions with our app, offering real-time solutions for all your parking needs.",
         image:
           "/project/Phista.png",
-        tags: ["React", "PostgreSQL"],
+        tags: ["Laravel"],
         gradient: "from-rose-500 to-pink-600",
         url: "https://phista.ca/",
 
@@ -321,7 +321,7 @@ const ElegantPortfolio = () => {
           "AGRINVEST APP - the handy app that helps you track your animals and crops and keep an easy overlook of the movements, costs and treatments related. Enjoy being in control of the events related to your Agribusiness through this app. ",
         image:
           "/project/Agrinvest.png",
-        tags: ["React", "PostgreSQL"],
+        tags: ["php-codeigniter", "Java", "Swift"],
         gradient: "from-rose-500 to-pink-600",
         url: "https://agrinvest.online/",
 
