@@ -248,19 +248,7 @@ const ElegantPortfolio = () => {
         url: "https://www.3fitstyle.com/",
 
       },
-      //  {
-      //   id: 18,    
-      //   title: "Frontier",
-      //   category: "Web Development",
-      //   description:
-      //     "Data-driven municipal platform for city management and citizen services.",
-      //   image:
-      //     "/project/Frontier.png",
-      //   tags: ["Node.js", "Next.js", "Flutter"],
-      //   gradient: "from-rose-500 to-pink-600",
-      //   url: "https://frontierrealtysolutions.com",
-
-      // },
+   
        {
         id: 19,
         title: "MercadobaUSA",
