@@ -75,7 +75,7 @@ const AboutUs = () => {
 
           <MotionReveal effect="slide-right" delay={400}>
             <div className="space-y-8 group">
-              <h3 className="text-4xl font-bold group-hover:text-primary">
+              <h3 className="text-4xl font-bold group-hover:text-primary text-center">
                 Transforming Ideas into Intelligent Realities
               </h3>
               <p className="text-lg text-foreground/70 leading-relaxed group-hover:text-foreground/90">

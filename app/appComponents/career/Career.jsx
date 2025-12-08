@@ -316,7 +316,7 @@ const FormInner = () => {
 
         <div className="text-sm text-foreground/70">
           Or email us at{" "}
-          <a className="underline" href="mailto:contact@mindiii.com">
+          <a className="underline" href="mailto:careers@mindiii.com">
             careers@mindiii.com
           </a>
         </div>
@@ -494,8 +494,8 @@ const Career = () => {
             Join our team - <span className="gradient-text">Apply Now</span>
           </motion.h2>
 
-          <p className="text-foreground/70 max-w-2xl mx-auto text-center mb-10">
-            Interested in joining MINDIII? Submit your details and resume here —
+          <p className="text-foreground/70 max-w-2xl mx-auto text-center">
+            Interested in joining MINDIII? Submit your details and resume here -
             we'll get back to you shortly.
           </p>
 

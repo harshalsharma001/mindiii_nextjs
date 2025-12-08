@@ -359,6 +359,7 @@ const ContactForm: React.FC = () => {
                       inputClass="react-tel-input__input w-full bg-transparent !border-0 !border-b !border-foreground/30 px-0 py-3 text-base placeholder-foreground/40 focus:outline-none"
                       containerClass="w-full"
                       buttonClass="!bg-transparent !border-0 !border-b !border-foreground/30"
+                      placeholder="Phone Number"
                     />
                   )}
                 />

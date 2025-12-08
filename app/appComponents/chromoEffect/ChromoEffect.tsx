@@ -31,8 +31,8 @@ const ChromoEffect = () => {
               className="text-[#FAFAFA] text-sm md:text-base font-medium"
               style={{ fontFamily: "Space Grotesk, Poppins, sans-serif" }}
             >
-              501,504 Krishna Tower, Main Rd, above ICICI Bank, Pipliyahana,
-              Indore, Madhya Pradesh 452016
+              501-504, Krishna Tower, Above ICICI Bank, Pipliyahana, Indore,
+              Madhya Pradesh 452016
             </p>
           </a>
         </div>
@@ -44,13 +44,13 @@ const ChromoEffect = () => {
             style={{ fontFamily: "Space Grotesk, Poppins, sans-serif" }}
           >
             contact@mindiii.com<br></br>
-            +91-9165613316
+            +91-91656 13316
           </a>
           <p
             className="text-[#FAFAFA] text-sm md:text-base font-medium"
             style={{ fontFamily: "Space Grotesk, Poppins, sans-serif" }}
           >
-            ©2025 MINDIII Systems Pvt. Ltd.
+            ©{new Date().getFullYear()} MINDIII Systems Pvt. Ltd.
           </p>
         </div>
       </div>

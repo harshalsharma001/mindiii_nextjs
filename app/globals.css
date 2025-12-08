@@ -628,3 +628,7 @@ All colors MUST be HSL.
 .react-tel-input .country-list .country:hover {
   background-color: hsl(var(--primary) / 0.1);
 }
+
+.react-tel-input .flag-dropdown .country-list {
+  overflow-x: hidden !important;
+}

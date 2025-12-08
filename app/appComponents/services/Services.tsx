@@ -621,7 +621,7 @@ export default function Services() {
                 </span>
               </h3>
               <p className="text-center text-slate-600 text-lg max-w-2xl mx-auto mb-16">
-                From idea to launch — we deliver AI-driven, end-to-end digital
+                From idea to launch - we deliver AI-driven, end-to-end digital
                 solutions that scale with your business.
               </p>
             </AnimatedSection>
