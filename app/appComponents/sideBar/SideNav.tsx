@@ -24,6 +24,7 @@ const links = [
   { to: ROUTES.CAREER, label: "Career", icon: User2 },
   { to: ROUTES.BLOG, label: "Blog", icon: Newspaper },
   { to: ROUTES.STAFFING, label: "Staffing", icon: Briefcase },
+  { to: ROUTES.DATA_ENGINEERING, label: "Data Engineering", icon: Newspaper },
 ];
 
 const SideNav = () => {
