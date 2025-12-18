@@ -17,7 +17,7 @@ export const metadata = {
 
   title: {
     default:
-      "Home – Web & Mobile App Development Company in India | IT Solution | Digital Transformation | MINDIII",
+      "Home - Web & Mobile App Development Company in India | IT Solution | Digital Transformation | MINDIII",
     template: "%s",
   },
 

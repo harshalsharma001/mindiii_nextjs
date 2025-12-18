@@ -110,12 +110,12 @@ export const ChromaGrid = ({
               loading="lazy"
             />
           </div>
-          <footer className="chroma-info">
+          {/* <footer className="chroma-info">
             <h3 className="name">{item.title}</h3>
             {item.handle && <span className="handle">{item.handle}</span>}
             <p className="role">{item.subtitle}</p>
             {item.location && <span className="location">{item.location}</span>}
-          </footer>
+          </footer> */}
         </article>
       ))}
       <div className="chroma-overlay" />

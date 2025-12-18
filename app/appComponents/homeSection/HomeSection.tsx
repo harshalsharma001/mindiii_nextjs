@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import AOS from "aos";
-import LogoIntro from "@/app/appComponents/homeSection/LogoIntro";
+// import LogoIntro from "@/app/appComponents/homeSection/LogoIntro";
 import HeroSection from "./HeroSection";
 import ServicesPreview from "./ServicesPreview";
 import AboutUs from "@/app/appComponents/homeSection/AboutUs";

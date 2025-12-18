@@ -1,20 +1,37 @@
+"use client";
+
 import { Card } from "@/components/ui/card";
 import MotionReveal from "../animated/MotionReveal";
-import { Code, Cloud, Brain, Lock, Zap, Globe, Sparkles } from "lucide-react";
+import {
+  Code,
+  Cloud,
+  Brain,
+  Lock,
+  Zap,
+  Globe,
+  Sparkles,
+  DatabaseZap,
+  BrainCircuit,
+  QrCode,
+  CodeXml,
+  ArrowUpRight,
+} from "lucide-react";
 
 import Image from "next/image";
+import { ROUTES } from "@/utils/constants";
+import { useRouter } from "next/navigation";
 
 const services = [
   {
     icon: Code,
-    title: "Custom Development",
+    title: "Custom Software Development",
     description:
       "Tailored software solutions engineered to align seamlessly with your unique business goals and long-term vision.",
     image: null,
   },
   {
     icon: Cloud,
-    title: "Cloud Solutions",
+    title: "DevOps & Cloud Solutions",
     description:
       "Robust, scalable cloud infrastructure and seamless migration services for modern enterprises.",
     image: "/assets/cloud-infrastructure.jpg",
@@ -35,23 +52,40 @@ const services = [
     image:
       "https://images.unsplash.com/photo-1614064548237-096f735f344f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y3liZXIlMjBzZWN1cml0eXxlbnwwfHwwfHx8MA%3D%3D",
   },
-  // {
-  //   icon: Zap,
-  //   title: "DevOps Services",
-  //   description:
-  //     "Streamline your development pipeline with automated workflows.",
-  //   image: null,
-  // },
-  // {
-  //   icon: Globe,
-  //   title: "Web Applications",
-  //   description:
-  //     "Responsive, high-performance web applications that engage users.",
-  //   image: null,
-  // },
+  {
+    icon: DatabaseZap,
+    title: "Data Engineering",
+    description:
+      "Build and manage scalable data pipelines for reliable analytics and insights.",
+    image: null,
+    link: ROUTES.DATA_ENGINEERING,
+  },
+  {
+    icon: BrainCircuit,
+    title: "Generative AI",
+    description:
+      "Create intelligent solutions using generative AI for automation and innovation.",
+    image: null,
+  },
+  {
+    icon: QrCode,
+    title: "Digital Transformation",
+    description:
+      "Transform business operations with modern digital technologies.",
+    image: null,
+  },
+  {
+    icon: CodeXml,
+    title: "Web & Mobile Apps Development",
+    description:
+      "Develop high-performance web and mobile applications with great UX.",
+    image: null,
+  },
 ];
 
 const ServicesPreview = () => {
+  const router = useRouter();
+
   return (
     <section className="py-16 md:py-24 lg:py-32 relative overflow-hidden min-h-[600px] md:min-h-[700px]">
       <div className="container relative z-10 px-6 mx-auto">
@@ -81,7 +115,7 @@ const ServicesPreview = () => {
               "fade-down",
               "fade-up",
               "slide-right",
-            ] as const;
+            ];
             const effect = effects[index % effects.length];
             const hideOnLg = index >= 4 ? " lg:hidden" : "";
             return (
@@ -99,6 +133,7 @@ const ServicesPreview = () => {
                   className={
                     "overflow-hidden hover:shadow-[0_0_60px_rgba(248,23,60,0.25)] hover:-translate-y-2 cursor-pointer bg-background/50 backdrop-blur-sm border-primary/20 group h-full transition-all duration-500"
                   }
+                  onClick={() => service.link && router.push(service.link)}
                 >
                   <div className="absolute inset-0 bg-gradient-primary opacity-0 group-hover:opacity-5 transition-opacity duration-500"></div>
                   {service.image && (
@@ -122,6 +157,14 @@ const ServicesPreview = () => {
                     <p className="text-foreground/70 leading-relaxed">
                       {service.description}
                     </p>
+                    {service.link && (
+                      <div className="mt-8 opacity-0 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:pointer-events-auto">
+                        <div className="btn-animated inline-flex items-center gap-2 rounded-full border border-border/60 px-5 py-2 text-xs font-semibold uppercase tracking-widest text-foreground/80 transition group-hover:border-primary group-hover:text-primary">
+                          view
+                          <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </Card>
               </MotionReveal>

@@ -15,9 +15,14 @@ import {
   BarChart3,
   LineChart,
   Gauge,
+  Divide,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ROUTES } from "@/utils/constants";
 
 export default function DataEngineering() {
+  const router = useRouter();
+
   const coreServices = [
     {
       title: "Data Ingestion & Integration",
@@ -132,21 +137,21 @@ export default function DataEngineering() {
         <div className="absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-rose-400/5 blur-3xl animate-float" />
       </div>
 
-      <div className="relative container mx-auto px-6 py-20 space-y-20">
+      <div className="relative container mx-auto px-10 py-10 space-y-20">
         {/* HERO */}
         <MotionReveal
           effect="fade-up"
           className="grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-center"
         >
           <div>
-            <div className="inline-flex items-center gap-3 rounded-full bg-primary/10 px-4 py-2 text-xs font-medium text-primary border border-primary/20 shine-border">
-              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-primary/20">
-                <Cloud className="h-3 w-3" />
+            <div className="inline-flex items-center gap-3 rounded-full bg-primary/10 px-4 py-2 text-xs font-medium text-primary border border-primary/30">
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary/20">
+                <Cloud className="h-4 w-4" />
               </span>
-              Enterprise‑grade Data Engineering Services
+              Enterprise ‑ grade Data Engineering Services
             </div>
 
-            <h1 className="mt-6 text-4xl md:text-5xl font-bold leading-tight">
+            <h1 className="mt-6 text-4xl md:text-5xl font-bold leading-10">
               Modern <span className="gradient-text">data platforms</span>{" "}
               engineered for AI‑ready businesses.
             </h1>
@@ -159,26 +164,26 @@ export default function DataEngineering() {
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-4">
-              <a
-                href="/contact-us"
-                className="btn-animated inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-md shadow-primary/30"
+              <div
+                onClick={() => router.push(ROUTES.CONTACT_US)}
+                className="btn-animated inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white shadow-md shadow-primary/30 cursor-pointer"
               >
                 Talk to a Data Architect
                 <ArrowRight className="h-4 w-4" />
-              </a>
-              <a
-                href="#services"
-                className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-5 py-3 text-sm font-semibold text-foreground/80 hover:border-primary/70 hover:bg-card/90 transition"
+              </div>
+              <div
+                onClick={() => router.push(ROUTES.SERVICES)}
+                className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-5 py-3 text-sm font-semibold text-foreground/80 hover:border-primary/70 hover:bg-card/90 transition cursor-pointer"
               >
                 Explore Services
-              </a>
+              </div>
             </div>
 
             <div className="mt-8 flex flex-wrap gap-6 text-sm text-foreground/70">
               {outcomes.map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-center gap-3 rounded-xl bg-card/70 px-4 py-3 shadow-sm hover-lift"
+                  className="flex items-center gap-3 rounded-xl bg-card/70 px-4 py-3 shadow-sm hover-lift border border-border/20"
                 >
                   <div className="rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold text-primary">
                     {item.metric}
@@ -493,29 +498,29 @@ export default function DataEngineering() {
         >
           <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground/80">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
                 Next step
               </p>
-              <h2 className="mt-2 text-2xl md:text-3xl font-semibold text-primary-foreground">
+              <h2 className="mt-2 text-2xl md:text-3xl font-semibold text-primary">
                 Ready to modernize your data engineering landscape?
               </h2>
-              <p className="mt-3 text-sm md:text-base text-primary-foreground/85">
+              <p className="mt-3 text-sm md:text-base text-foreground">
                 Share where you are in your journey and we&apos;ll respond with
-                a tailored, no‑obligation roadmap for your data platform —
+                a tailored, no‑obligation roadmap for your data platform -
                 including quick wins and longer‑term milestones.
               </p>
             </div>
 
             <div className="flex flex-col items-center gap-3 md:items-end">
-              <a
+              <div
                 id="contact"
-                href="/contact-us"
-                className="btn-animated inline-flex items-center gap-2 rounded-full bg-primary-foreground/95 px-6 py-3 text-sm font-semibold text-primary shadow-lg shadow-black/30"
+                onClick={() => router.push(ROUTES.CONTACT_US)}
+                className="btn-animated inline-flex items-center gap-2 rounded-full bg-primary-foreground/95 px-6 py-3 text-sm font-semibold text-primary shadow-lg shadow-black/30 cursor-pointer"
               >
                 Book a consultation
                 <ArrowRight className="h-4 w-4" />
-              </a>
-              <p className="text-xs text-primary-foreground/80">
+              </div>
+              <p className="text-xs text-foreground/80">
                 Response within 1 business day. No generic proposals.
               </p>
             </div>
