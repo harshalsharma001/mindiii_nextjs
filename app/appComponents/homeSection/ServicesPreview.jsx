@@ -107,6 +107,42 @@ const ServicesPreview = () => {
           </div>
         </MotionReveal>
 
+        <MotionReveal
+          effect="fade-up"
+          delay={200}
+          className="rounded-3xl bg-gradient-to-r from-primary/15 via-primary/5 to-sky-500/15 px-6 py-10 md:px-10 shadow-premium text-center md:text-left max-w-6xl mx-auto mb-10 hover:translate-y-2"
+        >
+          <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em]">
+                Scale Your Team
+              </p>
+              <h2 className="mt-2 text-2xl md:text-3xl font-semibold text-primary">
+                Staff Augmentation & Dedicated Teams
+              </h2>
+              <p className="mt-3 text-sm md:text-base text-foreground">
+                Whether you need specific expertise to plug a gap or a fully
+                managed dedicated team, we provide high-performing engineers who
+                integrate seamlessly with your workflow and culture.
+              </p>
+            </div>
+
+            <div className="flex flex-col items-center gap-3 md:items-end">
+              <div
+                id="contact"
+                onClick={() => router.push(ROUTES.STAFFING)}
+                className="btn-animated inline-flex items-center gap-2 rounded-full bg-primary-foreground/95 px-6 py-3 text-sm font-semibold text-primary shadow-lg shadow-black/30 cursor-pointer"
+              >
+                Hire Dedicated Talent
+                <ArrowUpRight className="h-4 w-4" />
+              </div>
+              <p className="text-xs text-foreground/80">
+                Vetted experts ready to onboard within 48 hours.
+              </p>
+            </div>
+          </div>
+        </MotionReveal>
+
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
           {services.map((service, index) => {
             // Order: left, top, bottom, right respectively for the first four

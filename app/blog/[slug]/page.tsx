@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import BlogDetail from "@/app/appComponents/blogs/BlogDetail";
 import { editorialHighlights } from "@/app/appComponents/blogs/data";
+import PageLogo from "@/app/appComponents/common/PageLogo";
 
 export default async function Page({
   params,
@@ -12,5 +13,10 @@ export default async function Page({
 
   if (!story) return notFound();
 
-  return <BlogDetail story={story} />;
+  return (
+    <div className="relative">
+      <PageLogo />
+      <BlogDetail story={story} />
+    </div>
+  );
 }

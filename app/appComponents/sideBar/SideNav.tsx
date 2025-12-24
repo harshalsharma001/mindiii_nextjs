@@ -19,12 +19,12 @@ const links = [
   { to: ROUTES.HOME, label: "Home", icon: Home },
   { to: ROUTES.SERVICES, label: "Services", icon: Briefcase },
   { to: ROUTES.INDUSTRIES, label: "Industries", icon: Layers },
-  { to: ROUTES.PORTFOLIO, label: "Portfolio", icon: FolderKanban },
+  { to: ROUTES.PORTFOLIO, label: "Solutions", icon: FolderKanban },
+  { to: ROUTES.CAREER, label: "Join The Team", icon: User2 },
   { to: ROUTES.ABOUT_US, label: "About Us", icon: Info },
-  { to: ROUTES.CAREER, label: "Career", icon: User2 },
   { to: ROUTES.BLOG, label: "Blog", icon: Newspaper },
-  { to: ROUTES.STAFFING, label: "Staffing", icon: Briefcase },
-  { to: ROUTES.DATA_ENGINEERING, label: "Data Engineering", icon: Newspaper },
+  // { to: ROUTES.STAFFING, label: "Staffing", icon: Briefcase },
+  // { to: ROUTES.DATA_ENGINEERING, label: "Data Engineering", icon: Newspaper },
 ];
 
 const SideNav = () => {

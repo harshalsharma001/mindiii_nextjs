@@ -137,14 +137,14 @@ export default function DataEngineering() {
         <div className="absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-rose-400/5 blur-3xl animate-float" />
       </div>
 
-      <div className="relative container mx-auto px-10 py-10 space-y-20">
+      <div className="relative container mx-auto px-8 py-10 space-y-20">
         {/* HERO */}
         <MotionReveal
           effect="fade-up"
           className="grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-center"
         >
           <div>
-            <div className="inline-flex items-center gap-3 rounded-full bg-primary/10 px-4 py-2 text-xs font-medium text-primary border border-primary/30">
+            <div className="inline-flex items-center gap-3 rounded-full bg-primary/10 px-4 py-2 text-xs font-medium text-primary border border-primary/30 mt-10">
               <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-primary/20">
                 <Cloud className="h-4 w-4" />
               </span>

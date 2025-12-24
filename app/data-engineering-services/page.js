@@ -1,4 +1,5 @@
 import DataEngineering from "../appComponents/data-engineering/DataEngineering";
+import PageLogo from "../appComponents/common/PageLogo";
 
 export const metadata = {
   title: "Data Engineering | MINDIII",
@@ -8,7 +9,8 @@ export const metadata = {
 
 export default function page() {
   return (
-    <div>
+    <div className="relative">
+      <PageLogo />
       <DataEngineering />
     </div>
   );

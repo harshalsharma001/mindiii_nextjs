@@ -1,4 +1,5 @@
 import Career from "../appComponents/career/Career";
+import PageLogo from "../appComponents/common/PageLogo";
 
 export const metadata = {
   title: "Career - Join Our Growing Tech Team | MINDIII",
@@ -8,7 +9,8 @@ export const metadata = {
 
 export default function page() {
   return (
-    <div>
+    <div className="relative">
+      <PageLogo />
       <Career />
     </div>
   );

@@ -284,9 +284,9 @@ const FeatureCard = ({
         ref={cardRef}
         onHoverStart={handleEnter}
         onHoverEnd={handleLeave}
-        whileHover={{ y: -18, scale: 1.05, rotateY: 5 }}
+        whileHover={{ y: -18, scale: 1.02, rotateY: 5 }}
         transition={{ type: "spring", stiffness: 210, damping: 22 }}
-        className="group relative card-shell no-spin-border flex h-full flex-col justify-between overflow-hidden rounded-[32px] border border-white/40 bg-white p-1 shadow-lg shadow-red-200/20"
+        className="group relative card-shell no-spin-border flex h-full flex-col justify-between overflow-hidden rounded-[32px] border border-gray-100 bg-white p-1 shadow-lg shadow-red-200/20"
       >
         <div className="relative flex h-full flex-col rounded-[28px] bg-white p-8">
           <div className="flex flex-col gap-4">
@@ -379,107 +379,167 @@ export default function Services() {
 
   const services = [
     {
-      title: "UI / UX Design",
-      description:
-        "Crafting user experiences that blend creativity with usability.",
-      icon: "https://web.mindiii.com/wp-content/uploads/2025/10/service_ico1.png",
+      title: "Product Development",
+      // description:
+      //   "Crafting user experiences that blend creativity with usability.",
+      // icon: "https://web.mindiii.com/wp-content/uploads/2025/10/service_ico1.png",
     },
     {
-      title: "DevOps & Cloud",
-      description:
-        "Streamlined automation, deployment, and scaling for modern systems.",
-      icon: "https://web.mindiii.com/wp-content/uploads/2025/10/service_ico2.png",
+      title: "DevOps & Cloud Solutions",
+      // description:
+      //   "Streamlined automation, deployment, and scaling for modern systems.",
+      // icon: "https://web.mindiii.com/wp-content/uploads/2025/10/service_ico2.png",
     },
     {
-      title: "Quality Assurance",
-      description:
-        "Ensuring your products meet the highest standards through testing.",
-      icon: "https://web.mindiii.com/wp-content/uploads/2025/10/service_ico3.png",
+      title: "Data Engineering",
+      // description:
+      //   "Ensuring your products meet the highest standards through testing.",
+      // icon: "https://web.mindiii.com/wp-content/uploads/2025/10/service_ico3.png",
     },
     {
-      title: "E-commerce Development",
-      description:
-        "Build high-performing online stores with secure integrations.",
-      icon: "https://web.mindiii.com/wp-content/uploads/2025/10/service_ico2.png",
+      title: "AI/ML Solutions",
+      // description:
+      //   "Build high-performing online stores with secure integrations.",
+      // icon: "https://web.mindiii.com/wp-content/uploads/2025/10/service_ico2.png",
     },
-    {
-      title: "Cloud Computing",
-      description: "Seamless cloud migration, management, and optimization.",
-      icon: "/assets/icons/service_ico2.png",
-    },
+    // {
+    //   title: "Cloud Computing",
+    //   description: "Seamless cloud migration, management, and optimization.",
+    //   icon: "/assets/icons/service_ico2.png",
+    // },
   ];
+
+  // const coreServices = [
+  //   {
+  //     tag: "Mobile App",
+  //     title: "Mobile App Development",
+  //     description:
+  //       "Delivering smart, high-performance mobile apps powered with modern features for iOS and Android.",
+  //     image: "/icons/Mobile-app.png",
+  //   },
+  //   {
+  //     tag: "Web",
+  //     title: "Web Development",
+  //     description:
+  //       "Building secure, fast, SEO-optimized websites designed to elevate digital engagement and brand impact.",
+  //     image: "/icons/Web-devlop.png",
+  //   },
+
+  //   // 🔥 Updated items with images + tags
+  //   {
+  //     tag: "UI/UX",
+  //     title: "UI / UX Design",
+  //     description:
+  //       "Designing intuitive, user-first experiences where creativity meets data intelligence.",
+  //     image:
+  //       "https://images.unsplash.com/photo-1587440871875-191322ee64b0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHVpJTJGdXglMjBkZXNpZ258ZW58MHx8MHx8fDA%3D",
+  //   },
+  //   {
+  //     tag: "QA",
+  //     title: "Quality Assurance",
+  //     description:
+  //       "AI-assisted testing to ensure reliability, performance, and flawless product delivery.",
+  //     image:
+  //       "https://media.istockphoto.com/id/2150522257/photo/businessman-holding-and-showing-the-best-quality-assurance-with-five-stars-iso-certification.jpg?s=612x612&w=0&k=20&c=3jwWjI0C1Qn6zIVwb4xNLuqxOk5LI84IkOpcUP18KIQ=",
+  //   },
+  //   {
+  //     tag: "E-commerce",
+  //     title: "E-commerce Development",
+  //     description:
+  //       "Build high-performing online stores with secure integrations.",
+  //     image:
+  //       "https://images.unsplash.com/photo-1664455340023-214c33a9d0bd?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8RS1jb21tZXJjZSUyMERldmVsb3BtZW50fGVufDB8fDB8fHww",
+  //   },
+  //   {
+  //     tag: "Cloud",
+  //     title: "Cloud Computing",
+  //     description:
+  //       "Seamless cloud migration, optimization, and intelligent resource management for peak efficiency.",
+  //     image:
+  //       "https://images.unsplash.com/photo-1667984390527-850f63192709?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Q2xvdWQlMjBDb21wdXRpbmd8ZW58MHx8MHx8fDA%3D",
+  //   },
+  //   {
+  //     tag: "SEO",
+  //     title: "SEO & Digital Marketing",
+  //     description:
+  //       "Data-driven strategies that amplify visibility, engagement, and brand growth across digital channels.",
+  //     image:
+  //       "https://images.unsplash.com/photo-1674027326254-88c960d8e561?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHNlb3xlbnwwfHwwfHx8MA%3D%3D",
+  //   },
+  // ];
 
   const coreServices = [
     {
-      tag: "Mobile App",
-      title: "Mobile App Development",
+      tag: "Staff/Teams",
+      title: "Staff Augmentation & Dedicated Teams",
       description:
-        "Delivering smart, high-performance mobile apps powered with modern features for iOS and Android.",
-      image: "/icons/Mobile-app.png",
-    },
-    {
-      tag: "Web",
-      title: "Web Development",
-      description:
-        "Building secure, fast, SEO-optimized websites designed to elevate digital engagement and brand impact.",
-      image: "/icons/Web-devlop.png",
-    },
-    {
-      tag: "CMS",
-      title: "WordPress & Headless CMS",
-      description:
-        "Flexible, content-focused platforms with headless and cloud-ready CMS architecture.",
-      image: "/icons/wordpress.png",
-    },
-
-    // 🔥 Updated items with images + tags
-    {
-      tag: "UI/UX",
-      title: "UI / UX Design",
-      description:
-        "Designing intuitive, user-first experiences where creativity meets data intelligence.",
+        "Tailored software solutions engineered to align seamlessly with your unique business goals and long-term vision.",
       image:
-        "https://images.unsplash.com/photo-1587440871875-191322ee64b0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHVpJTJGdXglMjBkZXNpZ258ZW58MHx8MHx8fDA%3D",
+        "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8dGVhbXN8ZW58MHx8MHx8fDA%3D",
+    },
+    {
+      tag: "Custom",
+      title: "Custom Software Development",
+      description:
+        "Tailored software solutions engineered to align seamlessly with your unique business goals and long-term vision.",
+      image:
+        "https://images.unsplash.com/photo-1560264418-c4445382edbc?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fGN1c3RvbWVyJTIwc2VydmljZXxlbnwwfHwwfHx8MA%3D%3D",
     },
     {
       tag: "Cloud",
-      title: "DevOps & Cloud",
+      title: "DevOps & Cloud Solutions",
       description:
-        "Automated CI/CD pipelines, cloud orchestration, and scalable infrastructure for modern systems.",
+        "Robust, scalable cloud infrastructure and seamless migration services for modern enterprises.",
       image:
-        "https://images.unsplash.com/photo-1667372335937-d03be6fb0a9c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZGV2b3BzfGVufDB8fDB8fHww",
+        "https://images.unsplash.com/photo-1667372335962-5fd503a8ae5b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZGV2b3BzfGVufDB8fDB8fHww",
     },
     {
-      tag: "QA",
-      title: "Quality Assurance",
+      tag: "AI / ML",
+      title: "AI & Machine Learning",
       description:
-        "AI-assisted testing to ensure reliability, performance, and flawless product delivery.",
+        "Intelligent systems that automate processes, reveal insights, and drive strategic decisions.",
       image:
-        "https://media.istockphoto.com/id/2150522257/photo/businessman-holding-and-showing-the-best-quality-assurance-with-five-stars-iso-certification.jpg?s=612x612&w=0&k=20&c=3jwWjI0C1Qn6zIVwb4xNLuqxOk5LI84IkOpcUP18KIQ=",
+        "https://images.unsplash.com/photo-1666875753105-c63a6f3bdc86?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZGF0YSUyMHNjaWVuY2V8ZW58MHx8MHx8fDA%3D",
     },
     {
-      tag: "E-commerce",
-      title: "E-commerce Development",
+      tag: "Security",
+      title: "Cybersecurity",
       description:
-        "Build high-performing online stores with secure integrations.",
+        "End-to-end security solutions that safeguard your infrastructure, data, and applications.",
       image:
-        "https://images.unsplash.com/photo-1664455340023-214c33a9d0bd?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8RS1jb21tZXJjZSUyMERldmVsb3BtZW50fGVufDB8fDB8fHww",
+        "https://images.unsplash.com/photo-1614064548237-096f735f344f?w=500&auto=format&fit=crop&q=60",
     },
     {
-      tag: "Cloud",
-      title: "Cloud Computing",
+      tag: "Data",
+      title: "Data Engineering",
       description:
-        "Seamless cloud migration, optimization, and intelligent resource management for peak efficiency.",
+        "Build and manage scalable data pipelines for reliable analytics and insights.",
       image:
-        "https://images.unsplash.com/photo-1667984390527-850f63192709?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Q2xvdWQlMjBDb21wdXRpbmd8ZW58MHx8MHx8fDA%3D",
+        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     },
     {
-      tag: "SEO",
-      title: "SEO & Digital Marketing",
+      tag: "Gen-AI",
+      title: "Generative AI",
       description:
-        "Data-driven strategies that amplify visibility, engagement, and brand growth across digital channels.",
+        "Create intelligent solutions using generative AI for automation and innovation.",
       image:
-        "https://images.unsplash.com/photo-1674027326254-88c960d8e561?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHNlb3xlbnwwfHwwfHx8MA%3D%3D",
+        "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=500&auto=format&fit=crop&q=60",
+    },
+    {
+      tag: "Digital",
+      title: "Digital Transformation",
+      description:
+        "Transform business operations with modern digital technologies to drive growth.",
+      image:
+        "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500&auto=format&fit=crop&q=60",
+    },
+    {
+      tag: "Apps",
+      title: "Web & Mobile Apps Development",
+      description:
+        "Develop high-performance web and mobile applications with exceptional user experiences.",
+      image:
+        "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=500&auto=format&fit=crop&q=60",
     },
   ];
 
@@ -490,7 +550,7 @@ export default function Services() {
 
   return (
     <div className="min-h-screen bg-white text-slate-800 relative overflow-hidden">
-      <main className="relative z-0">
+      <main className="relative">
         {/* ENHANCED BACKGROUND */}
         <div className="fixed inset-0 bg-gradient-to-br from-red-50/80 via-white to-slate-50/80 -z-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(239,68,68,0.08),transparent_50%)]" />

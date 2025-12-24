@@ -11,6 +11,7 @@ import CustomCursor from "@/app/appComponents/homeSection/CustomCursor";
 import CinematicVideoSection from "@/app/appComponents/homeSection/CinematicVideoSection";
 import ShowcaseMosaic from "@/app/appComponents/homeSection/ShowcaseMosaic";
 import TechStackSlider from "@/app/appComponents/homeSection/TechStackSlider";
+// import Engagements from "@/app/appComponents/homeSection/Engagements";
 
 const HomeSection = () => {
   const [showIntro, setShowIntro] = useState(true);
@@ -26,7 +27,7 @@ const HomeSection = () => {
     <>
       {/* {showIntro && <LogoIntro onComplete={() => setShowIntro(false)} />}
       {!showIntro && ( */}
-      <div className="min-h-screen w-full overflow-x-hidden">
+      <div className="min-h-screen w-full overflow-x-hidden relative">
         <LiquidBackground />
         <CustomCursor />
         <TechStackSlider />
@@ -35,6 +36,7 @@ const HomeSection = () => {
           <HeroSection />
           <ServicesPreview />
           <CinematicVideoSection />
+          {/* <Engagements /> */}
           <ShowcaseMosaic />
           <AboutUs />
         </main>
