@@ -11,6 +11,7 @@ import CustomCursor from "@/app/appComponents/homeSection/CustomCursor";
 import CinematicVideoSection from "@/app/appComponents/homeSection/CinematicVideoSection";
 import ShowcaseMosaic from "@/app/appComponents/homeSection/ShowcaseMosaic";
 import TechStackSlider from "@/app/appComponents/homeSection/TechStackSlider";
+import ServiceIcons from "@/app/appComponents/homeSection/ServiceIcons";
 // import Engagements from "@/app/appComponents/homeSection/Engagements";
 
 const HomeSection = () => {
@@ -39,6 +40,7 @@ const HomeSection = () => {
           {/* <Engagements /> */}
           <ShowcaseMosaic />
           <AboutUs />
+          <ServiceIcons />
         </main>
       </div>
       {/* )} */}

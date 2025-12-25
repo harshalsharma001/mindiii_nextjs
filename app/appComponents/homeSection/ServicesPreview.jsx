@@ -28,6 +28,7 @@ const services = [
     description:
       "Tailored software solutions engineered to align seamlessly with your unique business goals and long-term vision.",
     image: null,
+    slug: "custom-software-development",
   },
   {
     icon: Cloud,
@@ -35,6 +36,7 @@ const services = [
     description:
       "Robust, scalable cloud infrastructure and seamless migration services for modern enterprises.",
     image: "/assets/cloud-infrastructure.jpg",
+    slug: "devops-cloud-solutions",
   },
   {
     icon: Brain,
@@ -43,6 +45,7 @@ const services = [
       "Intelligent systems that automate processes, reveal insights, and drive strategic decisions.",
     image:
       "https://images.unsplash.com/photo-1697577418970-95d99b5a55cf?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YWl8ZW58MHx8MHx8fDA%3D",
+    slug: "ai-machine-learning",
   },
   {
     icon: Lock,
@@ -51,6 +54,7 @@ const services = [
       "End-to-end security solutions that safeguard your infrastructure, data, and applications.",
     image:
       "https://images.unsplash.com/photo-1614064548237-096f735f344f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y3liZXIlMjBzZWN1cml0eXxlbnwwfHwwfHx8MA%3D%3D",
+    slug: "cybersecurity",
   },
   {
     icon: DatabaseZap,
@@ -59,6 +63,7 @@ const services = [
       "Build and manage scalable data pipelines for reliable analytics and insights.",
     image: null,
     link: ROUTES.DATA_ENGINEERING,
+    slug: "data-engineering",
   },
   {
     icon: BrainCircuit,
@@ -66,6 +71,7 @@ const services = [
     description:
       "Create intelligent solutions using generative AI for automation and innovation.",
     image: null,
+    slug: "generative-ai",
   },
   {
     icon: QrCode,
@@ -73,6 +79,7 @@ const services = [
     description:
       "Transform business operations with modern digital technologies.",
     image: null,
+    slug: "digital-transformation",
   },
   {
     icon: CodeXml,
@@ -80,6 +87,7 @@ const services = [
     description:
       "Develop high-performance web and mobile applications with great UX.",
     image: null,
+    slug: "web-mobile-apps",
   },
 ];
 
@@ -169,7 +177,13 @@ const ServicesPreview = () => {
                   className={
                     "overflow-hidden hover:shadow-[0_0_60px_rgba(248,23,60,0.25)] hover:-translate-y-2 cursor-pointer bg-background/50 backdrop-blur-sm border-primary/20 group h-full transition-all duration-500"
                   }
-                  onClick={() => service.link && router.push(service.link)}
+                  onClick={() => {
+                    if (service.link) {
+                      router.push(service.link);
+                    } else if (service.slug) {
+                      router.push(`${ROUTES.SERVICES}/${service.slug}`);
+                    }
+                  }}
                 >
                   <div className="absolute inset-0 bg-gradient-primary opacity-0 group-hover:opacity-5 transition-opacity duration-500"></div>
                   {service.image && (
@@ -193,7 +207,7 @@ const ServicesPreview = () => {
                     <p className="text-foreground/70 leading-relaxed">
                       {service.description}
                     </p>
-                    {service.link && (
+                    {(service.link || service.slug) && (
                       <div className="mt-8 opacity-0 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:pointer-events-auto">
                         <div className="btn-animated inline-flex items-center gap-2 rounded-full border border-border/60 px-5 py-2 text-xs font-semibold uppercase tracking-widest text-foreground/80 transition group-hover:border-primary group-hover:text-primary">
                           view

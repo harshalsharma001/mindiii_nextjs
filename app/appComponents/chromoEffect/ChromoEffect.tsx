@@ -5,6 +5,7 @@ import ChromaGrid from "./ChromaGrid";
 import "./ChromaGrid.css";
 import Image from "next/image";
 import { ROUTES } from "@/utils/constants";
+import { Linkedin, Facebook, Instagram } from "lucide-react";
 
 const items = [
   {
@@ -128,6 +129,38 @@ const ChromoEffect = () => {
           >
             ©{new Date().getFullYear()} MINDIII Systems Pvt. Ltd.
           </p>
+
+          {/* Social Media Icons */}
+          <div className="flex items-center justify-end gap-4 mt-4">
+            <a
+              href="https://www.facebook.com/MindiiiSystems/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#FAFAFA] hover:text-primary transition-colors duration-300"
+              aria-label="Facebook"
+            >
+              <Facebook className="w-5 h-5 hover:scale-110 transition-transform" />
+            </a>
+            <a
+              href="https://www.linkedin.com/company/mindiii-systems/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#FAFAFA] hover:text-primary transition-colors duration-300"
+              aria-label="LinkedIn"
+            >
+              <Linkedin className="w-5 h-5 hover:scale-110 transition-transform" />
+            </a>
+
+            <a
+              href="https://www.instagram.com/mindiiisystems/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#FAFAFA] hover:text-primary transition-colors duration-300"
+              aria-label="Instagram"
+            >
+              <Instagram className="w-5 h-5 hover:scale-110 transition-transform" />
+            </a>
+          </div>
         </div>
       </div>
 

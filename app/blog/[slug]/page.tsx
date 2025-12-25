@@ -15,7 +15,7 @@ export default async function Page({
 
   return (
     <div className="relative">
-      <PageLogo />
+      <PageLogo direction="right" />
       <BlogDetail story={story} />
     </div>
   );

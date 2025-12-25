@@ -105,7 +105,7 @@ const AboutUs = () => {
           {valuesData.map((value) => (
             <motion.div
               key={value.id}
-              className="rounded-2xl border border-border/60 bg-card p-8 shadow-lg"
+              className="rounded-2xl border border-border/60 bg-card p-8"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}

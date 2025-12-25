@@ -267,6 +267,8 @@ type FeatureCardProps = {
   image: string;
   delay?: number;
   direction?: RevealDirection;
+  slug?: string;
+  link?: string;
 };
 
 const FeatureCard = ({
@@ -276,8 +278,20 @@ const FeatureCard = ({
   image,
   delay = 0,
   direction = "up",
+  slug,
+  link,
 }: FeatureCardProps) => {
   const { cardRef, handleEnter, handleLeave } = useAdjacentGlow();
+  const router = useRouter();
+
+  const handleClick = () => {
+    if (link) {
+      router.push(link);
+    } else {
+      router.push(`/services/${slug}`);
+    }
+  };
+
   return (
     <RevealOnView direction={direction} delay={delay}>
       <motion.div
@@ -286,7 +300,10 @@ const FeatureCard = ({
         onHoverEnd={handleLeave}
         whileHover={{ y: -18, scale: 1.02, rotateY: 5 }}
         transition={{ type: "spring", stiffness: 210, damping: 22 }}
-        className="group relative card-shell no-spin-border flex h-full flex-col justify-between overflow-hidden rounded-[32px] border border-gray-100 bg-white p-1 shadow-lg shadow-red-200/20"
+        onClick={handleClick}
+        className={`group relative card-shell no-spin-border flex h-full flex-col justify-between overflow-hidden rounded-[32px] border border-gray-100 bg-white p-1 shadow-lg shadow-red-200/20 ${
+          slug ? "cursor-pointer" : ""
+        }`}
       >
         <div className="relative flex h-full flex-col rounded-[28px] bg-white p-8">
           <div className="flex flex-col gap-4">
@@ -476,6 +493,8 @@ export default function Services() {
         "Tailored software solutions engineered to align seamlessly with your unique business goals and long-term vision.",
       image:
         "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8dGVhbXN8ZW58MHx8MHx8fDA%3D",
+      slug: "staff-augmentation",
+      link: ROUTES.STAFFING,
     },
     {
       tag: "Custom",
@@ -484,6 +503,7 @@ export default function Services() {
         "Tailored software solutions engineered to align seamlessly with your unique business goals and long-term vision.",
       image:
         "https://images.unsplash.com/photo-1560264418-c4445382edbc?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fGN1c3RvbWVyJTIwc2VydmljZXxlbnwwfHwwfHx8MA%3D%3D",
+      slug: "custom-software-development",
     },
     {
       tag: "Cloud",
@@ -492,6 +512,7 @@ export default function Services() {
         "Robust, scalable cloud infrastructure and seamless migration services for modern enterprises.",
       image:
         "https://images.unsplash.com/photo-1667372335962-5fd503a8ae5b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZGV2b3BzfGVufDB8fDB8fHww",
+      slug: "devops-cloud-solutions",
     },
     {
       tag: "AI / ML",
@@ -500,6 +521,7 @@ export default function Services() {
         "Intelligent systems that automate processes, reveal insights, and drive strategic decisions.",
       image:
         "https://images.unsplash.com/photo-1666875753105-c63a6f3bdc86?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZGF0YSUyMHNjaWVuY2V8ZW58MHx8MHx8fDA%3D",
+      slug: "ai-machine-learning",
     },
     {
       tag: "Security",
@@ -508,6 +530,7 @@ export default function Services() {
         "End-to-end security solutions that safeguard your infrastructure, data, and applications.",
       image:
         "https://images.unsplash.com/photo-1614064548237-096f735f344f?w=500&auto=format&fit=crop&q=60",
+      slug: "cybersecurity",
     },
     {
       tag: "Data",
@@ -516,6 +539,7 @@ export default function Services() {
         "Build and manage scalable data pipelines for reliable analytics and insights.",
       image:
         "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      slug: "data-engineering",
     },
     {
       tag: "Gen-AI",
@@ -524,6 +548,7 @@ export default function Services() {
         "Create intelligent solutions using generative AI for automation and innovation.",
       image:
         "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=500&auto=format&fit=crop&q=60",
+      slug: "generative-ai",
     },
     {
       tag: "Digital",
@@ -532,6 +557,7 @@ export default function Services() {
         "Transform business operations with modern digital technologies to drive growth.",
       image:
         "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500&auto=format&fit=crop&q=60",
+      slug: "digital-transformation",
     },
     {
       tag: "Apps",
@@ -540,6 +566,7 @@ export default function Services() {
         "Develop high-performance web and mobile applications with exceptional user experiences.",
       image:
         "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=500&auto=format&fit=crop&q=60",
+      slug: "web-mobile-apps",
     },
   ];
 
@@ -696,6 +723,8 @@ export default function Services() {
                   image={service.image}
                   delay={i * 0.12}
                   direction={horizontalDirection(i)}
+                  slug={service.slug}
+                  link={service.link}
                 />
               ))}
             </div>
