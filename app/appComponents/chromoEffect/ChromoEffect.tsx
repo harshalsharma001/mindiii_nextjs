@@ -1,9 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import ChromaGrid from "./ChromaGrid";
+// import ChromaGrid from "./ChromaGrid";
 import "./ChromaGrid.css";
-import Image from "next/image";
+// import Image from "next/image";
 import { ROUTES } from "@/utils/constants";
 import { Linkedin, Facebook, Instagram } from "lucide-react";
 
@@ -17,31 +17,32 @@ const items = [
 const services = [
   {
     title: "Generative AI",
-    link: ROUTES.SERVICES,
+    slug: "generative-ai",
   },
   {
     title: "Data Engineering",
-    link: ROUTES.SERVICES,
+    link: ROUTES.DATA_ENGINEERING,
+    slug: "data-engineering",
   },
   {
     title: "Digital Transformation",
-    link: ROUTES.SERVICES,
+    slug: "digital-transformation",
   },
   {
     title: "Custom Software Development",
-    link: ROUTES.SERVICES,
+    slug: "custom-software-development",
   },
   {
     title: "Web & Mobile Apps Development",
-    link: ROUTES.SERVICES,
+    slug: "web-mobile-apps",
   },
   {
     title: "Data Science (AI / ML)",
-    link: ROUTES.SERVICES,
+    slug: "ai-machine-learning",
   },
   {
     title: "DevOps & Cloud Solutions",
-    link: ROUTES.SERVICES,
+    slug: "devops-cloud-solutions",
   },
   {
     title: "Staff Augmentation & Dedicated Teams",
@@ -93,7 +94,13 @@ const ChromoEffect = () => {
             {services.map((service) => (
               <div
                 key={service.title}
-                onClick={() => router.push(service.link)}
+                onClick={() => {
+                  if (service.link) {
+                    router.push(service.link);
+                  } else {
+                    router.push(`${ROUTES.SERVICES}/${service.slug}`);
+                  }
+                }}
                 className="cursor-pointer hover:underline"
               >
                 {service.title}
@@ -121,15 +128,17 @@ const ChromoEffect = () => {
             style={{ fontFamily: "Space Grotesk, Poppins, sans-serif" }}
           >
             contact@mindiii.com<br></br>
+          </a>
+          <a className="text-[#FAFAFA] text-sm md:text-base font-medium">
             +91-91656 13316
           </a>
+
           <p
             className="text-[#FAFAFA] text-sm md:text-base font-medium"
             style={{ fontFamily: "Space Grotesk, Poppins, sans-serif" }}
           >
             ©{new Date().getFullYear()} MINDIII Systems Pvt. Ltd.
           </p>
-
           {/* Social Media Icons */}
           <div className="flex items-center justify-end gap-4 mt-4">
             <a

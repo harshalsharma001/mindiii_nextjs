@@ -12,7 +12,7 @@ import CinematicVideoSection from "@/app/appComponents/homeSection/CinematicVide
 import ShowcaseMosaic from "@/app/appComponents/homeSection/ShowcaseMosaic";
 import TechStackSlider from "@/app/appComponents/homeSection/TechStackSlider";
 import ServiceIcons from "@/app/appComponents/homeSection/ServiceIcons";
-// import Engagements from "@/app/appComponents/homeSection/Engagements";
+import Engagements from "@/app/appComponents/homeSection/Engagements";
 
 const HomeSection = () => {
   const [showIntro, setShowIntro] = useState(true);
@@ -36,8 +36,8 @@ const HomeSection = () => {
         <main className="w-full relative">
           <HeroSection />
           <ServicesPreview />
-          <CinematicVideoSection />
-          {/* <Engagements /> */}
+          {/* <CinematicVideoSection /> */}
+          <Engagements />
           <ShowcaseMosaic />
           <AboutUs />
           <ServiceIcons />

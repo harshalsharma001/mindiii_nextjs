@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Footer from "../footer/Footer";
 import SideNav from "../sideBar/SideNav";
 import ScrollToTopButton from "./ScrollToTopButton";
+import FloatingQuoteButton from "./FloatingQuoteButton";
 // import LogoIntro from "../homeSection/LogoIntro";
 import ScrollProgress from "./ScrollProgress";
 import AOS from "aos";
@@ -52,6 +53,7 @@ export default function CommonLayout({ children }) {
         <SideNav />
         {children}
         <Footer />
+        <FloatingQuoteButton />
         <ScrollToTopButton />
       </>
     </div>

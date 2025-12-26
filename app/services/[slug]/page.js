@@ -40,7 +40,7 @@ export default async function ServicePage({ params }) {
 
   return (
     <div className="relative">
-      <PageLogo direction="right" />
+      <PageLogo direction="left" />
       <ServiceDetail service={service} />
     </div>
   );

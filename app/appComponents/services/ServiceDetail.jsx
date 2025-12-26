@@ -29,18 +29,18 @@ export default function ServiceDetail({ service }) {
 
       <div className="relative container mx-auto px-6 md:px-8 py-10 space-y-8">
         {/* Back Button */}
-        <MotionReveal effect="fade-up" delay={0}>
+        {/* <MotionReveal effect="fade-up" delay={0}>
           <button
-            onClick={() => router.push(ROUTES.SERVICES)}
+            onClick={() => router.back()}
             className="inline-flex items-center gap-2 text-sm text-foreground/70 hover:text-primary transition-colors group"
           >
             <ArrowLeft className="h-5 w-5 group-hover:-translate-x-1 transition-transform" />
             Back to Services
           </button>
-        </MotionReveal>
+        </MotionReveal> */}
 
         {/* Hero Section with Image */}
-        <MotionReveal effect="fade-up" delay={50} className="space-y-1">
+        <MotionReveal effect="fade-up" delay={50} className="space-y-1 mt-10">
           <div className="relative w-full h-[400px] md:h-[500px] lg:h-[500px] rounded-3xl overflow-hidden shadow-2xl shadow-primary/20">
             <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent z-10" />
             <Image
