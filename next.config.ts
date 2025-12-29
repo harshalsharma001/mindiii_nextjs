@@ -23,6 +23,25 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  redirects: async () => {
+    return [
+      {
+        source: "/aboutus",
+        destination: "/about-us",
+        permanent: true,
+      },
+      {
+        source: "/contactus",
+        destination: "/contact-us",
+        permanent: true,
+      },
+      {
+        source: "/web-development",
+        destination: "/portfolio",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

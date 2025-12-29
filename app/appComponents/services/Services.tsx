@@ -633,7 +633,7 @@ export default function Services() {
               );
 
               return (
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-tight pb-4 max-w-5xl">
+                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-tight pb-4 max-w-5xl mt-10">
                   {renderHeroLine(heroTopText)}
                   {renderHeroLine(
                     heroBottomText,

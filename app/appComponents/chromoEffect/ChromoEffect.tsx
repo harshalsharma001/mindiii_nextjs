@@ -54,8 +54,8 @@ const ChromoEffect = () => {
   const router = useRouter();
   return (
     <>
-      <div className="top-[35px] w-full flex justify-between px-5 sm:px-10 bg-black pt-4 pb-2">
-        <div className="w-[190px]">
+      <div className="top-[35px] w-full flex flex-col sm:flex-row justify-between px-5 sm:px-10 bg-black pt-6 pb-6 gap-6 sm:gap-0">
+        <div className="w-full sm:w-[190px]">
           <a
             href="https://www.google.com/maps/place/MINDIII+Systems+Pvt.+Ltd/@22.7051394,75.9090727,17z/data=!3m1!4b1!4m6!3m5!1s0x3962fce2f55ec489:0x92b2a8119dc6c125!8m2!3d22.7051394!4d75.9090727!16s%2Fg%2F11b_2ry0bg?entry=ttu&g_ep=EgoyMDI1MTEyMy4xIKXMDSoASAFQAw%3D%3D"
             target="_blank"
@@ -72,7 +72,7 @@ const ChromoEffect = () => {
           </a>
         </div>
 
-        <div className="text-white">
+        <div className="text-white w-full sm:w-auto">
           <div
             className="text-sm md:text-base font-medium"
             style={{ fontFamily: "Space Grotesk, Poppins, sans-serif" }}
@@ -108,7 +108,7 @@ const ChromoEffect = () => {
             ))}
           </div>
         </div>
-        <div className="text-white">
+        <div className="text-white w-full sm:w-auto">
           <div className="text-sm md:text-base font-medium">Industries</div>
           <div className="text-[12px] flex gap-2 flex-col mt-2">
             <div>Healthcare</div>
@@ -121,7 +121,7 @@ const ChromoEffect = () => {
           </div>
         </div>
 
-        <div className="text-right">
+        <div className="text-left sm:text-right w-full sm:w-auto">
           <a
             href="mailto:contact@mindiii.com"
             className="text-[#FAFAFA] text-sm md:text-base font-medium hover:opacity-80 transition-opacity"
@@ -140,7 +140,7 @@ const ChromoEffect = () => {
             ©{new Date().getFullYear()} MINDIII Systems Pvt. Ltd.
           </p>
           {/* Social Media Icons */}
-          <div className="flex items-center justify-end gap-4 mt-4">
+          <div className="flex items-center justify-start sm:justify-end gap-4 mt-4">
             <a
               href="https://www.facebook.com/MindiiiSystems/"
               target="_blank"

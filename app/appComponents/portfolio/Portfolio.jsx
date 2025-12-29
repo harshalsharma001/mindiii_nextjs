@@ -345,7 +345,7 @@ const ElegantPortfolio = () => {
           style={{ animationDelay: "-3s", animationDuration: "7s" }}
         />
 
-        <div className="relative z-10 text-center max-w-6xl mx-auto">
+        <div className="relative z-10 text-center max-w-6xl mx-auto mt-8">
           {/* Badge - removed backdrop-blur */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}

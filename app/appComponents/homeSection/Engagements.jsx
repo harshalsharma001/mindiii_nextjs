@@ -77,7 +77,7 @@ const Engagements = () => {
               // }}
             />
             {/* <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-background/20 to-transparent pointer-events-none" /> */}
-            <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between text-gray-200">
+            <div className="absolute bottom-6 left-6 right-6 lg:flex items-end justify-between text-gray-200 hidden">
               <div>
                 <h3 className="text-2xl md:text-3xl font-bold">
                   Engagement Models

@@ -164,7 +164,7 @@ const AboutUsPage = () => {
                 suffix="+"
               />
               <AnimatedCounter
-                target={95}
+                target={92}
                 label="Satisfaction Rate"
                 suffix="%"
               />
