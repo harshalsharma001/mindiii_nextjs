@@ -17,7 +17,7 @@ const Blogs = () => {
           <div className="container relative mx-auto px-6">
             <MotionReveal
               effect="fade-up"
-              className="mx-auto max-w-3xl text-center lg:mt-0 mt-12"
+              className="mx-auto max-w-3xl text-center lg:mt-0 mt-14"
             >
               <Badge className="mx-auto mb-6 flex items-center gap-2 bg-primary/10 text-primary hover:bg-unset mt-6">
                 <Sparkles className="h-10 w-6 animate-spin-slow" />
@@ -35,7 +35,7 @@ const Blogs = () => {
               </p>
             </MotionReveal>
 
-            <div className="mt-14 grid gap-10 md:grid-cols-2 xl:grid-cols-3 mb-8">
+            <div className="md:mt-14 mt-6 grid gap-10 md:grid-cols-2 xl:grid-cols-3 mb-8">
               {editorialHighlights.map((story, index) => (
                 <MotionReveal
                   key={story.slug}

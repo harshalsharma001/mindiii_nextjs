@@ -369,7 +369,7 @@ export default function PremiumCards() {
       <main className="relative z-0">
         <section
           id="services-overview"
-          className="py-20 relative overflow-hidden"
+          className="md:py-20 py-10 relative overflow-hidden"
         >
           <div className="absolute inset-0 pointer-events-none">
             <div className="absolute -top-10 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-red-200/35 blur-[140px]" />

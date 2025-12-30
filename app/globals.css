@@ -141,7 +141,8 @@ All colors MUST be HSL.
 
   /* Smooth scrolling */
   html {
-    scroll-behavior: smooth;
+    /* scroll-behavior: smooth !important; */
+    scroll-behavior: inherit !important;
   }
 
   h1,

@@ -36,7 +36,7 @@ const Engagements = () => {
   );
 
   return (
-    <section className="relative py-16 md:py-24 overflow-hidden min-h-[500px] md:min-h-[600px]">
+    <section className="relative py-6 md:py-24 overflow-hidden min-h-[300px] md:min-h-[600px]">
       <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/20 to-background pointer-events-none" />
       <MotionReveal effect="zoom">
         <motion.div

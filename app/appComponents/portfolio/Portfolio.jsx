@@ -345,7 +345,7 @@ const ElegantPortfolio = () => {
           style={{ animationDelay: "-3s", animationDuration: "7s" }}
         />
 
-        <div className="relative z-10 text-center max-w-6xl mx-auto mt-8">
+        <div className="relative z-10 text-center max-w-6xl mx-auto md:mt-0 mt-8">
           {/* Badge - removed backdrop-blur */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -397,7 +397,7 @@ const ElegantPortfolio = () => {
                 );
 
                 return (
-                  <div className="flex flex-col sm:flex-row sm:justify-center sm:gap-x-2 md:gap-x-2">
+                  <div className="flex justify-center sm:gap-x-2 md:gap-x-2 text-4xl lg:text-6xl md:text-5xl">
                     {renderHeroLine(heroTopText, "text-slate-900")}
 
                     {renderHeroLine(
@@ -478,7 +478,7 @@ const ElegantPortfolio = () => {
       </section>
 
       {/* Projects Section - OPTIMIZED */}
-      <section id="projects" className="relative py-32 px-6 bg-white">
+      <section id="projects" className="relative md:py-32 py-12 px-6 bg-white">
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-rose-400 to-transparent"></div>
         <div className="max-w-7xl mx-auto">
           {/* Header */}
@@ -487,7 +487,7 @@ const ElegantPortfolio = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-20"
+            className="text-center md:mb-20 mb-10"
           >
             <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-white border border-rose-200/60 mb-6 shadow-md">
               <span className="w-2 h-2 bg-rose-500 rounded-full animate-pulse" />
@@ -603,7 +603,10 @@ const ElegantPortfolio = () => {
       </section>
 
       {/* CTA Section - OPTIMIZED */}
-      <section id="contact" className="relative py-24 px-6 overflow-hidden">
+      <section
+        id="contact"
+        className="relative md:py-24 py-12 px-6 overflow-hidden"
+      >
         {/* Soft Background */}
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-rose-100/30 via-white to-pink-50"></div>
 
@@ -611,7 +614,7 @@ const ElegantPortfolio = () => {
         <div className="absolute top-16 left-12 w-48 h-48 bg-rose-400/20 rounded-full blur-3xl animate-float-slow"></div>
         <div className="absolute bottom-20 right-16 w-52 h-52 bg-pink-300/25 rounded-full blur-[90px] animate-float-slower"></div>
 
-        <div className="max-w-4xl mx-auto relative">
+        <div className="max-w-5xl mx-auto relative">
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             whileInView={{ opacity: 1, scale: 1 }}

@@ -40,7 +40,11 @@ export default function ServiceDetail({ service }) {
         </MotionReveal> */}
 
         {/* Hero Section with Image */}
-        <MotionReveal effect="fade-up" delay={50} className="space-y-1 mt-10">
+        <MotionReveal
+          effect="fade-up"
+          delay={50}
+          className="space-y-1 md:mt-10 mt-5"
+        >
           <div className="relative w-full h-[400px] md:h-[500px] lg:h-[500px] rounded-3xl overflow-hidden shadow-2xl shadow-primary/20">
             <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent z-10" />
             <Image

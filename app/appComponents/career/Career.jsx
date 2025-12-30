@@ -416,7 +416,7 @@ const Career = () => {
 
       {/* WHY WORK */}
       <section
-        className="py-24 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.18)_0%,transparent_60%)]"
+        className="md:py-24 py-12 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.18)_0%,transparent_60%)]"
         id="next-section"
       >
         <div className="container mx-auto px-6">
@@ -425,7 +425,7 @@ const Career = () => {
             Why work at <span className="gradient-text">MINDIII</span>?
           </h2>
 
-          <p className="text-foreground/70 max-w-3xl mx-auto text-center mb-12">
+          <p className="text-foreground/70 max-w-3xl mx-auto text-center md:mb-12 mb-2">
             MINDIII transforms businesses for the digital era by adding wings of
             technology to your business. We elevate your user experience,
             guiding your journey from brand awareness to customer loyalty.

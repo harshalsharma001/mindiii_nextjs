@@ -150,14 +150,14 @@ const ContactForm: React.FC = () => {
     <div className="relative overflow-hidden bg-[radial-gradient(circle_at_bottom,rgba(99,102,241,0.18)_0%,transparent_60%)]">
       <Toaster position="top-center" closeButton richColors theme="light" />
       <section className="container mx-auto px-2 sm:px-6 py-16 relative z-10 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.18)_0%,transparent_60%)]">
-        <div className="grid lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-2 md:gap-12 gap-4 items-start max-w-6xl mx-auto">
           {/* Left content */}
           <MotionReveal delay={120} effect="slide-left">
-            <div className="text-center mb-12">
+            <div className="text-center md:mb-12 mb-6">
               <h2 className="text-5xl font-bold mb-4">
                 Get In <span className="gradient-text">Touch</span>
               </h2>
-              <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
+              <p className="text-lg text-foreground/70 max-w-2xl mx-auto px-4">
                 Have a project in mind? Tell us about it and we'll reach out to
                 discuss the next steps.
               </p>

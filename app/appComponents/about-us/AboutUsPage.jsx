@@ -179,14 +179,14 @@ const AboutUsPage = () => {
       </section>
 
       {/* OUR HISTORY & OVERVIEW */}
-      <section className="py-24" id="next-section">
+      <section className="md:py-24 py-12" id="next-section">
         <div className="container mx-auto px-6">
           <MotionReveal effect="fade-down">
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-center">
               Our <span className="gradient-text">History & Overview</span>
             </h2>
           </MotionReveal>
-          <p className="text-foreground/70 max-w-3xl mx-auto text-center mb-16">
+          <p className="text-foreground/70 max-w-3xl mx-auto text-center md:mb-16 mb-6">
             Founded with a vision to bridge the gap between technology and
             business excellence, MINDIII has grown into a trusted partner for
             digital transformation.
@@ -247,14 +247,14 @@ const AboutUsPage = () => {
       </section>
 
       {/* WHAT WE CAN DO */}
-      <section className="py-24">
+      <section className="md:py-24 py-12">
         <div className="container mx-auto px-6">
           <MotionReveal effect="fade-down">
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-center">
               What We <span className="gradient-text">Can Do</span>
             </h2>
           </MotionReveal>
-          <p className="text-foreground/70 max-w-3xl mx-auto text-center mb-16">
+          <p className="text-foreground/70 max-w-3xl mx-auto text-center md:mb-16 mb-4">
             MINDIII is a leading AI-powered IT services company delivering
             advanced, scalable, and cost-effective digital solutions. We
             leverage modern technology practices to provide high-quality,
@@ -292,7 +292,7 @@ const AboutUsPage = () => {
       </section>
 
       {/* WHY CHOOSE US */}
-      <section className="py-24">
+      <section className="md:py-24 py-12">
         <div className="container mx-auto px-6">
           <MotionReveal effect="fade-down">
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-center">
@@ -300,7 +300,7 @@ const AboutUsPage = () => {
             </h2>
           </MotionReveal>
 
-          <p className="text-foreground/70 max-w-3xl mx-auto text-center mb-16">
+          <p className="text-foreground/70 max-w-3xl mx-auto text-center md:mb-16 mb-6">
             Established in 2015, MINDIII Systems Pvt. Ltd. is a global
             AI-powered software product and IT services company with
             international offices in Canada, the UK, Australia, and Europe. Our
@@ -368,7 +368,7 @@ const AboutUsPage = () => {
       </section>
 
       {/* BUSINESS DEVELOPMENT & INTERNATIONAL SALES */}
-      <section className="py-24">
+      <section className="md:py-24 py-12">
         <div className="container mx-auto px-6">
           <MotionReveal effect="fade-down">
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-center">
@@ -376,7 +376,7 @@ const AboutUsPage = () => {
               <span className="gradient-text">International Sales</span>
             </h2>
           </MotionReveal>
-          <p className="text-foreground/70 max-w-3xl mx-auto text-center mb-16">
+          <p className="text-foreground/70 max-w-3xl mx-auto text-center md:mb-16 mb-4">
             Expanding our global reach with a dedicated team focused on
             strategic partnerships and market expansion.
           </p>

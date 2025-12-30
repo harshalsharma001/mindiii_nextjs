@@ -33,7 +33,7 @@ export default function Staffing() {
     <div className="min-h-screen bg-white overflow-hidden">
       {/* Hero Section */}
       <ScrollReveal>
-        <section className="pt-32 pb-20 px-6 relative overflow-hidden">
+        <section className="md:pt-32 pt-16 pb-20 px-6 relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 pointer-events-none" />
           <div className="absolute top-40 -left-40 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 -right-40 w-80 h-80 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
@@ -84,7 +84,7 @@ export default function Staffing() {
 
       {/* Stats Section */}
       <ScrollReveal delay={200}>
-        <section className="py-16 px-6 bg-gradient-to-r from-primary/5 to-accent/5">
+        <section className="md:py-16 py-0 px-6 bg-gradient-to-r from-primary/5 to-accent/5">
           <div className="max-w-7xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
@@ -123,9 +123,9 @@ export default function Staffing() {
 
       {/* Features Section */}
       <ScrollReveal delay={200}>
-        <section className="py-20 px-6" id="next-choose-us">
+        <section className="md:py-20 py-12 px-6" id="next-choose-us">
           <div className="max-w-7xl mx-auto">
-            <h2 className="text-4xl font-bold text-center mb-16 text-foreground">
+            <h2 className="text-4xl font-bold text-center md:mb-16 mb-4 text-foreground">
               Why <span className="text-primary">Choose</span> Us?
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -271,7 +271,7 @@ export default function Staffing() {
       {/* CTA Section */}
       <ScrollReveal delay={200}>
         <section className="px-6 mb-12">
-          <div className="max-w-4xl mx-auto bg-gradient-to-r from-primary to-accent rounded-2xl p-12 text-center text-white relative overflow-hidden">
+          <div className="max-w-5xl mx-auto bg-gradient-to-r from-primary to-accent rounded-2xl p-12 text-center text-white relative overflow-hidden">
             <div className="absolute inset-0 opacity-10">
               <div className="absolute top-0 left-0 w-40 h-40 bg-white rounded-full blur-3xl" />
               <div className="absolute bottom-0 right-0 w-40 h-40 bg-white rounded-full blur-3xl" />

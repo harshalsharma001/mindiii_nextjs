@@ -305,7 +305,7 @@ const FeatureCard = ({
           slug ? "cursor-pointer" : ""
         }`}
       >
-        <div className="relative flex h-full flex-col rounded-[28px] bg-white p-8">
+        <div className="relative flex h-full flex-col rounded-[28px] bg-white md:p-8 p-4">
           <div className="flex flex-col gap-4">
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-red-200 bg-red-50/50 px-5 py-2 text-xs font-bold uppercase tracking-[0.3em] text-red-700 shadow-sm shadow-red-200/40">
               {tag}
@@ -576,7 +576,7 @@ export default function Services() {
     (index % 2 === 0 ? "left" : "right") as "left" | "right";
 
   return (
-    <div className="min-h-screen bg-white text-slate-800 relative overflow-hidden">
+    <div className="md:min-h-screen bg-white text-slate-800 relative overflow-hidden">
       <main className="relative">
         {/* ENHANCED BACKGROUND */}
         <div className="fixed inset-0 bg-gradient-to-br from-red-50/80 via-white to-slate-50/80 -z-10">
@@ -586,7 +586,7 @@ export default function Services() {
         </div>
 
         {/* ===================== HERO SECTION ===================== */}
-        <header className="relative w-full min-h-screen flex flex-col justify-center items-center text-center px-6 pb-10">
+        <header className="relative w-full md:min-h-screen flex flex-col justify-center items-center text-center px-6 pb-10">
           {/* Background glowing circles */}
           <div className="absolute inset-0">
             <Image
@@ -633,7 +633,7 @@ export default function Services() {
               );
 
               return (
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-tight pb-4 max-w-5xl mt-10">
+                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-tight pb-4 max-w-5xl md:mt-0 mt-14">
                   {renderHeroLine(heroTopText)}
                   {renderHeroLine(
                     heroBottomText,
@@ -688,7 +688,7 @@ export default function Services() {
         </header>
 
         {/* ===================== CORE SERVICES ===================== */}
-        <section className="py-24 bg-gradient-to-b from-white via-slate-50 to-white relative">
+        <section className="md:py-24 py-12 bg-gradient-to-b from-white via-slate-50 to-white relative">
           <div className="absolute inset-0 pointer-events-none">
             <div className="absolute top-0 left-10 h-48 w-48 rounded-full bg-red-100/50 blur-[120px]" />
             <div className="absolute bottom-10 right-6 h-64 w-64 rounded-full bg-orange-100/40 blur-[140px]" />
@@ -707,13 +707,13 @@ export default function Services() {
                   Services
                 </span>
               </h3>
-              <p className="text-center text-slate-600 text-lg max-w-2xl mx-auto mb-16">
+              <p className="text-center text-slate-600 text-lg max-w-2xl mx-auto md:mb-16 mb-8">
                 From idea to launch - we deliver AI-driven, end-to-end digital
                 solutions that scale with your business.
               </p>
             </AnimatedSection>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-8 items-stretch">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-y-16 gap-y-8 gap-x-8 items-stretch">
               {coreServices.map((service, i) => (
                 <FeatureCard
                   key={i}

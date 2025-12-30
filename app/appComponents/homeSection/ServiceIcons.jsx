@@ -21,7 +21,7 @@ const ServiceIcons = () => {
       <div className="mx-auto">
         <div className="relative w-full overflow-hidden">
           {/* Slider container */}
-          <div className="flex gap-12 md:gap-16 animate-infinite-scroll-horizontal">
+          <div className="flex gap-4 md:gap-16 animate-infinite-scroll-horizontal">
             {duplicatedIcons.map((service, index) => (
               <div
                 key={`${service.name}-${index}`}
@@ -33,7 +33,7 @@ const ServiceIcons = () => {
                   alt={service.name}
                   width={160} // Adjusted for larger size
                   height={160}
-                  className="w-32 h-32 md:w-40 md:h-40 object-contain hover:scale-110 transition-transform duration-300 cursor-pointer"
+                  className="w-32 h-32 md:w-40 md:h-40 object-contain hover:scale-110 transition-transform duration-300 cursor-pointer hover:animation-play-state: paused"
                   unoptimized
                 />
               </div>
@@ -44,20 +44,16 @@ const ServiceIcons = () => {
 
       <style jsx>{`
         @keyframes infinite-scroll-horizontal {
-          0% {
+          from {
             transform: translateX(0);
           }
-          100% {
-            transform: translateX(-33.333%);
+          to {
+            transform: translateX(-400px);
           }
         }
 
         .animate-infinite-scroll-horizontal {
-          animation: infinite-scroll-horizontal 30s linear infinite;
-        }
-
-        .animate-infinite-scroll-horizontal:hover {
-          animation-play-state: paused;
+          animation: infinite-scroll-horizontal 10s linear infinite;
         }
       `}</style>
     </section>

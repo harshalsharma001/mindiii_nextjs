@@ -38,7 +38,7 @@ const valuesData = [
 
 const AboutUs = () => {
   return (
-    <section className="py-16 md:py-24 bg-background relative overflow-hidden min-h-[800px]">
+    <section className="py-8 md:py-24 bg-background relative overflow-hidden min-h-[800px]">
       {/* Background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 -left-40 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
@@ -47,7 +47,7 @@ const AboutUs = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <MotionReveal effect="fade-down">
-          <div className="text-center mb-16">
+          <div className="text-center md:mb-16 mb-8">
             <h2 className="text-5xl md:text-6xl font-bold mb-6">
               About <span className="gradient-text">MINDIII</span>
             </h2>

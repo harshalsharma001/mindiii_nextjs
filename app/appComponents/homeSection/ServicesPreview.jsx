@@ -95,10 +95,10 @@ const ServicesPreview = () => {
   const router = useRouter();
 
   return (
-    <section className="py-16 md:py-24 lg:py-32 relative overflow-hidden min-h-[600px] md:min-h-[700px]">
+    <section className="py-8 md:py-24 lg:py-32 relative overflow-hidden min-h-[600px] md:min-h-[700px]">
       <div className="container relative z-10 px-6 mx-auto">
         <MotionReveal effect="fade-down" duration={1.2}>
-          <div className="text-center mb-20" data-aos="fade-down">
+          <div className="text-center md:mb-20 mb-8" data-aos="fade-down">
             <div className="inline-block px-6 py-2 bg-primary/10 border border-primary/30 rounded-full mb-6">
               <span className="text-primary font-semibold text-sm tracking-wide flex items-center gap-2">
                 <Sparkles className="animate-spin-slow text-primary" />
@@ -175,15 +175,8 @@ const ServicesPreview = () => {
                   //   hideOnLg
                   // }
                   className={
-                    "overflow-hidden hover:shadow-[0_0_60px_rgba(248,23,60,0.25)] hover:-translate-y-2 cursor-pointer bg-background/50 backdrop-blur-sm border-primary/20 group h-full transition-all duration-500"
+                    "overflow-hidden hover:shadow-[0_0_60px_rgba(248,23,60,0.25)] hover:-translate-y-2 bg-background/50 backdrop-blur-sm border-primary/20 group h-full transition-all duration-500"
                   }
-                  onClick={() => {
-                    if (service.link) {
-                      router.push(service.link);
-                    } else if (service.slug) {
-                      router.push(`${ROUTES.SERVICES}/${service.slug}`);
-                    }
-                  }}
                 >
                   <div className="absolute inset-0 bg-gradient-primary opacity-0 group-hover:opacity-5 transition-opacity duration-500"></div>
                   {service.image && (
@@ -197,7 +190,7 @@ const ServicesPreview = () => {
                       />
                     </div>
                   )}
-                  <div className="p-8 relative z-10">
+                  <div className="md:p-8 p-4 relative z-10">
                     <div className="w-16 h-16 bg-gradient-primary/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:shadow-glow transition-all duration-300 border border-primary/20">
                       <service.icon className="w-8 h-8 text-primary" />
                     </div>
@@ -208,8 +201,17 @@ const ServicesPreview = () => {
                       {service.description}
                     </p>
                     {(service.link || service.slug) && (
-                      <div className="mt-8 opacity-0 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:pointer-events-auto">
-                        <div className="btn-animated inline-flex items-center gap-2 rounded-full border border-border/60 px-5 py-2 text-xs font-semibold uppercase tracking-widest text-foreground/80 transition group-hover:border-primary group-hover:text-primary">
+                      <div className="mt-8 opacity-100 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:pointer-events-auto">
+                        <div
+                          className="btn-animated inline-flex items-center gap-2 rounded-full border border-border/60 px-5 py-2 text-xs font-semibold uppercase tracking-widest text-foreground/80 transition group-hover:border-primary group-hover:text-primary cursor-pointer"
+                          onClick={() => {
+                            if (service.link) {
+                              router.push(service.link);
+                            } else if (service.slug) {
+                              router.push(`${ROUTES.SERVICES}/${service.slug}`);
+                            }
+                          }}
+                        >
                           view
                           <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-1" />
                         </div>

@@ -6,7 +6,8 @@ const ScrollProgress = () => {
   useEffect(() => {
     const onScroll = () => {
       const scrolled = window.scrollY || window.pageYOffset;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? (scrolled / docHeight) * 100 : 0;
       setWidth(pct);
     };

@@ -72,14 +72,14 @@ const ShowcaseMosaic = () => {
   }, []);
 
   return (
-    <section className="py-20 md:py-28 relative" ref={sectionRef}>
+    <section className="py-10 md:py-28 relative" ref={sectionRef}>
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/3 to-transparent opacity-30" />
       </div>
 
       <div className="container mx-auto px-6 relative">
         <MotionReveal effect="fade-down">
-          <div className="text-center mb-16">
+          <div className="text-center md:mb-16 mb-4">
             <h2 className="text-5xl md:text-6xl font-bold mb-4 ">
               Explore Our <span className="gradient-text">Work</span>
             </h2>
