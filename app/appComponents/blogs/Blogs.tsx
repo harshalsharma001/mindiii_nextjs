@@ -59,15 +59,16 @@ const Blogs = () => {
                         <span>{story.category}</span>
                         <span>{story.tone}</span>
                       </div>
-                      <h3 className="mt-4 text-2xl font-semibold leading-snug">
+                      <div className="mt-4 text-2xl font-semibold leading-snug">
                         {story.title}
-                      </h3>
+                      </div>
                       <p className="mt-4 flex-1 text-sm text-foreground/70">
                         {story.excerpt}
                       </p>
                       <Link
                         href={`${ROUTES.BLOG}/${story.slug}`}
                         className="btn-animated mt-8 inline-flex items-center gap-2 self-start rounded-full border border-border/60 px-5 py-2 text-xs font-semibold uppercase tracking-widest text-foreground/80 transition group-hover:border-primary group-hover:text-primary"
+                        aria-label={`${story.title} - Explore Insight`}
                       >
                         Explore Insight
                         <ArrowUpRight className="h-4 w-4 group-hover:translate-x-1 transition" />

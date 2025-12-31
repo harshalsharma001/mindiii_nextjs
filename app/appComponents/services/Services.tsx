@@ -311,9 +311,9 @@ const FeatureCard = ({
               {tag}
             </span>
 
-            <h4 className="text-2xl md:text-3xl font-bold text-slate-900 group-hover:text-red-600 transition-colors">
+            <div className="text-2xl md:text-3xl font-bold text-slate-900 group-hover:text-red-600 transition-colors">
               {title}
-            </h4>
+            </div>
 
             <p className="text-slate-600 leading-relaxed text-base">
               {description}
@@ -593,7 +593,8 @@ export default function Services() {
               height={1000}
               width={1000}
               src={"/assets/network-bg.jpg"}
-              alt=""
+              alt="network background"
+              fetchPriority="high"
               className="absolute inset-0 h-full w-full object-cover opacity-60"
               loading="lazy"
             />
@@ -695,7 +696,7 @@ export default function Services() {
           </div>
           <div className="max-w-7xl mx-auto px-6 relative">
             <AnimatedSection>
-              <h3 className="text-4xl md:text-5xl font-bold text-center text-slate-900 mb-4">
+              <div className="text-4xl md:text-5xl font-bold text-center text-slate-900 mb-4">
                 Core{" "}
                 <span
                   className="text-transparent bg-clip-text"
@@ -706,7 +707,7 @@ export default function Services() {
                 >
                   Services
                 </span>
-              </h3>
+              </div>
               <p className="text-center text-slate-600 text-lg max-w-2xl mx-auto md:mb-16 mb-8">
                 From idea to launch - we deliver AI-driven, end-to-end digital
                 solutions that scale with your business.

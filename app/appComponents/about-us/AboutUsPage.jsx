@@ -6,6 +6,7 @@ import MotionReveal from "../animated/MotionReveal";
 import { IoArrowDownCircleOutline } from "react-icons/io5";
 import { ROUTES } from "@/utils/constants";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 const AnimatedCounter = ({ target, label, suffix }) => {
   const [count, setCount] = React.useState(0);
@@ -199,10 +200,12 @@ const AboutUsPage = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
             >
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1515444744559-7be63e1600de?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                 alt="our history"
                 className="rounded-2xl shadow-xl w-full hover:scale-105 transition duration-700"
+                height={1000}
+                width={1000}
               />
             </motion.div>
             <motion.div
@@ -272,10 +275,12 @@ const AboutUsPage = () => {
                 className="group overflow-hidden rounded-2xl bg-gradient-to-br from-white/6 to-white/3 border border-white/10 shadow-lg hover:shadow-2xl transition-all duration-300 hover:border-primary"
               >
                 <div className="relative h-48 overflow-hidden">
-                  <img
+                  <Image
                     src={service.img}
                     alt={service.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    height={1000}
+                    width={1000}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 </div>
@@ -342,9 +347,9 @@ const AboutUsPage = () => {
                   transition={{ duration: 0.5, delay: idx * 0.1 }}
                   className="bg-gradient-to-r from-primary/10 to-accent/10 p-4 rounded-lg border border-primary/20 hover:border-primary group"
                 >
-                  <h4 className="font-bold mb-2 text-primary">
+                  <div className="font-bold mb-2 text-primary">
                     {reason.title}
-                  </h4>
+                  </div>
                   <p className="text-foreground/70 text-sm group-hover:text-foreground/100">
                     {reason.desc}
                   </p>
@@ -357,10 +362,12 @@ const AboutUsPage = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
             >
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=000000"
                 alt="why choose us"
                 className="rounded-2xl shadow-xl w-full hover:scale-105 transition duration-700"
+                height={1000}
+                width={1000}
               />
             </motion.div>
           </div>
@@ -388,10 +395,12 @@ const AboutUsPage = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
             >
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
                 alt="business development"
                 className="rounded-2xl shadow-xl w-full hover:scale-y-105 transition duration-500"
+                height={1000}
+                width={1000}
               />
             </motion.div>
             <motion.div

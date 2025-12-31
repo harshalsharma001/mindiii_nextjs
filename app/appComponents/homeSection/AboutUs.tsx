@@ -47,11 +47,11 @@ const AboutUs = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <MotionReveal effect="fade-down">
-          <div className="text-center md:mb-16 mb-8">
+          <div className="text-center md:mb-16 mb-8 group">
             <h2 className="text-5xl md:text-6xl font-bold mb-6">
               About <span className="gradient-text">MINDIII</span>
             </h2>
-            <p className="text-xl text-foreground/70 max-w-4xl mx-auto">
+            <p className="text-xl text-foreground/70 max-w-4xl mx-auto group-hover:text-foreground">
               At MINDIII, we blend human creativity with AI intelligence to
               redefine what’s possible. We build smarter digital ecosystems that
               help businesses move faster, innovate deeper, and operate with
@@ -60,7 +60,7 @@ const AboutUs = () => {
           </div>
         </MotionReveal>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-center mb-20">
+        <div className="grid lg:grid-cols-2 gap-16 items-center mb-20 group">
           <MotionReveal effect="slide-left" delay={200}>
             <div className="rounded-2xl overflow-hidden shadow-card reveal-fill">
               <Image
@@ -68,13 +68,13 @@ const AboutUs = () => {
                 height={1000}
                 src={"/assets/team-work.jpg"}
                 alt="Team collaboration"
-                className="w-full h-[500px] object-cover"
+                className="w-full h-[450px] object-cover group-hover:scale-105 transition-transform duration-500"
               />
             </div>
           </MotionReveal>
 
           <MotionReveal effect="slide-right" delay={400}>
-            <div className="space-y-8 group">
+            <div className="space-y-8">
               <h3 className="text-4xl font-bold group-hover:text-primary text-center">
                 Transforming Ideas into Intelligent Realities
               </h3>
@@ -91,9 +91,9 @@ const AboutUs = () => {
               </p>
 
               <div className="grid sm:grid-cols-3 gap-6 pt-2">
-                <StatCard label="Projects Delivered" target={200} suffix="+" />
                 <StatCard label="Expert Team" target={60} suffix="+" />
                 <StatCard label="Client Satisfaction" target={92} suffix="%" />
+                <StatCard label="Projects Delivered" target={200} suffix="+" />
               </div>
             </div>
           </MotionReveal>
@@ -163,7 +163,7 @@ function StatCard({
   return (
     <motion.div
       ref={ref}
-      className="relative bg-card rounded-2xl border border-border/60 p-6 text-center overflow-hidden"
+      className="relative bg-card rounded-2xl border border-border/60 p-4 text-center overflow-hidden"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-120px" }}
@@ -185,7 +185,9 @@ function StatCard({
         {count}
         {suffix}
       </motion.div>
-      <div className="text-foreground/60 text-xs md:text-sm">{label}</div>
+      <div className="text-foreground/60 text-xs md:text-sm group-hover:text-foreground">
+        {label}
+      </div>
     </motion.div>
   );
 }

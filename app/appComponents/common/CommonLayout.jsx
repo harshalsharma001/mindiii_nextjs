@@ -8,11 +8,12 @@ import FloatingQuoteButton from "./FloatingQuoteButton";
 // import LogoIntro from "../homeSection/LogoIntro";
 import ScrollProgress from "./ScrollProgress";
 import AOS from "aos";
-// import { usePathname } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { ROUTES } from "@/utils/constants";
 
 export default function CommonLayout({ children }) {
   // const [showIntro, setShowIntro] = useState(true);
-  // const location = usePathname();
+  const location = usePathname();
 
   // Initialize AOS only once
   useEffect(() => {
@@ -53,7 +54,7 @@ export default function CommonLayout({ children }) {
         <SideNav />
         {children}
         <Footer />
-        <FloatingQuoteButton />
+        {location !== ROUTES.CONTACT_US && <FloatingQuoteButton />}
         <ScrollToTopButton />
       </>
     </div>

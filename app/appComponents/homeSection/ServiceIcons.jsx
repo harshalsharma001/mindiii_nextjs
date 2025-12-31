@@ -14,7 +14,12 @@ const ServiceIcons = () => {
   ];
 
   // Duplicate for seamless loop
-  const duplicatedIcons = [...serviceIcons, ...serviceIcons, ...serviceIcons];
+  const duplicatedIcons = [
+    ...serviceIcons,
+    ...serviceIcons,
+    ...serviceIcons,
+    ...serviceIcons,
+  ];
 
   return (
     <section className="py-2 bg-gradient-to-b from-background via-accent/5 to-background relative overflow-hidden">
@@ -33,7 +38,7 @@ const ServiceIcons = () => {
                   alt={service.name}
                   width={160} // Adjusted for larger size
                   height={160}
-                  className="w-32 h-32 md:w-40 md:h-40 object-contain hover:scale-110 transition-transform duration-300 cursor-pointer hover:animation-play-state: paused"
+                  className="w-32 h-32 md:w-40 md:h-40 object-contain hover:scale-110 transition-transform duration-300 cursor-pointer"
                   unoptimized
                 />
               </div>

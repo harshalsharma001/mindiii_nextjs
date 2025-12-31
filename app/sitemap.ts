@@ -1,21 +1,13 @@
+import { ROUTES } from "@/utils/constants";
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.mindiii.com";
-  const lastModDate = new Date("2025-01-01");
+  const lastModDate = new Date("2026-01-01");
 
-  const pages = [
-    "",
-    "/services",
-    "/industries",
-    "/portfolio",
-    "/career",
-    "/about-us",
-    "/blog",
-    "/contact-us",
-  ];
+  const allRoutes = Object.values(ROUTES);
 
-  return pages.map((page) => ({
+  return allRoutes.map((page) => ({
     url: `${baseUrl}${page}`,
     lastModified: lastModDate,
     changeFrequency: "monthly",

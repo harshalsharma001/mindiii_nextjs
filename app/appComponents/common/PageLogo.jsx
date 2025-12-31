@@ -28,6 +28,7 @@ export default function PageLogo({ direction = "left" }) {
           width={180}
           height={72}
           priority
+          fetchPriority="high"
           className="h-auto w-auto max-w-[120px] sm:max-w-[140px] md:max-w-[160px] lg:max-w-[180px] object-contain"
           style={{
             filter: "drop-shadow(0 2px 8px rgba(0, 0, 0, 0.15))",

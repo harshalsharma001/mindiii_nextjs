@@ -343,6 +343,9 @@ All colors MUST be HSL.
   .animate-spin-slow {
     animation: spin-slow 8s linear infinite;
   }
+  .animate-spin-fast {
+    animation: spin-slow 2s linear infinite;
+  }
 
   /* Shining animated gradient border */
   @keyframes rotate-hue {
@@ -632,4 +635,24 @@ All colors MUST be HSL.
 
 .react-tel-input .flag-dropdown .country-list {
   overflow-x: hidden !important;
+}
+
+/* Overall scrollbar style */
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--primary) / 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.6);
+  border: 2px solid white;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  cursor: pointer;
+  background: hsl(var(--primary));
 }

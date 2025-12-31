@@ -254,34 +254,34 @@ const FormInner = () => {
         <div>
           <label className="block text-sm font-medium mb-2">
             Upload resume
+            <input
+              type="hidden"
+              {...register("resume", careerValidation.resume)}
+              value={resumeFile ? resumeFile.name : ""}
+            />
+            <input
+              type="file"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                const allowedTypes = [
+                  "application/pdf",
+                  "application/msword",
+                  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                ];
+                if (f && !allowedTypes.includes(f.type)) {
+                  toast.error("Only PDF or DOC files are allowed");
+                  e.target.value = "";
+                  setResumeFile(null);
+                  setValue("resume", null, { shouldValidate: true });
+                  return;
+                }
+                setResumeFile(f || null);
+                setValue("resume", f ? f.name : null, { shouldValidate: true });
+              }}
+              className="text-sm text-foreground/60"
+              accept=".pdf,.doc,.docx"
+            />
           </label>
-          <input
-            type="hidden"
-            {...register("resume", careerValidation.resume)}
-            value={resumeFile ? resumeFile.name : ""}
-          />
-          <input
-            type="file"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              const allowedTypes = [
-                "application/pdf",
-                "application/msword",
-                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-              ];
-              if (f && !allowedTypes.includes(f.type)) {
-                toast.error("Only PDF or DOC files are allowed");
-                e.target.value = "";
-                setResumeFile(null);
-                setValue("resume", null, { shouldValidate: true });
-                return;
-              }
-              setResumeFile(f || null);
-              setValue("resume", f ? f.name : null, { shouldValidate: true });
-            }}
-            className="text-sm text-foreground/60"
-            accept=".pdf,.doc,.docx"
-          />
           {resumeFile && (
             <div className="text-xs text-foreground/60 mt-2">
               Selected: {resumeFile.name}

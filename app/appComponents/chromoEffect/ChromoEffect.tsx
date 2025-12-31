@@ -63,11 +63,11 @@ const ChromoEffect = () => {
             className="block hover:underline"
           >
             <p
-              className="text-[#FAFAFA] text-sm md:text-base font-medium"
+              className="text-[#FAFAFA] text-sm md:text-base font-medium hover:opacity-80 transition-opacity"
               style={{ fontFamily: "Space Grotesk, Poppins, sans-serif" }}
             >
               501-504, Krishna Tower, Above ICICI Bank, Pipliyahana, Indore,
-              Madhya Pradesh 452016
+              Madhya Pradesh, India
             </p>
           </a>
         </div>

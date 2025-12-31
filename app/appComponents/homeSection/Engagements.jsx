@@ -62,6 +62,7 @@ const Engagements = () => {
               alt="Engagements Poster"
               fill
               className="object-cover rounded-3xl"
+              unoptimized
             />
 
             {/* Loading blur overlay */}

@@ -12,6 +12,7 @@ import "react-phone-input-2/lib/style.css";
 import ValidationSchema, {
   ContactFormValues,
 } from "../../../utils/ValidationSchema";
+import Image from "next/image";
 
 const ContactForm: React.FC = () => {
   // ✅ useForm with typed values
@@ -170,10 +171,12 @@ const ContactForm: React.FC = () => {
               viewport={{ once: true }}
               variants={item}
             >
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000000"
                 alt="office"
                 className="absolute inset-0 w-full h-full object-cover brightness-75"
+                height={1000}
+                width={1000}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 

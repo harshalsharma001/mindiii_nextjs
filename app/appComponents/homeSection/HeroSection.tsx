@@ -65,14 +65,15 @@ const HeroSection = () => {
                     width={180}
                     height={10}
                     alt="Mindiii Logo"
-                    className="h-[45px] relative"
+                    className="h-[45px] relative transition-transform duration-500 hover:scale-105"
+                    //  className="block "
                   />
                 </div>
 
-                <div className="inline-block px-6 py-3 bg-gray-50 border border-gray-200 rounded-full mb-4 md:mb-8 hover:border-primary/40">
+                <div className="inline-block px-6 py-3 bg-gray-50 border border-gray-200 rounded-full mb-4 md:mb-8 hover:border-primary/40 group">
                   <span className="text-primary font-semibold text-sm tracking-wide flex items-center gap-2">
-                    <Sparkles className="animate-spin-slow text-primarys" /> A
-                    Trusted IT Partner
+                    <Sparkles className="animate-spin-slow text-primary group-hover:animate-spin-fast" />{" "}
+                    A Trusted IT Partner
                   </span>
                 </div>
                 <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.15] tracking-[-0.02em] mb-6">

@@ -98,19 +98,19 @@ const ServicesPreview = () => {
     <section className="py-8 md:py-24 lg:py-32 relative overflow-hidden min-h-[600px] md:min-h-[700px]">
       <div className="container relative z-10 px-6 mx-auto">
         <MotionReveal effect="fade-down" duration={1.2}>
-          <div className="text-center md:mb-20 mb-8" data-aos="fade-down">
-            <div className="inline-block px-6 py-2 bg-primary/10 border border-primary/30 rounded-full mb-6">
+          <div className="text-center md:mb-20 mb-8 group" data-aos="fade-down">
+            <div className="inline-block px-6 py-2.5 bg-primary/10 border border-primary/30 rounded-full mb-6">
               <span className="text-primary font-semibold text-sm tracking-wide flex items-center gap-2">
-                <Sparkles className="animate-spin-slow text-primary" />
+                <Sparkles className="animate-spin-slow text-primary group-hover:animate-spin-fast" />
                 Our Areas of Excellence
               </span>
             </div>
-            <h2 className="text-6xl md:text-7xl font-black mb-6 bg-gradient-primary bg-clip-text">
+            <h2 className="text-6xl md:text-7xl font-black mb-4 bg-gradient-primary bg-clip-text">
               Premium <span className="gradient-text">Services</span>
             </h2>
-            <p className="text-foreground/60 text-xl max-w-3xl mx-auto font-medium">
+            <p className="text-foreground/60 text-xl max-w-3xl mx-auto font-medium group-hover:text-foreground/80 transition-colors">
               Enterprise-grade solutions powered by AI and cutting-edge
-              technology
+              technology.
             </p>
           </div>
         </MotionReveal>
@@ -197,7 +197,7 @@ const ServicesPreview = () => {
                     <h3 className="text-2xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors">
                       {service.title}
                     </h3>
-                    <p className="text-foreground/70 leading-relaxed">
+                    <p className="text-foreground/70 leading-relaxed group-hover:text-foreground transition-colors">
                       {service.description}
                     </p>
                     {(service.link || service.slug) && (

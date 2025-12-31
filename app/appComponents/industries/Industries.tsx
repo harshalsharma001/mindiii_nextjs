@@ -298,9 +298,9 @@ const Industries = () => {
                       <span className="scroll-stack-card-tag">
                         {spotlight.tag}
                       </span>
-                      <h3 className="scroll-stack-card-title">
+                      <div className="scroll-stack-card-title">
                         {spotlight.title}
-                      </h3>
+                      </div>
                       <p className="scroll-stack-card-description">
                         {spotlight.description}
                       </p>
@@ -343,9 +343,9 @@ const Industries = () => {
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.4em]">
                     Let&apos;s build the next
                   </span>
-                  <h2 className="text-3xl font-semibold md:text-4xl lg:text-5xl">
+                  <div className="text-3xl font-semibold md:text-4xl lg:text-5xl">
                     Bring your next industry breakthrough to market faster.
-                  </h2>
+                  </div>
                   <p className="text-white/80">
                     Co-create with product strategists, experience designers,
                     and platform engineers who understand your operating

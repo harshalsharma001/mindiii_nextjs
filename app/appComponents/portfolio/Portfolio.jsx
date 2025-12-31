@@ -575,6 +575,7 @@ const ElegantPortfolio = () => {
                             href={project.url}
                             target="_blank"
                             rel="noopener noreferrer"
+                            aria-label={`View project`}
                             className="block p-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-lg hover:scale-110 transition-transform"
                           >
                             <ExternalLink className="w-5 h-5" />
