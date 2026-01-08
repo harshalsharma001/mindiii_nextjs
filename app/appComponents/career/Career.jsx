@@ -254,34 +254,34 @@ const FormInner = () => {
         <div>
           <label className="block text-sm font-medium mb-2">
             Upload resume
+            <input
+              type="hidden"
+              {...register("resume", careerValidation.resume)}
+              value={resumeFile ? resumeFile.name : ""}
+            />
+            <input
+              type="file"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                const allowedTypes = [
+                  "application/pdf",
+                  "application/msword",
+                  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                ];
+                if (f && !allowedTypes.includes(f.type)) {
+                  toast.error("Only PDF or DOC files are allowed");
+                  e.target.value = "";
+                  setResumeFile(null);
+                  setValue("resume", null, { shouldValidate: true });
+                  return;
+                }
+                setResumeFile(f || null);
+                setValue("resume", f ? f.name : null, { shouldValidate: true });
+              }}
+              className="text-sm text-foreground/60"
+              accept=".pdf,.doc,.docx"
+            />
           </label>
-          <input
-            type="hidden"
-            {...register("resume", careerValidation.resume)}
-            value={resumeFile ? resumeFile.name : ""}
-          />
-          <input
-            type="file"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              const allowedTypes = [
-                "application/pdf",
-                "application/msword",
-                "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-              ];
-              if (f && !allowedTypes.includes(f.type)) {
-                toast.error("Only PDF or DOC files are allowed");
-                e.target.value = "";
-                setResumeFile(null);
-                setValue("resume", null, { shouldValidate: true });
-                return;
-              }
-              setResumeFile(f || null);
-              setValue("resume", f ? f.name : null, { shouldValidate: true });
-            }}
-            className="text-sm text-foreground/60"
-            accept=".pdf,.doc,.docx"
-          />
           {resumeFile && (
             <div className="text-xs text-foreground/60 mt-2">
               Selected: {resumeFile.name}
@@ -316,7 +316,7 @@ const FormInner = () => {
 
         <div className="text-sm text-foreground/70">
           Or email us at{" "}
-          <a className="underline" href="mailto:contact@mindiii.com">
+          <a className="underline" href="mailto:careers@mindiii.com">
             careers@mindiii.com
           </a>
         </div>
@@ -416,7 +416,7 @@ const Career = () => {
 
       {/* WHY WORK */}
       <section
-        className="py-24 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.18)_0%,transparent_60%)]"
+        className="md:py-24 py-12 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.18)_0%,transparent_60%)]"
         id="next-section"
       >
         <div className="container mx-auto px-6">
@@ -425,7 +425,7 @@ const Career = () => {
             Why work at <span className="gradient-text">MINDIII</span>?
           </h2>
 
-          <p className="text-foreground/70 max-w-3xl mx-auto text-center mb-12">
+          <p className="text-foreground/70 max-w-3xl mx-auto text-center md:mb-12 mb-2">
             MINDIII transforms businesses for the digital era by adding wings of
             technology to your business. We elevate your user experience,
             guiding your journey from brand awareness to customer loyalty.
@@ -494,8 +494,8 @@ const Career = () => {
             Join our team - <span className="gradient-text">Apply Now</span>
           </motion.h2>
 
-          <p className="text-foreground/70 max-w-2xl mx-auto text-center mb-10">
-            Interested in joining MINDIII? Submit your details and resume here —
+          <p className="text-foreground/70 max-w-2xl mx-auto text-center">
+            Interested in joining MINDIII? Submit your details and resume here -
             we'll get back to you shortly.
           </p>
 

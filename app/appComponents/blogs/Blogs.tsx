@@ -17,7 +17,7 @@ const Blogs = () => {
           <div className="container relative mx-auto px-6">
             <MotionReveal
               effect="fade-up"
-              className="mx-auto max-w-3xl text-center"
+              className="mx-auto max-w-3xl text-center lg:mt-0 mt-14"
             >
               <Badge className="mx-auto mb-6 flex items-center gap-2 bg-primary/10 text-primary hover:bg-unset mt-6">
                 <Sparkles className="h-10 w-6 animate-spin-slow" />
@@ -35,7 +35,7 @@ const Blogs = () => {
               </p>
             </MotionReveal>
 
-            <div className="mt-14 grid gap-10 md:grid-cols-2 xl:grid-cols-3 mb-8">
+            <div className="md:mt-14 mt-6 grid gap-10 md:grid-cols-2 xl:grid-cols-3 mb-8">
               {editorialHighlights.map((story, index) => (
                 <MotionReveal
                   key={story.slug}
@@ -59,15 +59,16 @@ const Blogs = () => {
                         <span>{story.category}</span>
                         <span>{story.tone}</span>
                       </div>
-                      <h3 className="mt-4 text-2xl font-semibold leading-snug">
+                      <div className="mt-4 text-2xl font-semibold leading-snug">
                         {story.title}
-                      </h3>
+                      </div>
                       <p className="mt-4 flex-1 text-sm text-foreground/70">
                         {story.excerpt}
                       </p>
                       <Link
                         href={`${ROUTES.BLOG}/${story.slug}`}
                         className="btn-animated mt-8 inline-flex items-center gap-2 self-start rounded-full border border-border/60 px-5 py-2 text-xs font-semibold uppercase tracking-widest text-foreground/80 transition group-hover:border-primary group-hover:text-primary"
+                        aria-label={`${story.title} - Explore Insight`}
                       >
                         Explore Insight
                         <ArrowUpRight className="h-4 w-4 group-hover:translate-x-1 transition" />

@@ -267,6 +267,8 @@ type FeatureCardProps = {
   image: string;
   delay?: number;
   direction?: RevealDirection;
+  slug?: string;
+  link?: string;
 };
 
 const FeatureCard = ({
@@ -276,27 +278,42 @@ const FeatureCard = ({
   image,
   delay = 0,
   direction = "up",
+  slug,
+  link,
 }: FeatureCardProps) => {
   const { cardRef, handleEnter, handleLeave } = useAdjacentGlow();
+  const router = useRouter();
+
+  const handleClick = () => {
+    if (link) {
+      router.push(link);
+    } else {
+      router.push(`/services/${slug}`);
+    }
+  };
+
   return (
     <RevealOnView direction={direction} delay={delay}>
       <motion.div
         ref={cardRef}
         onHoverStart={handleEnter}
         onHoverEnd={handleLeave}
-        whileHover={{ y: -18, scale: 1.05, rotateY: 5 }}
+        whileHover={{ y: -18, scale: 1.02, rotateY: 5 }}
         transition={{ type: "spring", stiffness: 210, damping: 22 }}
-        className="group relative card-shell no-spin-border flex h-full flex-col justify-between overflow-hidden rounded-[32px] border border-white/40 bg-white p-1 shadow-lg shadow-red-200/20"
+        onClick={handleClick}
+        className={`group relative card-shell no-spin-border flex h-full flex-col justify-between overflow-hidden rounded-[32px] border border-gray-100 bg-white p-1 shadow-lg shadow-red-200/20 ${
+          slug ? "cursor-pointer" : ""
+        }`}
       >
-        <div className="relative flex h-full flex-col rounded-[28px] bg-white p-8">
+        <div className="relative flex h-full flex-col rounded-[28px] bg-white md:p-8 p-4">
           <div className="flex flex-col gap-4">
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-red-200 bg-red-50/50 px-5 py-2 text-xs font-bold uppercase tracking-[0.3em] text-red-700 shadow-sm shadow-red-200/40">
               {tag}
             </span>
 
-            <h4 className="text-2xl md:text-3xl font-bold text-slate-900 group-hover:text-red-600 transition-colors">
+            <div className="text-2xl md:text-3xl font-bold text-slate-900 group-hover:text-red-600 transition-colors">
               {title}
-            </h4>
+            </div>
 
             <p className="text-slate-600 leading-relaxed text-base">
               {description}
@@ -379,107 +396,177 @@ export default function Services() {
 
   const services = [
     {
-      title: "UI / UX Design",
-      description:
-        "Crafting user experiences that blend creativity with usability.",
-      icon: "https://web.mindiii.com/wp-content/uploads/2025/10/service_ico1.png",
+      title: "Product Development",
+      // description:
+      //   "Crafting user experiences that blend creativity with usability.",
+      // icon: "https://web.mindiii.com/wp-content/uploads/2025/10/service_ico1.png",
     },
     {
-      title: "DevOps & Cloud",
-      description:
-        "Streamlined automation, deployment, and scaling for modern systems.",
-      icon: "https://web.mindiii.com/wp-content/uploads/2025/10/service_ico2.png",
+      title: "DevOps & Cloud Solutions",
+      // description:
+      //   "Streamlined automation, deployment, and scaling for modern systems.",
+      // icon: "https://web.mindiii.com/wp-content/uploads/2025/10/service_ico2.png",
     },
     {
-      title: "Quality Assurance",
-      description:
-        "Ensuring your products meet the highest standards through testing.",
-      icon: "https://web.mindiii.com/wp-content/uploads/2025/10/service_ico3.png",
+      title: "Data Engineering",
+      // description:
+      //   "Ensuring your products meet the highest standards through testing.",
+      // icon: "https://web.mindiii.com/wp-content/uploads/2025/10/service_ico3.png",
     },
     {
-      title: "E-commerce Development",
-      description:
-        "Build high-performing online stores with secure integrations.",
-      icon: "https://web.mindiii.com/wp-content/uploads/2025/10/service_ico2.png",
+      title: "AI/ML Solutions",
+      // description:
+      //   "Build high-performing online stores with secure integrations.",
+      // icon: "https://web.mindiii.com/wp-content/uploads/2025/10/service_ico2.png",
     },
-    {
-      title: "Cloud Computing",
-      description: "Seamless cloud migration, management, and optimization.",
-      icon: "/assets/icons/service_ico2.png",
-    },
+    // {
+    //   title: "Cloud Computing",
+    //   description: "Seamless cloud migration, management, and optimization.",
+    //   icon: "/assets/icons/service_ico2.png",
+    // },
   ];
+
+  // const coreServices = [
+  //   {
+  //     tag: "Mobile App",
+  //     title: "Mobile App Development",
+  //     description:
+  //       "Delivering smart, high-performance mobile apps powered with modern features for iOS and Android.",
+  //     image: "/icons/Mobile-app.png",
+  //   },
+  //   {
+  //     tag: "Web",
+  //     title: "Web Development",
+  //     description:
+  //       "Building secure, fast, SEO-optimized websites designed to elevate digital engagement and brand impact.",
+  //     image: "/icons/Web-devlop.png",
+  //   },
+
+  //   // 🔥 Updated items with images + tags
+  //   {
+  //     tag: "UI/UX",
+  //     title: "UI / UX Design",
+  //     description:
+  //       "Designing intuitive, user-first experiences where creativity meets data intelligence.",
+  //     image:
+  //       "https://images.unsplash.com/photo-1587440871875-191322ee64b0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHVpJTJGdXglMjBkZXNpZ258ZW58MHx8MHx8fDA%3D",
+  //   },
+  //   {
+  //     tag: "QA",
+  //     title: "Quality Assurance",
+  //     description:
+  //       "AI-assisted testing to ensure reliability, performance, and flawless product delivery.",
+  //     image:
+  //       "https://media.istockphoto.com/id/2150522257/photo/businessman-holding-and-showing-the-best-quality-assurance-with-five-stars-iso-certification.jpg?s=612x612&w=0&k=20&c=3jwWjI0C1Qn6zIVwb4xNLuqxOk5LI84IkOpcUP18KIQ=",
+  //   },
+  //   {
+  //     tag: "E-commerce",
+  //     title: "E-commerce Development",
+  //     description:
+  //       "Build high-performing online stores with secure integrations.",
+  //     image:
+  //       "https://images.unsplash.com/photo-1664455340023-214c33a9d0bd?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8RS1jb21tZXJjZSUyMERldmVsb3BtZW50fGVufDB8fDB8fHww",
+  //   },
+  //   {
+  //     tag: "Cloud",
+  //     title: "Cloud Computing",
+  //     description:
+  //       "Seamless cloud migration, optimization, and intelligent resource management for peak efficiency.",
+  //     image:
+  //       "https://images.unsplash.com/photo-1667984390527-850f63192709?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Q2xvdWQlMjBDb21wdXRpbmd8ZW58MHx8MHx8fDA%3D",
+  //   },
+  //   {
+  //     tag: "SEO",
+  //     title: "SEO & Digital Marketing",
+  //     description:
+  //       "Data-driven strategies that amplify visibility, engagement, and brand growth across digital channels.",
+  //     image:
+  //       "https://images.unsplash.com/photo-1674027326254-88c960d8e561?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHNlb3xlbnwwfHwwfHx8MA%3D%3D",
+  //   },
+  // ];
 
   const coreServices = [
     {
-      tag: "Mobile App",
-      title: "Mobile App Development",
+      tag: "Staff/Teams",
+      title: "Staff Augmentation & Dedicated Teams",
       description:
-        "Delivering smart, high-performance mobile apps powered with modern features for iOS and Android.",
-      image: "/icons/Mobile-app.png",
-    },
-    {
-      tag: "Web",
-      title: "Web Development",
-      description:
-        "Building secure, fast, SEO-optimized websites designed to elevate digital engagement and brand impact.",
-      image: "/icons/Web-devlop.png",
-    },
-    {
-      tag: "CMS",
-      title: "WordPress & Headless CMS",
-      description:
-        "Flexible, content-focused platforms with headless and cloud-ready CMS architecture.",
-      image: "/icons/wordpress.png",
-    },
-
-    // 🔥 Updated items with images + tags
-    {
-      tag: "UI/UX",
-      title: "UI / UX Design",
-      description:
-        "Designing intuitive, user-first experiences where creativity meets data intelligence.",
+        "Tailored software solutions engineered to align seamlessly with your unique business goals and long-term vision.",
       image:
-        "https://images.unsplash.com/photo-1587440871875-191322ee64b0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHVpJTJGdXglMjBkZXNpZ258ZW58MHx8MHx8fDA%3D",
+        "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8dGVhbXN8ZW58MHx8MHx8fDA%3D",
+      slug: "staff-augmentation",
+      link: ROUTES.STAFFING,
+    },
+    {
+      tag: "Custom",
+      title: "Custom Software Development",
+      description:
+        "Tailored software solutions engineered to align seamlessly with your unique business goals and long-term vision.",
+      image:
+        "https://images.unsplash.com/photo-1560264418-c4445382edbc?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fGN1c3RvbWVyJTIwc2VydmljZXxlbnwwfHwwfHx8MA%3D%3D",
+      slug: "custom-software-development",
     },
     {
       tag: "Cloud",
-      title: "DevOps & Cloud",
+      title: "DevOps & Cloud Solutions",
       description:
-        "Automated CI/CD pipelines, cloud orchestration, and scalable infrastructure for modern systems.",
+        "Robust, scalable cloud infrastructure and seamless migration services for modern enterprises.",
       image:
-        "https://images.unsplash.com/photo-1667372335937-d03be6fb0a9c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZGV2b3BzfGVufDB8fDB8fHww",
+        "https://images.unsplash.com/photo-1667372335962-5fd503a8ae5b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZGV2b3BzfGVufDB8fDB8fHww",
+      slug: "devops-cloud-solutions",
     },
     {
-      tag: "QA",
-      title: "Quality Assurance",
+      tag: "AI / ML",
+      title: "AI & Machine Learning",
       description:
-        "AI-assisted testing to ensure reliability, performance, and flawless product delivery.",
+        "Intelligent systems that automate processes, reveal insights, and drive strategic decisions.",
       image:
-        "https://media.istockphoto.com/id/2150522257/photo/businessman-holding-and-showing-the-best-quality-assurance-with-five-stars-iso-certification.jpg?s=612x612&w=0&k=20&c=3jwWjI0C1Qn6zIVwb4xNLuqxOk5LI84IkOpcUP18KIQ=",
+        "https://images.unsplash.com/photo-1666875753105-c63a6f3bdc86?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZGF0YSUyMHNjaWVuY2V8ZW58MHx8MHx8fDA%3D",
+      slug: "ai-machine-learning",
     },
     {
-      tag: "E-commerce",
-      title: "E-commerce Development",
+      tag: "Security",
+      title: "Cybersecurity",
       description:
-        "Build high-performing online stores with secure integrations.",
+        "End-to-end security solutions that safeguard your infrastructure, data, and applications.",
       image:
-        "https://images.unsplash.com/photo-1664455340023-214c33a9d0bd?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8RS1jb21tZXJjZSUyMERldmVsb3BtZW50fGVufDB8fDB8fHww",
+        "https://images.unsplash.com/photo-1614064548237-096f735f344f?w=500&auto=format&fit=crop&q=60",
+      slug: "cybersecurity",
     },
     {
-      tag: "Cloud",
-      title: "Cloud Computing",
+      tag: "Data",
+      title: "Data Engineering",
       description:
-        "Seamless cloud migration, optimization, and intelligent resource management for peak efficiency.",
+        "Build and manage scalable data pipelines for reliable analytics and insights.",
       image:
-        "https://images.unsplash.com/photo-1667984390527-850f63192709?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Q2xvdWQlMjBDb21wdXRpbmd8ZW58MHx8MHx8fDA%3D",
+        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      slug: "data-engineering",
     },
     {
-      tag: "SEO",
-      title: "SEO & Digital Marketing",
+      tag: "Gen-AI",
+      title: "Generative AI",
       description:
-        "Data-driven strategies that amplify visibility, engagement, and brand growth across digital channels.",
+        "Create intelligent solutions using generative AI for automation and innovation.",
       image:
-        "https://images.unsplash.com/photo-1674027326254-88c960d8e561?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHNlb3xlbnwwfHwwfHx8MA%3D%3D",
+        "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=500&auto=format&fit=crop&q=60",
+      slug: "generative-ai",
+    },
+    {
+      tag: "Digital",
+      title: "Digital Transformation",
+      description:
+        "Transform business operations with modern digital technologies to drive growth.",
+      image:
+        "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500&auto=format&fit=crop&q=60",
+      slug: "digital-transformation",
+    },
+    {
+      tag: "Apps",
+      title: "Web & Mobile Apps Development",
+      description:
+        "Develop high-performance web and mobile applications with exceptional user experiences.",
+      image:
+        "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=500&auto=format&fit=crop&q=60",
+      slug: "web-mobile-apps",
     },
   ];
 
@@ -489,8 +576,8 @@ export default function Services() {
     (index % 2 === 0 ? "left" : "right") as "left" | "right";
 
   return (
-    <div className="min-h-screen bg-white text-slate-800 relative overflow-hidden">
-      <main className="relative z-0">
+    <div className="md:min-h-screen bg-white text-slate-800 relative overflow-hidden">
+      <main className="relative">
         {/* ENHANCED BACKGROUND */}
         <div className="fixed inset-0 bg-gradient-to-br from-red-50/80 via-white to-slate-50/80 -z-10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(239,68,68,0.08),transparent_50%)]" />
@@ -499,14 +586,15 @@ export default function Services() {
         </div>
 
         {/* ===================== HERO SECTION ===================== */}
-        <header className="relative w-full min-h-screen flex flex-col justify-center items-center text-center px-6 pb-10">
+        <header className="relative w-full md:min-h-screen flex flex-col justify-center items-center text-center px-6 pb-10">
           {/* Background glowing circles */}
           <div className="absolute inset-0">
             <Image
               height={1000}
               width={1000}
               src={"/assets/network-bg.jpg"}
-              alt=""
+              alt="network background"
+              fetchPriority="high"
               className="absolute inset-0 h-full w-full object-cover opacity-60"
               loading="lazy"
             />
@@ -546,7 +634,7 @@ export default function Services() {
               );
 
               return (
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-tight pb-4 max-w-5xl">
+                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-tight pb-4 max-w-5xl md:mt-0 mt-14">
                   {renderHeroLine(heroTopText)}
                   {renderHeroLine(
                     heroBottomText,
@@ -601,14 +689,14 @@ export default function Services() {
         </header>
 
         {/* ===================== CORE SERVICES ===================== */}
-        <section className="py-24 bg-gradient-to-b from-white via-slate-50 to-white relative">
+        <section className="md:py-24 py-12 bg-gradient-to-b from-white via-slate-50 to-white relative">
           <div className="absolute inset-0 pointer-events-none">
             <div className="absolute top-0 left-10 h-48 w-48 rounded-full bg-red-100/50 blur-[120px]" />
             <div className="absolute bottom-10 right-6 h-64 w-64 rounded-full bg-orange-100/40 blur-[140px]" />
           </div>
           <div className="max-w-7xl mx-auto px-6 relative">
             <AnimatedSection>
-              <h3 className="text-4xl md:text-5xl font-bold text-center text-slate-900 mb-4">
+              <div className="text-4xl md:text-5xl font-bold text-center text-slate-900 mb-4">
                 Core{" "}
                 <span
                   className="text-transparent bg-clip-text"
@@ -619,14 +707,14 @@ export default function Services() {
                 >
                   Services
                 </span>
-              </h3>
-              <p className="text-center text-slate-600 text-lg max-w-2xl mx-auto mb-16">
-                From idea to launch — we deliver AI-driven, end-to-end digital
+              </div>
+              <p className="text-center text-slate-600 text-lg max-w-2xl mx-auto md:mb-16 mb-8">
+                From idea to launch - we deliver AI-driven, end-to-end digital
                 solutions that scale with your business.
               </p>
             </AnimatedSection>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-8 items-stretch">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 md:gap-y-16 gap-y-8 gap-x-8 items-stretch">
               {coreServices.map((service, i) => (
                 <FeatureCard
                   key={i}
@@ -636,6 +724,8 @@ export default function Services() {
                   image={service.image}
                   delay={i * 0.12}
                   direction={horizontalDirection(i)}
+                  slug={service.slug}
+                  link={service.link}
                 />
               ))}
             </div>

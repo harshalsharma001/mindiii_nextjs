@@ -12,6 +12,7 @@ import "react-phone-input-2/lib/style.css";
 import ValidationSchema, {
   ContactFormValues,
 } from "../../../utils/ValidationSchema";
+import Image from "next/image";
 
 const ContactForm: React.FC = () => {
   // ✅ useForm with typed values
@@ -150,14 +151,14 @@ const ContactForm: React.FC = () => {
     <div className="relative overflow-hidden bg-[radial-gradient(circle_at_bottom,rgba(99,102,241,0.18)_0%,transparent_60%)]">
       <Toaster position="top-center" closeButton richColors theme="light" />
       <section className="container mx-auto px-2 sm:px-6 py-16 relative z-10 bg-[radial-gradient(circle_at_top,rgba(99,102,241,0.18)_0%,transparent_60%)]">
-        <div className="grid lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-2 md:gap-12 gap-4 items-start max-w-6xl mx-auto">
           {/* Left content */}
           <MotionReveal delay={120} effect="slide-left">
-            <div className="text-center mb-12">
+            <div className="text-center md:mb-12 mb-6">
               <h2 className="text-5xl font-bold mb-4">
                 Get In <span className="gradient-text">Touch</span>
               </h2>
-              <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
+              <p className="text-lg text-foreground/70 max-w-2xl mx-auto px-4">
                 Have a project in mind? Tell us about it and we'll reach out to
                 discuss the next steps.
               </p>
@@ -170,10 +171,12 @@ const ContactForm: React.FC = () => {
               viewport={{ once: true }}
               variants={item}
             >
-              <img
+              <Image
                 src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=000000"
                 alt="office"
                 className="absolute inset-0 w-full h-full object-cover brightness-75"
+                height={1000}
+                width={1000}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
@@ -359,6 +362,7 @@ const ContactForm: React.FC = () => {
                       inputClass="react-tel-input__input w-full bg-transparent !border-0 !border-b !border-foreground/30 px-0 py-3 text-base placeholder-foreground/40 focus:outline-none"
                       containerClass="w-full"
                       buttonClass="!bg-transparent !border-0 !border-b !border-foreground/30"
+                      placeholder="Phone Number"
                     />
                   )}
                 />

@@ -19,11 +19,12 @@ const links = [
   { to: ROUTES.HOME, label: "Home", icon: Home },
   { to: ROUTES.SERVICES, label: "Services", icon: Briefcase },
   { to: ROUTES.INDUSTRIES, label: "Industries", icon: Layers },
-  { to: ROUTES.PORTFOLIO, label: "Portfolio", icon: FolderKanban },
+  { to: ROUTES.PORTFOLIO, label: "Solutions", icon: FolderKanban },
+  { to: ROUTES.CAREER, label: "Join The Team", icon: User2 },
   { to: ROUTES.ABOUT_US, label: "About Us", icon: Info },
-  { to: ROUTES.CAREER, label: "Career", icon: User2 },
   { to: ROUTES.BLOG, label: "Blog", icon: Newspaper },
-  { to: ROUTES.STAFFING, label: "Staffing", icon: Briefcase },
+  // { to: ROUTES.STAFFING, label: "Staffing", icon: Briefcase },
+  // { to: ROUTES.DATA_ENGINEERING, label: "Data Engineering", icon: Newspaper },
 ];
 
 const SideNav = () => {
@@ -121,9 +122,9 @@ const SideNav = () => {
             }}
             className="fixed top-4 bottom-4 left-4 z-[49]"
           >
-            <div className="h-full w-[280px] rounded-2xl border border-border bg-background/90 dark:bg-background/80 backdrop-blur-xl shadow-2xl p-4 flex flex-col text-foreground">
+            <div className="overflow-y-auto h-full w-[250px] rounded-2xl border border-border bg-background/90 dark:bg-background/80 backdrop-blur-xl shadow-2xl p-4 flex flex-col text-foreground">
               <div className="px-2 py-1">
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2">
                   {/* <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent grid place-items-center text-white font-bold">
                     M
                   </div> */}
@@ -137,7 +138,7 @@ const SideNav = () => {
                   <div className="text-lg font-semibold">MINDIII</div>
                 </div>
               </div>
-              <div className="mt-4 space-y-1 overflow-y-auto">
+              <div className="mt-4 space-y-1">
                 {links.map((l, i) => (
                   <motion.div
                     key={l.to}

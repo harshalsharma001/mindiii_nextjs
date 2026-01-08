@@ -1,4 +1,5 @@
 import Industries from "../appComponents/industries/Industries";
+import PageLogo from "../appComponents/common/PageLogo";
 
 export const metadata = {
   title:
@@ -9,7 +10,8 @@ export const metadata = {
 
 export default function page() {
   return (
-    <div>
+    <div className="relative">
+      <PageLogo />
       <Industries />
     </div>
   );

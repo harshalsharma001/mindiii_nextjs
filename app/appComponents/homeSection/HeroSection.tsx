@@ -51,7 +51,7 @@ const HeroSection = () => {
       <div className="absolute inset-0 bg-white"></div>
 
       <div className="container relative z-10 px-6 mx-auto">
-        <div className="grid lg:grid-cols-2 gap-16 items-center -mt-12">
+        <div className="grid lg:grid-cols-2 md:gap-16 gap-8 items-center -mt-12">
           <MotionReveal effect="fade-down">
             <div className="space-y-8" data-aos="fade-down">
               <motion.div
@@ -65,14 +65,15 @@ const HeroSection = () => {
                     width={180}
                     height={10}
                     alt="Mindiii Logo"
-                    className="h-[45px] relative"
+                    className="h-[45px] relative transition-transform duration-500 hover:scale-105"
+                    //  className="block "
                   />
                 </div>
 
-                <div className="inline-block px-6 py-3 bg-gray-50 border border-gray-200 rounded-full mb-8 hover:border-primary/40">
+                <div className="inline-block px-6 py-3 bg-gray-50 border border-gray-200 rounded-full mb-4 md:mb-8 hover:border-primary/40 group">
                   <span className="text-primary font-semibold text-sm tracking-wide flex items-center gap-2">
-                    <Sparkles className="animate-spin-slow text-primarys" /> A
-                    Trusted IT Partner
+                    <Sparkles className="animate-spin-slow text-primary group-hover:animate-spin-fast" />{" "}
+                    A Trusted IT Partner
                   </span>
                 </div>
                 <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[1.15] tracking-[-0.02em] mb-6">
@@ -101,7 +102,7 @@ const HeroSection = () => {
               </motion.div>
 
               <motion.p
-                className="text-lg md:text-xl lg:text-2xl text-gray-600 max-w-2xl font-normal leading-[1.7] mb-2 hover:text-gray-800 transition-colors duration-300"
+                className="text-lg md:text-xl lg:text-2xl text-gray-600 max-w-2xl font-normal leading-[1.7] mb-2 hover:text-gray-800 transition-colors duration-300 !mt-0"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
@@ -112,7 +113,7 @@ const HeroSection = () => {
               </motion.p>
 
               <motion.div
-                className="flex flex-col sm:flex-row gap-4 pt-4"
+                className="flex flex-col sm:flex-row gap-4 md:pt-4 pt-0"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.4 }}

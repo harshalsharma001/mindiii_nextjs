@@ -1,4 +1,5 @@
 import Blogs from "../appComponents/blogs/Blogs";
+import PageLogo from "../appComponents/common/PageLogo";
 
 export const metadata = {
   title: "Blog - Tech Insights, Trends & Development Guides | MINDIII",
@@ -8,7 +9,8 @@ export const metadata = {
 
 export default function page() {
   return (
-    <div>
+    <div className="relative">
+      <PageLogo />
       <Blogs />
     </div>
   );

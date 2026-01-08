@@ -9,4 +9,5 @@ export const ROUTES = {
   BLOG: "/blog",
   CONTACT_US: "/contact-us",
   STAFFING: "/staffing",
+  DATA_ENGINEERING: "/data-engineering-services",
 };
