@@ -3,6 +3,7 @@ import { Users, Target, Award, Lightbulb } from "lucide-react";
 import MotionReveal from "../animated/MotionReveal";
 import { motion, useInView } from "framer-motion";
 import Image from "next/image";
+import { TECH_RECORDS } from "@/utils/constants";
 // import teamWork from "@/assets/team-work.jpg";
 
 const valuesData = [
@@ -91,7 +92,11 @@ const AboutUs = () => {
               </p>
 
               <div className="grid sm:grid-cols-3 gap-6 pt-2">
-                <StatCard label="Expert Team" target={60} suffix="+" />
+                <StatCard
+                  label="Expert Team"
+                  target={TECH_RECORDS.TEAM_SIZE}
+                  suffix="+"
+                />
                 <StatCard label="Client Satisfaction" target={92} suffix="%" />
                 <StatCard label="Projects Delivered" target={200} suffix="+" />
               </div>
@@ -214,7 +219,7 @@ const ValueNetwork = () => {
         { from: "excellence", to: "mission" },
       ],
     }),
-    []
+    [],
   );
 
   const nodeMap = useMemo(() => {

@@ -11,3 +11,7 @@ export const ROUTES = {
   STAFFING: "/staffing",
   DATA_ENGINEERING: "/data-engineering-services",
 };
+
+export const TECH_RECORDS = {
+  TEAM_SIZE: 100,
+};

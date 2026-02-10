@@ -23,12 +23,13 @@ import { useRouter } from "next/navigation";
 
 const services = [
   {
-    icon: Code,
-    title: "Custom Software Development",
+    icon: DatabaseZap,
+    title: "Data Engineering",
     description:
-      "Tailored software solutions engineered to align seamlessly with your unique business goals and long-term vision.",
+      "Build and manage scalable data pipelines that ensure reliable data flow, accurate analytics, and actionable business insights.",
     image: null,
-    slug: "custom-software-development",
+    link: ROUTES.DATA_ENGINEERING,
+    slug: "data-engineering",
   },
   {
     icon: Cloud,
@@ -57,13 +58,12 @@ const services = [
     slug: "cybersecurity",
   },
   {
-    icon: DatabaseZap,
-    title: "Data Engineering",
+    icon: Code,
+    title: "Custom Software Development",
     description:
-      "Build and manage scalable data pipelines for reliable analytics and insights.",
+      "Tailored software solutions engineered to align seamlessly with your unique business goals.",
     image: null,
-    link: ROUTES.DATA_ENGINEERING,
-    slug: "data-engineering",
+    slug: "custom-software-development",
   },
   {
     icon: BrainCircuit,
