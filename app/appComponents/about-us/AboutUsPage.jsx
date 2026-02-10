@@ -7,6 +7,7 @@ import { IoArrowDownCircleOutline } from "react-icons/io5";
 import { ROUTES } from "@/utils/constants";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { TECH_RECORDS } from "@/utils/constants";
 
 const AnimatedCounter = ({ target, label, suffix }) => {
   const [count, setCount] = React.useState(0);
@@ -158,7 +159,11 @@ const AboutUsPage = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 bg-white/5  backdrop-blurs rounded-2xl p-8 border border-white/10"
             >
-              <AnimatedCounter target={60} label="Team Members" suffix="+" />
+              <AnimatedCounter
+                target={TECH_RECORDS.TEAM_SIZE}
+                label="Team Members"
+                suffix="+"
+              />
               <AnimatedCounter
                 target={10}
                 label="Year in the Market"

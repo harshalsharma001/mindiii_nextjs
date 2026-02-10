@@ -1,7 +1,7 @@
 import { ArrowRight, Sparkles } from "lucide-react";
 import MotionReveal from "../animated/MotionReveal";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ROUTES } from "@/utils/constants";
+import { ROUTES, TECH_RECORDS } from "@/utils/constants";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
@@ -281,7 +281,7 @@ const HeroSection = () => {
                     backgroundClip: "text",
                   }}
                 >
-                  60+
+                  {TECH_RECORDS.TEAM_SIZE}+
                 </div>
               </div>
               <div className="text-sm md:text-base text-gray-600 font-medium leading-relaxed">
