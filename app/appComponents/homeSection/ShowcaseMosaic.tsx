@@ -12,47 +12,62 @@ import MotionReveal from "../animated/MotionReveal";
 
 const tiles = [
   {
-    src: "/assets/hero-tech.jpg",
-    title: "Web & Mobile App",
-    subtitle: "Modern, scalable digital experiences",
+    src: "https://images.unsplash.com/photo-1581091215367-9b6c00b3035a?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGRpZ2l0YWwlMjBlbmdpbmVlcmluZ3xlbnwwfHwwfHx8MA%3D%3D",
+    title: "Digital Engineering",
+    subtitle: "Next-gen product architecture & platform modernization",
     description:
-      "We build responsive websites and feature-rich mobile apps tailored for performance and user engagement.",
+      "We design and engineer scalable digital platforms using microservices, headless architecture, and cloud-native technologies to accelerate innovation and deliver seamless omnichannel experiences.",
   },
   {
     src: "/assets/cloud-infrastructure.jpg",
-    title: "Cloud",
-    subtitle: "Secure, scalable cloud infrastructure",
+    title: "DevOps & Cloud Solutions",
+    subtitle: "Cloud-native transformation & automated delivery pipelines",
     description:
-      "From cloud migration to DevOps automation, we create secure, efficient cloud ecosystems.",
+      "We implement secure multi-cloud architectures, CI/CD automation, container orchestration, and infrastructure as code (IaC) to optimize reliability, scalability, and deployment velocity.",
   },
   {
     src: "/assets/ai-ml.jpg",
     title: "AI/ML",
-    subtitle: "Smart automation and data-driven insights",
+    subtitle: "Intelligent systems powered by predictive analytics",
     description:
-      "We develop intelligent AI/ML models that optimize workflows and unlock real-time insights.",
+      "We build advanced AI/ML solutions leveraging deep learning, NLP, computer vision, and MLOps to enable real-time decision-making, automation, and business intelligence at scale.",
   },
   {
-    src: "/assets/security.jpg",
-    title: "Security",
-    subtitle: "Advanced protection for your ecosystem",
+    src: "https://images.unsplash.com/photo-1588600878108-578307a3cc9d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGRhdGF8ZW58MHx8MHx8fDA%3D",
+    title: "Data Engineering",
+    subtitle: "Modern data platforms & real-time analytics pipelines",
     description:
-      "We safeguard your digital assets with advanced cybersecurity practices and continuous monitoring.",
+      "We architect robust data lakes, ETL/ELT pipelines, and streaming frameworks that ensure data integrity, governance, and actionable insights across enterprise ecosystems.",
   },
   {
-    src: "/assets/team-work.jpg",
-    title: "Team",
-    subtitle: "Collaborative experts driving success",
+    src: "/assets/hero-tech.jpg",
+    title: "Web & Mobile Apps",
+    subtitle: "High-performance cross-platform applications",
     description:
-      "Our expert team works closely with you to deliver solutions that align with your goals and vision.",
+      "We develop scalable web and mobile applications using modern frameworks, API-first architecture, and performance optimization strategies to deliver secure and engaging user experiences.",
   },
   {
-    src: "/assets/network-bg.jpg",
-    title: "Networking",
-    subtitle: "High-performance connectivity solutions",
+    src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dGVhbXxlbnwwfHwwfHx8MA%3D%3D",
+    title: "Dedicated Team",
+    subtitle: "Strategic technology partners aligned with your vision",
     description:
-      "We build fast, reliable networking solutions that ensure seamless communication and uptime.",
+      "Our cross-functional experts integrate seamlessly with your organization, providing agile delivery, transparent collaboration, and continuous innovation to drive measurable business outcomes.",
   },
+  // {
+  //   src: "/assets/security.jpg",
+  //   title: "Security",
+  //   subtitle: "Advanced protection for your ecosystem",
+  //   description:
+  //     "We safeguard your digital assets with advanced cybersecurity practices and continuous monitoring.",
+  // },
+
+  // {
+  //   src: "/assets/network-bg.jpg",
+  //   title: "Networking",
+  //   subtitle: "High-performance connectivity solutions",
+  //   description:
+  //     "We build fast, reliable networking solutions that ensure seamless communication and uptime.",
+  // },
 ];
 
 const ShowcaseMosaic = () => {
@@ -81,7 +96,7 @@ const ShowcaseMosaic = () => {
         <MotionReveal effect="fade-down">
           <div className="text-center md:mb-16 mb-4 group">
             <h2 className="text-5xl md:text-6xl font-bold mb-4 ">
-              Explore Our <span className="gradient-text">Work</span>
+              Explore Our <span className="gradient-text">Services</span>
             </h2>
             <p className="text-foreground/70 text-lg max-w-2xl mx-auto group-hover:text-foreground transition-colors">
               Dive into six dynamic domains where creativity meets technology to
