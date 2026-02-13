@@ -26,18 +26,11 @@ const services = [
     icon: DatabaseZap,
     title: "Data Engineering",
     description:
-      "Build and manage scalable data pipelines that ensure reliable data flow, accurate analytics, and actionable business insights.",
-    image: null,
+      "Build and manage scalable data pipelines that ensure reliable data flow and actionable business insights.",
+    image:
+      "https://images.unsplash.com/photo-1588600878108-578307a3cc9d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGRhdGF8ZW58MHx8MHx8fDA%3D",
     link: ROUTES.DATA_ENGINEERING,
     slug: "data-engineering",
-  },
-  {
-    icon: Cloud,
-    title: "DevOps & Cloud Solutions",
-    description:
-      "Robust, scalable cloud infrastructure and seamless migration services for modern enterprises.",
-    image: "/assets/cloud-infrastructure.jpg",
-    slug: "devops-cloud-solutions",
   },
   {
     icon: Brain,
@@ -49,13 +42,22 @@ const services = [
     slug: "ai-machine-learning",
   },
   {
-    icon: Lock,
-    title: "Cybersecurity",
+    icon: BrainCircuit,
+    title: "Generative AI",
     description:
-      "End-to-end security solutions that safeguard your infrastructure, data, and applications.",
+      "Create intelligent and advanced solutions using generative AI for automation and innovation.",
     image:
-      "https://images.unsplash.com/photo-1614064548237-096f735f344f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y3liZXIlMjBzZWN1cml0eXxlbnwwfHwwfHx8MA%3D%3D",
-    slug: "cybersecurity",
+      "https://images.unsplash.com/photo-1674027444485-cec3da58eef4?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Z2VuZXJhdGl2ZSUyMGFpfGVufDB8fDB8fHww",
+    slug: "generative-ai",
+  },
+  {
+    icon: QrCode,
+    title: "Digital Engineering",
+    description:
+      "Transform all your business operations with modern and advanced digital technologies.",
+    image:
+      "https://images.unsplash.com/photo-1581091215367-9b6c00b3035a?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fGRpZ2l0YWwlMjBlbmdpbmVlcmluZ3xlbnwwfHwwfHx8MA%3D%3D",
+    slug: "digital-transformation",
   },
   {
     icon: Code,
@@ -66,28 +68,31 @@ const services = [
     slug: "custom-software-development",
   },
   {
-    icon: BrainCircuit,
-    title: "Generative AI",
-    description:
-      "Create intelligent solutions using generative AI for automation and innovation.",
-    image: null,
-    slug: "generative-ai",
-  },
-  {
-    icon: QrCode,
-    title: "Digital Transformation",
-    description:
-      "Transform business operations with modern digital technologies.",
-    image: null,
-    slug: "digital-transformation",
-  },
-  {
     icon: CodeXml,
-    title: "Web & Mobile Apps Development",
+    title: "Apps Development",
     description:
       "Develop high-performance web and mobile applications with great UX.",
     image: null,
     slug: "web-mobile-apps",
+  },
+  {
+    icon: Cloud,
+    title: "DevOps & Cloud Solutions",
+    description:
+      "Robust, scalable cloud infrastructure and seamless migration services for modern enterprises.",
+    // image: "/assets/cloud-infrastructure.jpg",
+    slug: "devops-cloud-solutions",
+  },
+
+  {
+    icon: Lock,
+    title: "Cyber Security",
+    description:
+      "Comprehensive end-to-end security solutions that safeguard your infrastructure, data, and applications from cyber threats.",
+
+    // image:
+    //   "https://images.unsplash.com/photo-1614064548237-096f735f344f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y3liZXIlMjBzZWN1cml0eXxlbnwwfHwwfHx8MA%3D%3D",
+    slug: "cybersecurity",
   },
 ];
 
