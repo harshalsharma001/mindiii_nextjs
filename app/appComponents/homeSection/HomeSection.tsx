@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import AOS from "aos";
-import LogoIntro from "@/app/appComponents/homeSection/LogoIntro";
+// import LogoIntro from "@/app/appComponents/homeSection/LogoIntro";
 import HeroSection from "./HeroSection";
 import ServicesPreview from "./ServicesPreview";
 import AboutUs from "@/app/appComponents/homeSection/AboutUs";
@@ -11,6 +11,8 @@ import CustomCursor from "@/app/appComponents/homeSection/CustomCursor";
 import CinematicVideoSection from "@/app/appComponents/homeSection/CinematicVideoSection";
 import ShowcaseMosaic from "@/app/appComponents/homeSection/ShowcaseMosaic";
 import TechStackSlider from "@/app/appComponents/homeSection/TechStackSlider";
+import ServiceIcons from "@/app/appComponents/homeSection/ServiceIcons";
+import Engagements from "@/app/appComponents/homeSection/Engagements";
 
 const HomeSection = () => {
   const [showIntro, setShowIntro] = useState(true);
@@ -26,7 +28,7 @@ const HomeSection = () => {
     <>
       {/* {showIntro && <LogoIntro onComplete={() => setShowIntro(false)} />}
       {!showIntro && ( */}
-      <div className="min-h-screen w-full overflow-x-hidden">
+      <div className="min-h-screen w-full overflow-x-hidden relative">
         <LiquidBackground />
         <CustomCursor />
         <TechStackSlider />
@@ -34,9 +36,11 @@ const HomeSection = () => {
         <main className="w-full relative">
           <HeroSection />
           <ServicesPreview />
-          <CinematicVideoSection />
+          {/* <CinematicVideoSection /> */}
+          <Engagements />
           <ShowcaseMosaic />
           <AboutUs />
+          <ServiceIcons />
         </main>
       </div>
       {/* )} */}

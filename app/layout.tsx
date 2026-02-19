@@ -1,4 +1,3 @@
-import { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import CommonLayout from "@/app/appComponents/common/CommonLayout";
@@ -13,10 +12,44 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "MINDIII - A Trusted IT Partner",
+export const metadata = {
+  metadataBase: new URL("https://www.mindiii.com"),
+
+  title: {
+    default:
+      "Home - Web & Mobile App Development Company in India | IT Solution | Digital Transformation | MINDIII",
+    template: "%s",
+  },
+
   description:
-    "Transform your business with cutting-edge technology. MINDIII delivers innovative IT solutions from cloud infrastructure to AI-powered applications.",
+    "MINDIII is a leading Web and Mobile App Development Company in India, providing cutting-edge IT solutions and digital transformation services.",
+
+  openGraph: {
+    type: "website",
+    siteName: "MINDIII",
+    title:
+      "Home – Web & Mobile App Development Company in India | IT Solution | Digital Transformation | MINDIII",
+    description:
+      "MINDIII is a leading Web and Mobile App Development Company in India, providing cutting-edge IT solutions and digital transformation services.",
+    url: "https://www.mindiii.com",
+    images: [
+      {
+        url: "/icons/Mindiii_icon.png",
+        width: 1200,
+        height: 630,
+        alt: "MINDIII - Web & Mobile App Development Company",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Home – Web & Mobile App Development Company in India | IT Solution | Digital Transformation | MINDIII",
+    description:
+      "MINDIII is a leading Web & Mobile App Development Company in India, providing cutting-edge IT solutions and digital transformation services.",
+    images: ["/icons/Mindiii_icon.png"],
+  },
 };
 
 export default function RootLayout({

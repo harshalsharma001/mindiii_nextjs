@@ -3,6 +3,7 @@ import { Users, Target, Award, Lightbulb } from "lucide-react";
 import MotionReveal from "../animated/MotionReveal";
 import { motion, useInView } from "framer-motion";
 import Image from "next/image";
+import { TECH_RECORDS } from "@/utils/constants";
 // import teamWork from "@/assets/team-work.jpg";
 
 const valuesData = [
@@ -11,7 +12,7 @@ const valuesData = [
     icon: Target,
     title: "Our Mission",
     description:
-      "Empowering businesses with innovative, future-ready technology solutions that accelerate digital growth.",
+      "Empowering businesses with AI-driven, future-ready technology solutions that accelerate digital growth and innovation.",
   },
   {
     id: "innovation",
@@ -38,7 +39,7 @@ const valuesData = [
 
 const AboutUs = () => {
   return (
-    <section className="py-16 md:py-24 bg-background relative overflow-hidden min-h-[800px]">
+    <section className="py-8 md:py-24 bg-background relative overflow-hidden min-h-[800px]">
       {/* Background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 -left-40 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
@@ -47,19 +48,20 @@ const AboutUs = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <MotionReveal effect="fade-down">
-          <div className="text-center mb-16">
-            <h2 className="text-5xl md:text-6xl font-bold mb-6 gradient-text">
-              About MINDIII
+          <div className="text-center md:mb-16 mb-8 group">
+            <h2 className="text-5xl md:text-6xl font-bold mb-6">
+              About <span className="gradient-text">MINDIII</span>
             </h2>
-            <p className="text-xl text-foreground/70 max-w-4xl mx-auto">
-              We are a team of passionate innovators dedicated to transforming
-              businesses through cutting-edge technology solutions that deliver
-              real impact and long-term value.
+            <p className="text-xl text-foreground/70 max-w-4xl mx-auto group-hover:text-foreground">
+              At MINDIII, we blend human creativity with AI intelligence to
+              redefine what’s possible. We build smarter digital ecosystems that
+              help businesses move faster, innovate deeper, and operate with
+              precision.
             </p>
           </div>
         </MotionReveal>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-center mb-20">
+        <div className="grid lg:grid-cols-2 gap-16 items-center mb-20 group">
           <MotionReveal effect="slide-left" delay={200}>
             <div className="rounded-2xl overflow-hidden shadow-card reveal-fill">
               <Image
@@ -67,32 +69,36 @@ const AboutUs = () => {
                 height={1000}
                 src={"/assets/team-work.jpg"}
                 alt="Team collaboration"
-                className="w-full h-[500px] object-cover"
+                className="w-full h-[450px] object-cover group-hover:scale-105 transition-transform duration-500"
               />
             </div>
           </MotionReveal>
 
           <MotionReveal effect="slide-right" delay={400}>
             <div className="space-y-8">
-              <h3 className="text-4xl font-bold">
-                Transforming Ideas Into Reality
+              <h3 className="text-4xl font-bold group-hover:text-primary text-center">
+                Transforming Ideas into Intelligent Realities
               </h3>
-              <p className="text-lg text-foreground/70 leading-relaxed">
+              <p className="text-lg text-foreground/70 leading-relaxed group-hover:text-foreground/90">
                 Founded with a vision to bridge the gap between technology and
                 business, MINDIII has evolved into a trusted partner for
                 organizations pursuing meaningful digital transformation.
               </p>
-              <p className="text-lg text-foreground/70 leading-relaxed">
-                Our team blends deep expertise in software development, cloud
-                engineering, AI/ML, and cybersecurity to deliver end-to-end
-                solutions that accelerate growth, enhance efficiency, and
-                inspire innovation.
+              <p className="text-lg text-foreground/70 leading-relaxed group-hover:text-foreground/90">
+                With advanced capabilities across AI, cloud, automation, product
+                engineering, and cybersecurity, Our Team design adaptive
+                solutions that evolve with your business - delivering measurable
+                impact and long-term value.
               </p>
 
-              <div className="grid grid-cols-3 gap-6 pt-2">
-                <StatCard label="Projects Delivered" target={200} suffix="+" />
-                <StatCard label="Expert Team" target={60} suffix="+" />
+              <div className="grid sm:grid-cols-3 gap-6 pt-2">
+                <StatCard
+                  label="Expert Team"
+                  target={TECH_RECORDS.TEAM_SIZE}
+                  suffix="+"
+                />
                 <StatCard label="Client Satisfaction" target={92} suffix="%" />
+                <StatCard label="Projects Delivered" target={200} suffix="+" />
               </div>
             </div>
           </MotionReveal>
@@ -104,7 +110,7 @@ const AboutUs = () => {
           {valuesData.map((value) => (
             <motion.div
               key={value.id}
-              className="rounded-2xl border border-border/60 bg-card p-8 shadow-lg"
+              className="rounded-2xl border border-border/60 bg-card p-8"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
@@ -162,7 +168,7 @@ function StatCard({
   return (
     <motion.div
       ref={ref}
-      className="relative bg-card rounded-2xl border border-border/60 p-6 text-center overflow-hidden"
+      className="relative bg-card rounded-2xl border border-border/60 p-4 text-center overflow-hidden"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-120px" }}
@@ -170,7 +176,7 @@ function StatCard({
       animate={done ? { boxShadow: "0 0 24px rgba(249, 21, 63, 0.35)" } : {}}
     >
       <motion.div
-        className="text-4xl font-extrabold mb-2"
+        className="text-3xl font-extrabold mb-2"
         style={{
           background:
             "linear-gradient(135deg, rgb(249, 21, 63), rgb(255, 51, 88))",
@@ -184,7 +190,9 @@ function StatCard({
         {count}
         {suffix}
       </motion.div>
-      <div className="text-foreground/60 text-xs md:text-sm">{label}</div>
+      <div className="text-foreground/60 text-xs md:text-sm group-hover:text-foreground">
+        {label}
+      </div>
     </motion.div>
   );
 }
@@ -201,9 +209,9 @@ const ValueNetwork = () => {
       height: 600,
       nodes: [
         { id: "mission", x: 2, y: 18 },
-        { id: "innovation", x: 25, y: 60 },
-        { id: "collaboration", x: 50, y: 12 },
-        { id: "excellence", x: 48, y: 68 },
+        { id: "innovation", x: 26, y: 60 },
+        { id: "collaboration", x: 55, y: 8 },
+        { id: "excellence", x: 50, y: 68 },
       ],
       connections: [
         { from: "innovation", to: "mission" },
@@ -211,14 +219,14 @@ const ValueNetwork = () => {
         { from: "excellence", to: "mission" },
       ],
     }),
-    []
+    [],
   );
 
   const nodeMap = useMemo(() => {
     const map = new Map<string, { x: number; y: number }>();
     layout.nodes.forEach((n) => {
       map.set(n.id, {
-        x: (n.x / 100) * layout.width,
+        x: (n.x / 80) * layout.width,
         y: (n.y / 100) * layout.height,
       });
     });
@@ -240,7 +248,7 @@ const ValueNetwork = () => {
   }, [layout.connections, nodeMap]);
 
   return (
-    <div className="hidden lg:block">
+    <div className="hidden lg:block mb-8">
       <div
         ref={containerRef}
         className="relative h-[560px] max-w mt-2"
@@ -393,7 +401,7 @@ function NodeCard({
             <Icon className="w-7 h-7 text-white" />
           </motion.div>
           <div>
-            <h3 className="text-2xl font-bold mb-2 text-gray-800">
+            <h3 className="text-2xl font-bold mb-2 text-gray-800 group-hover:text-primary">
               {value.title}
             </h3>
             <p className="text-sm text-gray-700 leading-relaxed">

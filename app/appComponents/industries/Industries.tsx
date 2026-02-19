@@ -181,7 +181,7 @@ const Industries = () => {
     <div className="relative min-h-screen bg-background text-foreground">
       <main className="relative z-0">
         {/* Hero */}
-        <section className="relative overflow-hidden pt-32 pb-24 min-h-[100vh]">
+        <section className="relative overflow-hidden md:pt-32 pt-16 pb-24 min-h-[100vh]">
           <div className="absolute inset-0">
             <Image
               height={1000}
@@ -275,7 +275,7 @@ const Industries = () => {
         </section>
 
         {/* Spotlights - Scroll stack */}
-        <section className="relative bg-background py-24">
+        <section className="relative bg-background md:py-24 py-6">
           <div className="container mx-auto px-6">
             {/* <ScrollReveal className="mx-auto mb-12 max-w-3xl text-center space-y-5">
               <h2 className="text-3xl font-semibold md:text-4xl">Scroll the stack</h2>
@@ -298,9 +298,9 @@ const Industries = () => {
                       <span className="scroll-stack-card-tag">
                         {spotlight.tag}
                       </span>
-                      <h3 className="scroll-stack-card-title">
+                      <div className="scroll-stack-card-title">
                         {spotlight.title}
-                      </h3>
+                      </div>
                       <p className="scroll-stack-card-description">
                         {spotlight.description}
                       </p>
@@ -333,7 +333,7 @@ const Industries = () => {
         </section>
 
         {/* CTA */}
-        <section className="relative overflow-hidden py-24">
+        <section className="relative overflow-hidden md:py-20 py-6">
           <div className="container relative mx-auto px-6">
             <ScrollReveal className="relative overflow-hidden rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/90 via-rose-500 to-orange-400 px-10 py-16 text-white shadow-[0_25px_60px_-20px_rgba(248,23,60,0.55)]">
               <div className="absolute -left-32 top-1/2 hidden h-72 w-72 -translate-y-1/2 rounded-full bg-white/20 blur-3xl lg:block" />
@@ -343,9 +343,9 @@ const Industries = () => {
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.4em]">
                     Let&apos;s build the next
                   </span>
-                  <h2 className="text-3xl font-semibold md:text-4xl lg:text-5xl">
+                  <div className="text-3xl font-semibold md:text-4xl lg:text-5xl">
                     Bring your next industry breakthrough to market faster.
-                  </h2>
+                  </div>
                   <p className="text-white/80">
                     Co-create with product strategists, experience designers,
                     and platform engineers who understand your operating

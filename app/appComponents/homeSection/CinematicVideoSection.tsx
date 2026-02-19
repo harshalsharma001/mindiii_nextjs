@@ -44,7 +44,7 @@ const CinematicVideoSection = () => {
             <video
               className="w-full h-full object-cover"
               // src="http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
-              src="https://web.mindiii.com/wp-content/uploads/2025/10/Intro.2.mp4"
+              src="https://web.mindiii.com/wp-content/uploads/2025/11/Intro.2.mp4"
               autoPlay
               muted
               loop

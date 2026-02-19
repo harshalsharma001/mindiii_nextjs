@@ -13,16 +13,18 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { ROUTES } from "@/utils/constants";
+import Image from "next/image";
 
 const links = [
   { to: ROUTES.HOME, label: "Home", icon: Home },
   { to: ROUTES.SERVICES, label: "Services", icon: Briefcase },
   { to: ROUTES.INDUSTRIES, label: "Industries", icon: Layers },
-  { to: ROUTES.PORTFOLIO, label: "Portfolio", icon: FolderKanban },
+  { to: ROUTES.PORTFOLIO, label: "Solutions", icon: FolderKanban },
+  { to: ROUTES.CAREER, label: "Join The Team", icon: User2 },
   { to: ROUTES.ABOUT_US, label: "About Us", icon: Info },
-  { to: ROUTES.CAREER, label: "Career", icon: User2 },
   { to: ROUTES.BLOG, label: "Blog", icon: Newspaper },
-  { to: ROUTES.STAFFING, label: "Staffing", icon: Briefcase },
+  // { to: ROUTES.STAFFING, label: "Staffing", icon: Briefcase },
+  // { to: ROUTES.DATA_ENGINEERING, label: "Data Engineering", icon: Newspaper },
 ];
 
 const SideNav = () => {
@@ -84,23 +86,25 @@ const SideNav = () => {
       </AnimatePresence>
 
       {/* Left-side trigger */}
-      <div className="fixed top-1/2 -translate-y-1/2 left-4 z-50">
-        <button
-          ref={triggerRef}
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((v) => !v)}
-          className="w-12 h-12 rounded-xl bg-white dark:bg-black/20 backdrop-blur-md border border-border shadow-lg grid place-items-center hover:scale-[1.03] transition hover:text-primary text-black"
-        >
-          <motion.div
-            key={open ? "close" : "open"}
-            initial={{ rotate: -90, scale: 0.8, opacity: 0 }}
-            animate={{ rotate: 0, scale: 1, opacity: 1 }}
-            exit={{ rotate: 90, scale: 0.8, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 260, damping: 20 }}
+      <div className="fixed top-[40%] -translate-y-1/2 left-4 z-50">
+        {!open && (
+          <button
+            ref={triggerRef}
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+            className="w-12 h-12 rounded-xl bg-white dark:bg-black/20 backdrop-blur-md border border-border shadow-lg grid place-items-center hover:scale-[1.03] transition hover:text-primary text-black"
           >
-            <BriefcaseBusiness size={20} />
-          </motion.div>
-        </button>
+            <motion.div
+              key={open ? "close" : "open"}
+              initial={{ rotate: -90, scale: 0.8, opacity: 0 }}
+              animate={{ rotate: 0, scale: 1, opacity: 1 }}
+              exit={{ rotate: 90, scale: 0.8, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 260, damping: 20 }}
+            >
+              <BriefcaseBusiness size={20} />
+            </motion.div>
+          </button>
+        )}
       </div>
 
       {/* Slide-in panel */}
@@ -118,16 +122,23 @@ const SideNav = () => {
             }}
             className="fixed top-4 bottom-4 left-4 z-[49]"
           >
-            <div className="h-full w-[280px] rounded-2xl border border-border bg-background/90 dark:bg-background/80 backdrop-blur-xl shadow-2xl p-4 flex flex-col text-foreground">
+            <div className="overflow-y-auto h-full w-[250px] rounded-2xl border border-border bg-background/90 dark:bg-background/80 backdrop-blur-xl shadow-2xl p-4 flex flex-col text-foreground">
               <div className="px-2 py-1">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent grid place-items-center text-white font-bold">
+                <div className="flex items-center gap-2">
+                  {/* <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent grid place-items-center text-white font-bold">
                     M
-                  </div>
+                  </div> */}
+                  <Image
+                    src="/icons/Mindiii_icon.png"
+                    width={100}
+                    height={100}
+                    alt="MINDIII Logo"
+                    className="w-10 h-10 rounded-full"
+                  />
                   <div className="text-lg font-semibold">MINDIII</div>
                 </div>
               </div>
-              <div className="mt-4 space-y-1 overflow-y-auto">
+              <div className="mt-4 space-y-1">
                 {links.map((l, i) => (
                   <motion.div
                     key={l.to}

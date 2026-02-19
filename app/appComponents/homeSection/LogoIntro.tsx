@@ -7,17 +7,19 @@ interface LogoIntroProps {
 
 const LogoIntro = ({ onComplete }: LogoIntroProps) => {
   const [isVisible, setIsVisible] = useState(true);
-  const [phase, setPhase] = useState<"enter" | "highlight" | "rings" | "exit">("enter");
+  const [phase, setPhase] = useState<"enter" | "highlight" | "rings" | "exit">(
+    "enter"
+  );
 
   useEffect(() => {
     const timers = [
-      setTimeout(() => setPhase("highlight"), 1000),
-      setTimeout(() => setPhase("rings"), 2500),
-      setTimeout(() => setPhase("exit"), 4000),
+      setTimeout(() => setPhase("highlight"), 500),
+      setTimeout(() => setPhase("rings"), 1250),
+      setTimeout(() => setPhase("exit"), 2000),
       setTimeout(() => {
         setIsVisible(false);
-        setTimeout(onComplete, 500);
-      }, 4500),
+        setTimeout(onComplete, 250);
+      }, 2250),
     ];
 
     return () => timers.forEach(clearTimeout);
@@ -39,23 +41,65 @@ const LogoIntro = ({ onComplete }: LogoIntroProps) => {
         {/* Main Logo Circle with Rings */}
         <div className="relative w-64 h-64 mx-auto mb-8">
           {/* SVG Container for Rings */}
-          <svg 
-            className="absolute inset-0 w-full h-full" 
+          <svg
+            className="absolute inset-0 w-full h-full"
             viewBox="0 0 400 400"
             style={{ overflow: "visible" }}
           >
             <defs>
-              <linearGradient id="ringGradient1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="hsl(349, 95%, 53%)" stopOpacity="0.8" />
-                <stop offset="100%" stopColor="hsl(349, 100%, 60%)" stopOpacity="0.4" />
+              <linearGradient
+                id="ringGradient1"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop
+                  offset="0%"
+                  stopColor="hsl(349, 95%, 53%)"
+                  stopOpacity="0.8"
+                />
+                <stop
+                  offset="100%"
+                  stopColor="hsl(349, 100%, 60%)"
+                  stopOpacity="0.4"
+                />
               </linearGradient>
-              <linearGradient id="ringGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="hsl(220, 50%, 60%)" stopOpacity="0.6" />
-                <stop offset="100%" stopColor="hsl(349, 95%, 53%)" stopOpacity="0.3" />
+              <linearGradient
+                id="ringGradient2"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop
+                  offset="0%"
+                  stopColor="hsl(220, 50%, 60%)"
+                  stopOpacity="0.6"
+                />
+                <stop
+                  offset="100%"
+                  stopColor="hsl(349, 95%, 53%)"
+                  stopOpacity="0.3"
+                />
               </linearGradient>
-              <linearGradient id="ringGradient3" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="hsl(349, 100%, 60%)" stopOpacity="0.5" />
-                <stop offset="100%" stopColor="hsl(220, 50%, 60%)" stopOpacity="0.2" />
+              <linearGradient
+                id="ringGradient3"
+                x1="0%"
+                y1="0%"
+                x2="100%"
+                y2="100%"
+              >
+                <stop
+                  offset="0%"
+                  stopColor="hsl(349, 100%, 60%)"
+                  stopOpacity="0.5"
+                />
+                <stop
+                  offset="100%"
+                  stopColor="hsl(220, 50%, 60%)"
+                  stopOpacity="0.2"
+                />
               </linearGradient>
             </defs>
 
@@ -74,7 +118,7 @@ const LogoIntro = ({ onComplete }: LogoIntroProps) => {
                     initial={{ pathLength: 0, opacity: 0 }}
                     animate={{ pathLength: 1, opacity: 0.7 }}
                     exit={{ opacity: 0, scale: 1.1 }}
-                    transition={{ duration: 1.2, ease: "easeOut" }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
                   />
                   {/* Middle Ring */}
                   <motion.circle
@@ -87,7 +131,7 @@ const LogoIntro = ({ onComplete }: LogoIntroProps) => {
                     initial={{ pathLength: 0, opacity: 0 }}
                     animate={{ pathLength: 1, opacity: 0.5 }}
                     exit={{ opacity: 0, scale: 1.1 }}
-                    transition={{ duration: 1.4, delay: 0.3, ease: "easeOut" }}
+                    transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
                   />
                   {/* Inner Ring */}
                   <motion.circle
@@ -100,7 +144,7 @@ const LogoIntro = ({ onComplete }: LogoIntroProps) => {
                     initial={{ pathLength: 0, opacity: 0 }}
                     animate={{ pathLength: 1, opacity: 0.4 }}
                     exit={{ opacity: 0, scale: 1.1 }}
-                    transition={{ duration: 1.6, delay: 0.6, ease: "easeOut" }}
+                    transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
                   />
 
                   {/* Connecting lines from center to rings */}
@@ -110,7 +154,7 @@ const LogoIntro = ({ onComplete }: LogoIntroProps) => {
                     const y1 = 200 + Math.sin(rad) * 80;
                     const x2 = 200 + Math.cos(rad) * 140;
                     const y2 = 200 + Math.sin(rad) * 140;
-                    
+
                     return (
                       <motion.line
                         key={idx}
@@ -124,7 +168,11 @@ const LogoIntro = ({ onComplete }: LogoIntroProps) => {
                         initial={{ pathLength: 0, opacity: 0 }}
                         animate={{ pathLength: 1, opacity: 0.4 }}
                         exit={{ opacity: 0 }}
-                        transition={{ duration: 0.6, delay: 0.8 + idx * 0.05, ease: "easeOut" }}
+                        transition={{
+                          duration: 0.3,
+                          delay: 0.4 + idx * 0.025,
+                          ease: "easeOut",
+                        }}
                       />
                     );
                   })}
@@ -134,54 +182,58 @@ const LogoIntro = ({ onComplete }: LogoIntroProps) => {
           </svg>
 
           {/* Logo Circle */}
-          <motion.div 
+          <motion.div
             className="relative w-48 h-48 mx-auto mt-8"
             initial={{ scale: 0, rotate: -180, opacity: 0 }}
-            animate={{ 
-              scale: phase === "exit" ? 0.8 : 1, 
-              rotate: 0, 
-              opacity: 1 
+            animate={{
+              scale: phase === "exit" ? 0.8 : 1,
+              rotate: 0,
+              opacity: 1,
             }}
-            transition={{ 
-              duration: 1, 
+            transition={{
+              duration: 0.5,
               ease: [0.34, 1.56, 0.64, 1],
-              opacity: { duration: 0.5 }
+              opacity: { duration: 0.25 },
             }}
           >
             {/* Glow layers */}
-            <motion.div 
+            <motion.div
               className="absolute inset-0 rounded-full blur-2xl"
               style={{
-                background: 'linear-gradient(135deg, hsl(349, 95%, 53%), hsl(349, 100%, 60%))',
+                background:
+                  "linear-gradient(135deg, hsl(349, 95%, 53%), hsl(349, 100%, 60%))",
               }}
-              animate={{ 
-                scale: [1, 1.2, 1], 
-                opacity: [0.3, 0.5, 0.3] 
+              animate={{
+                scale: [1, 1.2, 1],
+                opacity: [0.3, 0.5, 0.3],
               }}
-              transition={{ 
-                duration: 2.5, 
-                repeat: Infinity, 
-                ease: "easeInOut" 
+              transition={{
+                duration: 1.25,
+                repeat: Infinity,
+                ease: "easeInOut",
               }}
             />
-            
-            <motion.div 
+
+            <motion.div
               className="relative w-full h-full rounded-full flex items-center justify-center shadow-2xl border-4 border-white/30 z-10"
               style={{
-                background: 'linear-gradient(135deg, hsl(349, 95%, 53%), hsl(349, 100%, 60%))',
+                background:
+                  "linear-gradient(135deg, hsl(349, 95%, 53%), hsl(349, 100%, 60%))",
               }}
             >
-              <span className="text-8xl font-black text-white drop-shadow-2xl">M</span>
+              <span className="text-8xl font-black text-white drop-shadow-2xl">
+                M
+              </span>
             </motion.div>
           </motion.div>
         </div>
-        
+
         {/* MINDIII Text with individual letter animation */}
         <div className="flex items-center justify-center gap-1 mb-6">
           {letters.map((letter, index) => {
             const isI = iIndices.includes(index);
             const isHighlighted = phase === "highlight" && isI;
-            
+
             return (
               <motion.span
                 key={index}
@@ -189,28 +241,35 @@ const LogoIntro = ({ onComplete }: LogoIntroProps) => {
                   isI ? "relative" : ""
                 }`}
                 style={{
-                  background: 'linear-gradient(135deg, hsl(349, 95%, 53%), hsl(349, 100%, 60%))',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
+                  background:
+                    "linear-gradient(135deg, hsl(349, 95%, 53%), hsl(349, 100%, 60%))",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
                 }}
-                initial={{ 
-                  opacity: 0, 
+                initial={{
+                  opacity: 0,
                   y: 30,
                   scale: 0.5,
                 }}
-                animate={{ 
-                  opacity: 1, 
+                animate={{
+                  opacity: 1,
                   y: 0,
                   scale: isHighlighted ? [1, 1.3, 1.1, 1] : 1,
                   rotateY: isHighlighted ? [0, 180, 360, 0] : 0,
-                  filter: isHighlighted ? "brightness(1.8) drop-shadow(0 0 20px rgba(248,23,60,0.6))" : "brightness(1)",
+                  filter: isHighlighted
+                    ? "brightness(1.8) drop-shadow(0 0 20px rgba(248,23,60,0.6))"
+                    : "brightness(1)",
                 }}
-                transition={{ 
-                  duration: 0.6,
-                  delay: index * 0.08,
-                  scale: isHighlighted ? { duration: 1.5, ease: "easeInOut" } : {},
-                  rotateY: isHighlighted ? { duration: 1.5, ease: "easeInOut" } : {},
+                transition={{
+                  duration: 0.3,
+                  delay: index * 0.04,
+                  scale: isHighlighted
+                    ? { duration: 0.75, ease: "easeInOut" }
+                    : {},
+                  rotateY: isHighlighted
+                    ? { duration: 0.75, ease: "easeInOut" }
+                    : {},
                 }}
               >
                 {letter}
@@ -219,19 +278,20 @@ const LogoIntro = ({ onComplete }: LogoIntroProps) => {
                   <motion.span
                     className="absolute inset-0 blur-xl -z-10"
                     style={{
-                      background: 'linear-gradient(135deg, hsl(349, 95%, 53%), hsl(349, 100%, 60%))',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      backgroundClip: 'text',
+                      background:
+                        "linear-gradient(135deg, hsl(349, 95%, 53%), hsl(349, 100%, 60%))",
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      backgroundClip: "text",
                     }}
-                    animate={{ 
+                    animate={{
                       opacity: [0.3, 0.8, 0.3],
-                      scale: [1, 1.2, 1]
+                      scale: [1, 1.2, 1],
                     }}
-                    transition={{ 
-                      duration: 1, 
+                    transition={{
+                      duration: 0.5,
                       repeat: Infinity,
-                      ease: "easeInOut"
+                      ease: "easeInOut",
                     }}
                   >
                     {letter}
@@ -241,51 +301,53 @@ const LogoIntro = ({ onComplete }: LogoIntroProps) => {
             );
           })}
         </div>
-        
+
         {/* Divider Line */}
-        <motion.div 
+        <motion.div
           className="h-1 w-64 mx-auto rounded-full mb-6"
           style={{
-            background: 'linear-gradient(135deg, hsl(349, 95%, 53%), hsl(349, 100%, 60%))',
+            background:
+              "linear-gradient(135deg, hsl(349, 95%, 53%), hsl(349, 100%, 60%))",
           }}
           initial={{ scaleX: 0 }}
           animate={{ scaleX: phase === "exit" ? 0 : 1 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
+          transition={{ duration: 0.4, delay: 0.4 }}
         />
-        
+
         {/* Tagline */}
-        <motion.p 
+        <motion.p
           className="text-gray-700 text-xl md:text-2xl font-medium tracking-wide"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: phase === "exit" ? 0 : 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 1.2 }}
+          transition={{ duration: 0.4, delay: 0.6 }}
         >
           Mindiii Systems Pvt. Ltd.
         </motion.p>
-        
+
         {/* Loading dots */}
-        <motion.div 
+        <motion.div
           className="flex justify-center space-x-2 mt-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: phase === "exit" ? 0 : 1 }}
-          transition={{ duration: 0.8, delay: 1.4 }}
+          transition={{ duration: 0.4, delay: 0.7 }}
         >
           {[0, 1, 2].map((i) => (
             <motion.div
               key={i}
               className="w-2 h-2 rounded-full"
               style={{
-                background: 'linear-gradient(135deg, hsl(349, 95%, 53%), hsl(349, 100%, 60%))',
+                background:
+                  "linear-gradient(135deg, hsl(349, 95%, 53%), hsl(349, 100%, 60%))",
               }}
-              animate={{ 
-                scale: [1, 1.4, 1], 
-                opacity: [0.5, 1, 0.5] 
+              animate={{
+                scale: [1, 1.4, 1],
+                opacity: [0.5, 1, 0.5],
               }}
-              transition={{ 
-                duration: 1.2, 
-                repeat: Infinity, 
-                delay: i * 0.2,
-                ease: "easeInOut"
+              transition={{
+                duration: 0.6,
+                repeat: Infinity,
+                delay: i * 0.1,
+                ease: "easeInOut",
               }}
             />
           ))}

@@ -1,48 +1,39 @@
 import { memo } from "react";
-import {
-  SiNodedotjs,
-  SiExpress,
-  SiLaravel,
-  SiAndroid,
-  SiFlutter,
-  SiFigma,
-} from "react-icons/si";
-import { FaPhp } from "react-icons/fa";
-import { MdAnimation } from "react-icons/md";
 import { GiArtificialIntelligence } from "react-icons/gi";
-import { RiNextjsLine } from "react-icons/ri";
-import { IoMdCloudOutline } from "react-icons/io";
-import { CiDatabase } from "react-icons/ci";
-import { RiReactjsFill } from "react-icons/ri";
-import { FaApple } from "react-icons/fa";
+import { SiDatabricks } from "react-icons/si";
+import { MdEngineering } from "react-icons/md";
+import { FaServer, FaMobileAlt } from "react-icons/fa";
+import { GrDeploy } from "react-icons/gr";
+import { GiMachineGun } from "react-icons/gi";
+import { MdSupportAgent } from "react-icons/md";
+import { BsDatabaseFillGear } from "react-icons/bs";
+import { FaCircleNodes } from "react-icons/fa6";
+import { BsDatabaseLock } from "react-icons/bs";
+import { FaLaptopCode } from "react-icons/fa";
+import { BsCloudHaze2Fill } from "react-icons/bs";
 
 const TechStackSlider = () => {
   const technologies = [
-    { icon: RiReactjsFill, name: "React.js" },
-    { icon: RiNextjsLine, name: "Next.js" },
-    { icon: SiNodedotjs, name: "Node.js" },
-    { icon: SiExpress, name: "Express.js" },
-    { icon: FaPhp, name: "PHP" },
-    { icon: SiLaravel, name: "Laravel" },
-
-    { icon: FaApple, name: "iOS" },
-    { icon: SiAndroid, name: "Android" },
-    { icon: RiReactjsFill, name: "React Native" },
-    { icon: SiFlutter, name: "Flutter" },
-
-    { icon: SiFigma, name: "UI/UX Design" },
-    { icon: MdAnimation, name: "3D Animation" },
-
-    { icon: GiArtificialIntelligence, name: "AI & ML" },
-    { icon: IoMdCloudOutline, name: "Cloud" },
-    { icon: CiDatabase, name: "Database" },
+    { icon: MdEngineering, name: "Digital Engineering" },
+    { icon: BsDatabaseFillGear, name: "Data Engineering" },
+    { icon: FaCircleNodes, name: "Data Science" },
+    { icon: GiMachineGun, name: "Machine Learning" },
+    { icon: GiArtificialIntelligence, name: "AI" },
+    { icon: MdSupportAgent, name: "AI Agents" },
+    { icon: SiDatabricks, name: "Databricks" },
+    { icon: BsCloudHaze2Fill, name: "Cloud Solutions" },
+    { icon: FaServer, name: "On-Premise" },
+    { icon: GrDeploy, name: "DevOps" },
+    { icon: BsDatabaseLock, name: "Database" },
+    { icon: FaLaptopCode, name: "Full Stack Development" },
+    { icon: FaMobileAlt, name: "Mobile App" },
   ];
 
   // Duplicate for seamless loop
   const duplicatedTech = [...technologies, ...technologies, ...technologies];
 
   return (
-    <div className="fixed right-8 top-0 bottom-0 hidden lg:flex items-center z-40 pointer-events-none">
+    <div className="fixed right-[-10px] sm:right-8 top-0 bottom-0 lg:flex items-center z-40 pointer-events-none">
       <div className="relative h-[100vh] w-20 overflow-hidden">
         {/* Gradient overlays */}
         <div className="absolute top-0 left-0 right-0 h-8 bg-gradient-to-b from-background to-transparent z-10" />

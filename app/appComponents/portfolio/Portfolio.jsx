@@ -6,17 +6,12 @@ import {
   ArrowRight,
   Mail,
   ExternalLink,
-  Smartphone,
-  Globe,
-  ShoppingCart,
-  Laptop,
-  Users,
-  Heart,
   TrendingUp,
   Sparkles,
 } from "lucide-react";
 import { ROUTES } from "@/utils/constants";
 import Link from "next/link";
+import Image from "next/image";
 
 const ElegantPortfolio = () => {
   const [visibleCount, setVisibleCount] = useState(9);
@@ -33,147 +28,247 @@ const ElegantPortfolio = () => {
     () => [
       {
         id: 1,
+        title: "Trainza",
+        category: "Mobile App",
+        description:
+          "A web and mobile platform for a company that organizes physical activities like marathons, cycling, and running events. It supports event registrations, fitness club dashboards, activity tracking, and real-time insights for participants and organizers.",
+        image: "/project/Trainza.png",
+        tags: ["React.js", "Node.js", "Flutter"],
+        gradient: "from-rose-400 to-pink-500",
+        url: "https://club.trainza.co.za/dashboard",
+      },
+      {
+        id: 2,
+        title: "GLOCK",
+        category: "Web Development",
+        description:
+          "A bike rental website built for a company that offers motorbikes on rent. Users can browse available bikes, check pricing, submit rental information, and book rides easily, powered by a fast frontend and secure backend booking system.",
+        image: "/project/Glock.png",
+        tags: ["React.js", "Node.js"],
+        gradient: "from-coral-400 to-rose-500",
+        url: "https://glockrd.com/",
+      },
+      {
+        id: 3,
+        title: "Ninety Six",
+        category: "Web Development",
+        description:
+          "An AI-powered legal helper platform that assists traffic officers in generating structured challan testimonies for court submission. It automates document creation using intelligent AI processing to save time and reduce manual errors.",
+        image: "/project/NinetySix.png",
+        tags: ["Next.js", "Python"],
+        gradient: "from-red-400 to-rose-500",
+        url: "https://ninetysix.app/",
+      },
+      {
+        id: 4,
+        title: "Nobeep",
+        category: "E-commerce",
+        description:
+          "A community-driven support platform connecting members of a specific community to help each other in finance, business, and education. It encourages collaboration, mentorship, opportunity sharing, and community ecosystem growth through a digital dashboard.",
+        image: "/project/Nobeep.png",
+        tags: ["Next.js", "Python"],
+        gradient: "from-pink-400 to-red-500",
+        url: "https://dev.nobeep.ca/en",
+      },
+      {
+        id: 5,
+        title: "In-Detail",
+        category: "Mobile App",
+        description:
+          "A work and task tracking system designed for teams and businesses to monitor daily progress, manage tasks, maintain structured logs, and analyze productivity. It helps organizations streamline workflow and improve efficiency with clear progress visibility.",
+        image: "/project/Indetail.png",
+        tags: ["Next.js", "Python"],
+        gradient: "from-rose-400 to-pink-600",
+        url: "https://work.in-detail.com/",
+      },
+      {
+        id: 6,
+        title: "Reservision",
+        category: "Web Development",
+        description:
+          "A complete travel and ride booking solution that enables pickup, drop, and ride customization based on user facility preferences. It helps optimize travel requirements by allowing users to select needed services and ride features for improved experience.",
+        image: "/project/Reservision.png",
+        tags: ["Angular", "Java", "PHP"],
+        gradient: "from-red-400 to-pink-500",
+        url: "https://reservision.org",
+      },
+
+      {
+        id: 7,
+        title: "City to City",
+        category: "Web Development",
+        description:
+          "A scalable taxi and auto ride booking platform for web and mobile users. It supports quick ride bookings, trip detail management, and is powered by a real-time capable backend designed for fast and reliable transport service operations.",
+        image: "/project/City2City.png",
+        tags: ["React.js", "React-Native", "Node.js"],
+        gradient: "from-pink-500 to-rose-600",
+        url: "https://city2city.co.uk",
+      },
+      {
+        id: 8,
         title: "Dovies Fitness",
         category: "Mobile App",
         description:
           "Complete fitness companion with workout tracking, personalized nutrition plans, and 4K exercise video library.",
-        image:
-          "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=600&fit=crop&q=80",
-        tags: ["React Native", "Node.js", "MongoDB"],
+        image: "/project/dovies.png",
+        tags: ["php-codeigniter", "React.js", "Kotlin", "Swift"],
         gradient: "from-rose-400 to-pink-500",
-        icon: Smartphone,
-      },
-      {
-        id: 2,
-        title: "ConnektUs Platform",
-        category: "Web Development",
-        description:
-          "Lifestyle platform empowering personal growth with integrated mental health resources and professional development tools.",
-        image:
-          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop&q=80",
-        tags: ["React", "TypeScript", "PostgreSQL"],
-        gradient: "from-coral-400 to-rose-500",
-        icon: Users,
-      },
-      {
-        id: 3,
-        title: "Hobort Shipping",
-        category: "Web Development",
-        description:
-          "Revolutionary shipping experience platform with real-time tracking and global logistics management.",
-        image:
-          "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=800&h=600&fit=crop&q=80",
-        tags: ["Vue.js", "Laravel", "MySQL"],
-        gradient: "from-red-400 to-rose-500",
-        icon: Globe,
-      },
-      {
-        id: 4,
-        title: "E-Commerce Marketplace",
-        category: "E-commerce",
-        description:
-          "High-performance online marketplace with secure payment processing and intelligent inventory management.",
-        image:
-          "https://images.unsplash.com/photo-1557821552-17105176677c?w=800&h=600&fit=crop&q=80",
-        tags: ["Next.js", "Stripe", "Redis"],
-        gradient: "from-pink-400 to-red-500",
-        icon: ShoppingCart,
-      },
-      {
-        id: 5,
-        title: "HealthCare Management",
-        category: "Mobile App",
-        description:
-          "Comprehensive patient management system with appointment scheduling and telemedicine capabilities.",
-        image:
-          "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&h=600&fit=crop&q=80",
-        tags: ["Flutter", "Firebase", "Python"],
-        gradient: "from-rose-400 to-pink-600",
-        icon: Heart,
-      },
-      {
-        id: 6,
-        title: "Enterprise CMS Solution",
-        category: "Web Development",
-        description:
-          "Scalable headless CMS solution with multi-language support and advanced content workflows.",
-        image:
-          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop&q=80",
-        tags: ["Strapi", "React", "PostgreSQL"],
-        gradient: "from-red-400 to-pink-500",
-        icon: Laptop,
-      },
-      {
-        id: 7,
-        title: "TWR Corporate Portal",
-        category: "Web Development",
-        description:
-          "Enterprise corporate portal with admin dashboard and employee management system.",
-        image:
-          "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop&q=80",
-        tags: ["React", "Node.js", "MongoDB"],
-        gradient: "from-rose-500 to-red-400",
-        icon: Laptop,
-      },
-      {
-        id: 8,
-        title: "Qvafy Social Platform",
-        category: "Web Development",
-        description:
-          "Social engagement platform with community features and real-time interactions.",
-        image:
-          "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=600&fit=crop&q=80",
-        tags: ["Vue", "Laravel", "Redis"],
-        gradient: "from-pink-500 to-rose-600",
-        icon: Users,
+        url: "https://www.doviesfitness.com/",
       },
       {
         id: 9,
-        title: "Bahamas Edu",
-        category: "E-commerce",
+        title: "ConnektUs",
+        category: "Web Development",
         description:
-          "Education marketplace experience with course management and student tracking.",
-        image:
-          "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop&q=80",
-        tags: ["Next.js", "Stripe", "MongoDB"],
-        gradient: "from-coral-400 to-pink-500",
-        icon: ShoppingCart,
+          "ConnektUs is an employment social media platform for the not-so-corporate. Our central goal is to move individuals to find joy in the working environment. Our foundation is intended to assist you with all your employment needs.",
+        image: "/project/ConnektUs.png",
+        tags: ["php-codeigniter", "Swift", "Java"],
+        gradient: "from-coral-400 to-rose-500",
+        url: "https://www.connektus.com.au/",
       },
       {
         id: 10,
-        title: "ParkSwap",
-        category: "Mobile App",
+        title: "Hobort Shipping",
+        category: "Web Development",
         description:
-          "On-demand exchange and marketplace platform for parking spaces.",
-        image:
-          "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=600&fit=crop&q=80",
-        tags: ["React Native", "Firebase"],
-        gradient: "from-red-400 to-rose-600",
-        icon: Smartphone,
+          "Hobort Shipping - Feel A new amazing shipping experience With US Hobort Shipping services was Founded in 2018 and is headquartered in Accra, Ghana With access to an integrated global network of road, rail, and sea transport resources.",
+        image: "/project/HobortShipping.png",
+        tags: ["php-codeigniter"],
+        gradient: "from-red-400 to-rose-500",
+        url: "https://hobortshipping.com/",
       },
       {
         id: 11,
-        title: "Furly Community",
+        title: "ParkSwap",
         category: "Mobile App",
         description:
-          "Community focused mobile app with social features and group activities.",
-        image:
-          "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop&q=80",
-        tags: ["Flutter", "Node.js"],
-        gradient: "from-pink-400 to-rose-500",
-        icon: Users,
+          "Transforming Parking experience through Digitalization ParkSwap, the best platform to find. ParkSwap allows drivers to send and recieve gifts for providing information on their on-street parking spots.",
+        image: "/project/parkswap.png",
+        tags: ["php-codeigniter"],
+        gradient: "from-red-400 to-rose-600",
+        url: "https://parkswap.com/",
       },
       {
         id: 12,
-        title: "Greystate Municipal",
+        title: "Furly",
+        category: "Mobile App",
+        description:
+          "Community focused mobile app with social features and group activities.",
+        image: "/project/Furly.png",
+        tags: ["React-Native", "Node.js"],
+        gradient: "from-pink-400 to-rose-500",
+        url: "https://getfurly.com/",
+      },
+      {
+        id: 13,
+        title: "Greystate",
+        category: "Web Development",
+        description:
+          "Greystate Inc. is a specialty IPM provider located in the heart of Northern California, focusing its attention specifically toward the food industry.",
+        image: "/project/GreyState.png",
+        tags: ["Laravel", "Kotlin", "Swift"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://www.greystateinc.com/",
+      },
+      {
+        id: 14,
+        title: "Africa Print",
+        category: "Web Development",
+        description:
+          "Arica Print provides the latest news, insights and trends for the commercial print, digital label and short run digital packaging industries in Southern Africa.",
+        image: "/project/AfricaPrint.png",
+        tags: ["React.js", "PostgreSQL"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://hub.africaprint.com/",
+      },
+      {
+        id: 15,
+        title: "RCCG Canada",
         category: "Web Development",
         description:
           "Data-driven municipal platform for city management and citizen services.",
-        image:
-          "https://images.unsplash.com/photo-1492724441997-5dc865305da7?w=800&h=600&fit=crop&q=80",
+        image: "/project/RccgCanada.png",
         tags: ["React", "PostgreSQL"],
         gradient: "from-rose-500 to-pink-600",
-        icon: Globe,
+        url: "https://cpad.rccgcanada.net/",
+      },
+      {
+        id: 16,
+        title: "Kayod",
+        category: "Web Development",
+        description:
+          "Kayod merges eco-friendly logistics and dynamic communication, making deliveries smarter, more affordable, and turning city streets into digital stages for brands.",
+        image: "/project/Kayod.png",
+        tags: ["Node.js", "React.js", "Flutter"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://kayodtechnologies.com/",
+      },
+      {
+        id: 17,
+        title: "3Fitstyle",
+        category: "Web Development",
+        description:
+          "The 3fitstyle app, your trusty fitness companion, whether you prefer sweating it out at home or hitting the gym. This app is incredibly easy to use and comes with friendly personal trainers who are here to ensure you reach your fitness goals..",
+        image: "/project/3Fitstyle.png",
+        tags: ["php-codeigniter", "React.js", "Kotlin", "Swift"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://www.3fitstyle.com/",
+      },
+
+      {
+        id: 19,
+        title: "MercadobaUSA",
+        category: "Web Development",
+        description:
+          "Data-driven municipal platform for city management and citizen services.",
+        image: "/project/Mercadoba.png",
+        tags: ["php-codeigniter", "Next.js", "Kotlin", "Swift"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://www.mercadobausa.com/us",
+      },
+      {
+        id: 20,
+        title: "JaneROTHE",
+        category: "Web Development",
+        description:
+          "At Jane Rothe Real Estate Marketing, we empower real estate agents with tools and strategies to build lasting client relationships. We help agents foster trust and loyalty in their communities, focusing on long-term connections that drive referrals and repeat business rather than one-time transactions.",
+        image: "/project/JaneRothe.png",
+        tags: ["React.js"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://www.janerothe.io/",
+      },
+      {
+        id: 21,
+        title: "SceneKey",
+        category: "Web Development",
+        description:
+          "SK Intelligence is here to provide fun and entertaining adventures to life. Whether its Lounging with friends, Traveling with new buddies or listening to your favorite Ear bug, SK is here for you.",
+        image: "/project/SceneKey.png",
+        tags: ["Node.js", "React-Native"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://scenekey.com/",
+      },
+      {
+        id: 22,
+        title: "Phista",
+        category: "Web Development",
+        description:
+          "Make confident parking decisions with our app, offering real-time solutions for all your parking needs.",
+        image: "/project/Phista.png",
+        tags: ["Laravel"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://phista.ca/",
+      },
+      {
+        id: 23,
+        title: "Agrinvest",
+        category: "Web Development",
+        description:
+          "AGRINVEST APP - the handy app that helps you track your animals and crops and keep an easy overlook of the movements, costs and treatments related. Enjoy being in control of the events related to your Agribusiness through this app. ",
+        image: "/project/Agrinvest.png",
+        tags: ["php-codeigniter", "Java", "Swift"],
+        gradient: "from-rose-500 to-pink-600",
+        url: "https://agrinvest.online/",
       },
     ],
     []
@@ -250,13 +345,13 @@ const ElegantPortfolio = () => {
           style={{ animationDelay: "-3s", animationDuration: "7s" }}
         />
 
-        <div className="relative z-10 text-center max-w-6xl mx-auto">
+        <div className="relative z-10 text-center max-w-6xl mx-auto md:mt-0 mt-8">
           {/* Badge - removed backdrop-blur */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2, duration: 0.4 }}
-            className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/80 border border-rose-300/40 rounded-full shadow-lg mb-10"
+            className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/80 border border-rose-300/40 rounded-full shadow-lg mb-6 sm:mb-10 mt-6 sm:mt-8"
           >
             <Sparkles className="w-4 h-4 text-rose-600" />
             <span className="text-sm font-semibold bg-gradient-to-r from-rose-600 to-pink-600 bg-clip-text text-transparent">
@@ -270,7 +365,7 @@ const ElegantPortfolio = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.3 }}
           >
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6 leading-tight mt-12 text-center">
+            <h1 className="text-5xl  md:text-6xl lg:text-7xl font-black mb-6 leading-tight text-center">
               {(() => {
                 const heroTopText = "MINDIII ";
                 const heroBottomText = "Portfolio";
@@ -302,7 +397,7 @@ const ElegantPortfolio = () => {
                 );
 
                 return (
-                  <div className="flex flex-col sm:flex-row sm:justify-center sm:gap-x-2 md:gap-x-2">
+                  <div className="flex justify-center sm:gap-x-2 md:gap-x-2 text-4xl lg:text-6xl md:text-5xl">
                     {renderHeroLine(heroTopText, "text-slate-900")}
 
                     {renderHeroLine(
@@ -329,11 +424,11 @@ const ElegantPortfolio = () => {
             transition={{ duration: 0.6, delay: 0.5 }}
             className="text-xl md:text-2xl text-slate-600 mb-14 max-w-4xl mx-auto leading-relaxed font-light"
           >
-            MINDIII Systems Pvt Ltd is highly specialized for all kinds of
-            responsive website development with all latest techs. As well as we
-            keep the huge specialization in mobile apps based on Native and
-            hybrid mobile applications Like React Native, Flutter etc for the
-            iOS and Android operating systems.
+            MINDIII Systems Pvt. Ltd. builds high-performance, responsive
+            digital products using the latest technology stacks. We specialize
+            in scalable web development and next-gen mobile apps across native
+            and hybrid frameworks like React Native and Flutter for both iOS and
+            Android.
           </motion.p>
 
           {/* Tech Chips - simplified animation */}
@@ -360,7 +455,7 @@ const ElegantPortfolio = () => {
 
           {/* Buttons */}
           <motion.div
-            className="flex flex-wrap justify-center gap-5"
+            className="flex flex-wrap justify-center gap-5 mb-3"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9, duration: 0.5 }}
@@ -374,7 +469,7 @@ const ElegantPortfolio = () => {
 
             <a
               href="#contact"
-              className="px-10 py-4 rounded-full bg-white/90 border-2 border-rose-300/50 text-slate-800 font-semibold text-lg shadow-lg flex items-center gap-2 hover:scale-105 transition-transform duration-200"
+              className="px-10 py-4  rounded-full bg-white/90 border-2 border-rose-300/50 text-slate-800 font-semibold text-lg shadow-lg flex items-center gap-2 hover:scale-105 transition-transform duration-200"
             >
               <Mail className="w-5 h-5 text-rose-500" /> Get in Touch
             </a>
@@ -383,7 +478,7 @@ const ElegantPortfolio = () => {
       </section>
 
       {/* Projects Section - OPTIMIZED */}
-      <section id="projects" className="relative py-32 px-6 bg-white">
+      <section id="projects" className="relative md:py-32 py-12 px-6 bg-white">
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-rose-400 to-transparent"></div>
         <div className="max-w-7xl mx-auto">
           {/* Header */}
@@ -392,7 +487,7 @@ const ElegantPortfolio = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-20"
+            className="text-center md:mb-20 mb-10"
           >
             <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-white border border-rose-200/60 mb-6 shadow-md">
               <span className="w-2 h-2 bg-rose-500 rounded-full animate-pulse" />
@@ -413,8 +508,8 @@ const ElegantPortfolio = () => {
               </span>
             </h2>
             <p className="text-lg text-slate-600 max-w-2xl mx-auto font-light">
-              Discover our portfolio of innovative solutions crafted with
-              passion and precision
+              Explore our showcase of intelligent, future-ready solutions
+              engineered with precision, creativity, and modern innovation.
             </p>
           </motion.div>
 
@@ -442,11 +537,13 @@ const ElegantPortfolio = () => {
                     <div className="relative bg-white border border-rose-200 rounded-3xl overflow-hidden shadow-2xl hover:shadow-3xl hover:-translate-y-3 transition-all duration-500 h-full flex flex-col">
                       {/* Image */}
                       <div className="relative overflow-hidden h-64">
-                        <img
+                        <Image
                           src={project.image}
                           alt={project.title}
+                          width={1000}
+                          height={1000}
                           loading="lazy"
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                          className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-110"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                       </div>
@@ -472,11 +569,19 @@ const ElegantPortfolio = () => {
                       </div>
 
                       {/* View Button */}
-                      <div className="absolute top-5 right-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
-                        <button className="p-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-lg hover:scale-110 transition-transform">
-                          <ExternalLink className="w-5 h-5" />
-                        </button>
-                      </div>
+                      {project.url && (
+                        <div className="absolute top-5 right-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20">
+                          <a
+                            href={project.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`View project`}
+                            className="block p-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 text-white shadow-lg hover:scale-110 transition-transform"
+                          >
+                            <ExternalLink className="w-5 h-5" />
+                          </a>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </motion.div>
@@ -499,7 +604,10 @@ const ElegantPortfolio = () => {
       </section>
 
       {/* CTA Section - OPTIMIZED */}
-      <section id="contact" className="relative py-24 px-6 overflow-hidden">
+      <section
+        id="contact"
+        className="relative md:py-24 py-12 px-6 overflow-hidden"
+      >
         {/* Soft Background */}
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-rose-100/30 via-white to-pink-50"></div>
 
@@ -507,7 +615,7 @@ const ElegantPortfolio = () => {
         <div className="absolute top-16 left-12 w-48 h-48 bg-rose-400/20 rounded-full blur-3xl animate-float-slow"></div>
         <div className="absolute bottom-20 right-16 w-52 h-52 bg-pink-300/25 rounded-full blur-[90px] animate-float-slower"></div>
 
-        <div className="max-w-4xl mx-auto relative">
+        <div className="max-w-5xl mx-auto relative">
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -554,8 +662,9 @@ const ElegantPortfolio = () => {
 
                 {/* Subtext - White with opacity */}
                 <p className="text-lg text-white/95 mb-10 leading-relaxed max-w-xl mx-auto font-light drop-shadow">
-                  Let's collaborate and build something powerful with creativity
-                  and modern tech.
+                  Let’s collaborate and build something impactful with AI-driven
+                  development, smart engineering, and modern technology
+                  expertise.
                 </p>
 
                 {/* Buttons */}

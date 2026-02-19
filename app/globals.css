@@ -141,7 +141,8 @@ All colors MUST be HSL.
 
   /* Smooth scrolling */
   html {
-    scroll-behavior: smooth;
+    /* scroll-behavior: smooth !important; */
+    scroll-behavior: inherit !important;
   }
 
   h1,
@@ -341,6 +342,9 @@ All colors MUST be HSL.
 
   .animate-spin-slow {
     animation: spin-slow 8s linear infinite;
+  }
+  .animate-spin-fast {
+    animation: spin-slow 2s linear infinite;
   }
 
   /* Shining animated gradient border */
@@ -577,4 +581,78 @@ All colors MUST be HSL.
 
 .animate-float-slower {
   animation: float-slower 14s ease-in-out infinite;
+}
+
+/* Phone input overrides */
+.react-tel-input {
+  width: 100%;
+  font-family: inherit;
+}
+.react-tel-input input {
+  width: 100% !important;
+}
+
+.react-tel-input .form-control {
+  width: 100%;
+  background-color: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid hsl(var(--foreground) / 0.3) !important;
+  border-radius: 0;
+  color: hsl(var(--foreground)) !important;
+  font-size: 1rem !important;
+  padding: 0.75rem 0 0.75rem 3.25rem !important;
+  box-shadow: none !important;
+}
+
+.react-tel-input .form-control::placeholder {
+  color: hsl(var(--foreground) / 0.4);
+}
+
+.react-tel-input .flag-dropdown,
+.react-tel-input .selected-flag {
+  background-color: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid hsl(var(--foreground) / 0.3) !important;
+  border-radius: 0 !important;
+}
+
+.react-tel-input .selected-flag {
+  width: 3rem;
+  padding: 0.75rem 0 !important;
+}
+
+.react-tel-input .country-list {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--foreground) / 0.12);
+  border-radius: 0.75rem;
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.15);
+}
+
+.react-tel-input .country-list .country:hover {
+  background-color: hsl(var(--primary) / 0.1);
+}
+
+.react-tel-input .flag-dropdown .country-list {
+  overflow-x: hidden !important;
+}
+
+/* Overall scrollbar style */
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--primary) / 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.6);
+  border: 2px solid white;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  cursor: pointer;
+  background: hsl(var(--primary));
 }
